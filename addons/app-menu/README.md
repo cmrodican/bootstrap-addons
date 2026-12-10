@@ -9,18 +9,10 @@
 
 </div>
 
-A desktop-style application menu bar built on Bootstrap 5, providing a traditional **File / Edit / View / Help** experience that is generated from JavaScript.
-
-<div class="bd-callout bd-callout-info">
-
-**It builds on Bootstrap, it doesn't replace it.** Load Bootstrap's CSS and JavaScript first, then the App Menu CSS.
-
-</div>
-
-## Features
+A desktop-style application menu bar built on Bootstrap 5.3, providing a traditional **File / Edit / View / Help** experience that is generated from JavaScript.
 
 - **Desktop look and feel:** a slim bar with underlined first letters on top-level items and a tight layout.
-- **Hover to switch:** once a menu is open, hovering over a neighbouring top-level item (for example from **File** to **Edit**) closes the current menu and opens the new one.
+- **Hover to switch:** once a menu is open, hovering over a neighboring top-level item (for example from **File** to **Edit**) closes the current menu and opens the new one.
 - **Dynamic configuration:** the whole menu is generated from one JavaScript array (`menuData`).
 - **Bootstrap integration:** uses standard Bootstrap dropdowns, modals and utilities.
 - **Action routing:** every item is routed through one `handleMenuAction(action)` function.
@@ -28,21 +20,26 @@ A desktop-style application menu bar built on Bootstrap 5, providing a tradition
 
 ## Requirements
 
-- Bootstrap 5.3+ CSS and JavaScript
-- Bootstrap Icons, for the sample About modal
+- Bootstrap 5.3 CSS and JavaScript, loaded before the App Menu files. The menu builds on Bootstrap's dropdowns and modals and won't start without Bootstrap's JavaScript.
+- Bootstrap Icons, for the sample About modal.
 
 ## Quick start
 
-Start from the [demo page](examples/index.html), which includes the required containers and the Bootstrap bundle.
+Download [app-menu.css](app-menu.css) and [app-menu.js](app-menu.js), then link them after Bootstrap and add the containers the menu fills. The [demo page](examples/index.html) is a complete working setup.
 
 ```html
-<!-- Bootstrap 5.3 and Bootstrap Icons first -->
-<link rel="stylesheet" href="app-menu.css">
+<!-- Bootstrap 5.3 and Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
+
+<!-- App Menu -->
+<link rel="stylesheet" href="app-menu.css" />
 
 <div id="navbar-container"></div>
 <div id="app-status" class="alert alert-info">Action Status: Ready</div>
 <div id="modal-container"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
 <script src="app-menu.js"></script>
 ```
 
@@ -87,7 +84,7 @@ window.closeApplication = function () {
 };
 ```
 
-## Initialise
+## Initialize
 
 The component sets itself up on page load. Keep these calls in your `DOMContentLoaded` listener:
 
@@ -105,8 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
 - [app-menu.css](app-menu.css) — menu presentation
 - [examples/index.html](examples/index.html) — working demo
 - [examples/clipboard.html](examples/clipboard.html) — clipboard actions example
+- [examples/clipboard.js](examples/clipboard.js) — script for the clipboard example
 - [examples/find.html](examples/find.html) — find-in-page example
-
-## License
-
-Part of Bootstrap Addons, licensed under the [GNU GPL v2.0](../../LICENSE).
+- [examples/find.js](examples/find.js) — find-in-page script (not currently loaded by `find.html`, which has its own inline script)

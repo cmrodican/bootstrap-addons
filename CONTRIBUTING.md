@@ -27,6 +27,31 @@ An add-on's `README.md` is its only documentation: GitHub shows it in the folder
   <!-- lead: One sentence that says what it does. -->
   ```
 
+- Follow the same outline as the other add-ons:
+
+  ```markdown
+  # Name
+
+  (in-progress callout, only for unfinished add-ons)
+
+  One paragraph on what it is and when to use it, optionally followed by a feature list.
+
+  ## Preview        a live `html example`, for visual add-ons only
+  ## Requirements   always present: Bootstrap parts, icons, other libraries
+  ## Quick start    download the files, the link tags, the smallest working markup
+  ## ...            add-on-specific sections: usage, options, API
+  ## Files          every file, including examples: [file](file) — purpose
+  ```
+
+- Style: sentence-case headings, American spelling, `js` as the fence label for JavaScript, 2-space indentation in code, and `/>` at the end of `<link>` tags. In Quick start, use these exact lines for whichever of Bootstrap and Bootstrap Icons the add-on needs:
+
+  ```html
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
+  ```
+
+- Keep license, contributing and browser-support notes in the root README, not in each add-on's README.
 - Write links relative to the add-on's folder, such as `[demo](examples/index.html)`. They work on GitHub and on the website.
 - Fence a block as `html example` to show a live preview above the code on the website. GitHub shows it as ordinary HTML.
 

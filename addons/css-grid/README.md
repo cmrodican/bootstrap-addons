@@ -8,7 +8,36 @@ Two stylesheets that can be used together or separately:
 - `css-grid.css` provides grid utilities such as responsive column spans and start positions.
 - `semantic-grid.css` provides a page-level template using header, navigation, main, sidebar, and footer areas.
 
-Neither needs JavaScript, and Bootstrap is optional.
+## Preview
+
+```html example
+<div class="grid">
+  <div class="g-col-12 g-col-md-8 p-3 bg-body-tertiary border rounded">Main content</div>
+  <div class="g-col-12 g-col-md-4 p-3 bg-body-tertiary border rounded">Sidebar</div>
+</div>
+```
+
+## Requirements
+
+- None: plain CSS, no JavaScript.
+- Works with or without Bootstrap.
+
+## Quick start
+
+Download [css-grid.css](css-grid.css) and link it, after Bootstrap if you use it. Then create a `.grid` container and set spans on its children.
+
+```html
+<!-- Bootstrap 5.3 (optional) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
+
+<!-- CSS Grid -->
+<link rel="stylesheet" href="css-grid.css" />
+
+<div class="grid">
+  <div class="g-col-12 g-col-md-8">Main content</div>
+  <div class="g-col-12 g-col-md-4">Sidebar</div>
+</div>
+```
 
 ## Utility grid
 
@@ -19,20 +48,7 @@ A responsive grid system inspired by Bootstrap's grid, implemented with CSS Grid
 - **Column spans** such as `.g-col-6` and **start positions** such as `.g-start-3`.
 - **Gap control** with the `--bs-gap` variable.
 
-### Quick start
-
-Load the stylesheet, create a `.grid` container, and set spans on its children.
-
-```html
-<link rel="stylesheet" href="css-grid.css">
-```
-
-```html example
-<div class="grid">
-  <div class="g-col-12 g-col-md-8 p-3 bg-body-tertiary border rounded">Main content</div>
-  <div class="g-col-12 g-col-md-4 p-3 bg-body-tertiary border rounded">Sidebar</div>
-</div>
-```
+### Column starts
 
 Start an item at a given column with `.g-start-*`:
 
@@ -42,7 +58,7 @@ Start an item at a given column with `.g-start-*`:
 </div>
 ```
 
-### Customise columns, rows and gap
+### Customize columns, rows and gap
 
 Override the variables on the `.grid` container:
 
@@ -67,10 +83,10 @@ Override the variables on the `.grid` container:
 
 `semantic-grid.css` maps HTML5 semantic elements to named grid areas, giving a classic "holy grail" layout: header, navigation, main content, sidebar and footer. On smaller screens the areas stack.
 
-Load the stylesheet and wrap the semantic elements in `.grid-container`:
+Download [semantic-grid.css](semantic-grid.css), link it, and wrap the semantic elements in `.grid-container`:
 
 ```html
-<link rel="stylesheet" href="semantic-grid.css">
+<link rel="stylesheet" href="semantic-grid.css" />
 
 <div class="grid-container">
   <header>Site title</header>

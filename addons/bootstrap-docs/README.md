@@ -1,27 +1,31 @@
 <!-- title: Documentation Pages -->
-<!-- lead: A stylesheet for your own documentation pages and component demos, heavily inspired by and borrowing from Bootstrap 5.3's Documentation Pages.  It is being used to power the documentation pages on this very project, inluding this one! -->
+<!-- lead: A stylesheet for your own documentation pages and component demos, heavily inspired by and borrowing from Bootstrap 5.3's Documentation Pages.  It is being used to power the documentation pages on this very project, including this one! -->
 
 # Documentation Pages
 
+Documentation Pages is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>. Its stylesheet, `bootstrap-docs.css`, is based on the one that powers the layout and components of [getbootstrap.com/docs](https://getbootstrap.com/docs/). Load it next to Bootstrap 5.3 and you can reuse the same classes in your own docs, demos and component showcases without installing anything.
+
 On the [project website](https://cmrodican.github.io/bootstrap-addons/site/addon.html?name=bootstrap-docs) this page is a live demo. It is written in Markdown, rendered in your browser by [marked.js](https://marked.js.org/), and styled entirely by `bootstrap-docs.css`: the navbar, sidebar, "On this page" table of contents, callouts, examples and code blocks all come from that one file.
 
-## What it is
+## Requirements
 
-Documentation Pages is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>. It's stylesheet, `bootstrap-docs.css`, is based on the one that powers the layout and components of [getbootstrap.com/docs](https://getbootstrap.com/docs/). Load it next to Bootstrap 5.3 and you can reuse the same classes in your own docs, demos and component showcases without installing anything.
-
-<div class="bd-callout bd-callout-info">
-
-**It builds on Bootstrap, it doesn't replace it.** Load Bootstrap's CSS and JavaScript first, then `bootstrap-docs.css`.
-
-</div>
+- Bootstrap 5.3 CSS and JavaScript, loaded before `bootstrap-docs.css`. It builds on Bootstrap; it doesn't replace it. The "On this page" scroll tracking and the copy buttons' tooltips use Bootstrap's JavaScript.
+- Bootstrap Icons, for the copy buttons on code blocks.
+- For [Markdown pages](#markdown-pages): [marked.js](https://marked.js.org/) and [Prism](https://prismjs.com/).
 
 ## Quick start
 
-Add the stylesheet after Bootstrap:
+Download [bootstrap-docs.css](bootstrap-docs.css) and link it after Bootstrap:
 
 ```html
+<!-- Bootstrap 5.3 and Bootstrap Icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
-<link rel="stylesheet" href="bootstrap-docs.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
+
+<!-- Documentation Pages -->
+<link rel="stylesheet" href="bootstrap-docs.css" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
 ```
 
 Then use the docs layout classes:
@@ -119,7 +123,7 @@ The layout, navbar, sidebar, callouts and palette swatches are built from Bootst
 
 ## Markdown pages
 
-`bootstrap-docs.js` turns a Markdown file into a docs page. Give the content element a `data-source`, load [marked.js](https://marked.js.org/), then load the script:
+`bootstrap-docs.js` turns a Markdown file into a docs page. Download [bootstrap-docs.js](bootstrap-docs.js) and [bs-code-blocks.js](bs-code-blocks.js), give the content element a `data-source`, then load marked.js, Prism and the two scripts:
 
 ```html
 <h1 id="doc-title"></h1>
@@ -128,6 +132,8 @@ The layout, navbar, sidebar, callouts and palette swatches are built from Bootst
 <div class="bd-content" id="doc-content" data-source="my-page.md"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
 <script src="bs-code-blocks.js"></script>
 <script src="bootstrap-docs.js"></script>
 ```

@@ -3,11 +3,9 @@
 
 # bsColors
 
-Named CSS colors as text and background utility classes.
+Named CSS colors as text and background utility classes. Text utilities use the `.text-{color-name}` pattern, and background utilities use `.bg-{color-name}`.
 
 ## Preview
-
-Text utilities use the `.text-{color-name}` pattern, and background utilities use `.bg-{color-name}`.
 
 ```html example
 <p class="text-light-coral mb-1">.text-light-coral</p>
@@ -24,22 +22,26 @@ Text utilities use the `.text-{color-name}` pattern, and background utilities us
 </div>
 ```
 
+## Requirements
+
+- None: plain CSS, no JavaScript.
+- Works with or without Bootstrap.
+
 ## Quick start
 
-Include the stylesheet after Bootstrap, then add a color class to an element.
+Download [bs-colors.css](bs-colors.css) and link it, after Bootstrap if you use it. Then add a color class to an element.
 
 ```html
-<link rel="stylesheet" href="bs-colors.css">
+<!-- Bootstrap 5.3 (optional) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
+
+<!-- bsColors -->
+<link rel="stylesheet" href="bs-colors.css" />
 
 <p class="text-coral">Coral text</p>
 ```
 
 The stylesheet includes text classes and background-color variants. Class names use CSS color names in lowercase, with spaces converted to hyphens.
-
-## Requirements
-
-- Plain CSS
-- Works with or without Bootstrap
 
 ## Files
 
