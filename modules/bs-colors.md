@@ -25,7 +25,7 @@ Text utilities use the `.text-{color-name}` naming pattern, and background utili
 Include the stylesheet after Bootstrap, then add a color class to an element.
 
 ```html
-<link rel="stylesheet" href="bsColors.css">
+<link rel="stylesheet" href="bs-colors.css">
 
 <p class="text-coral">Coral text</p>
 ```
@@ -39,4 +39,4 @@ The stylesheet includes text classes and background-color variants. Class names 
 
 ## Project file
 
-- [bsColors.css](../bsColors.css) — color utility stylesheet
+- [bs-colors.css](../addons/bs-colors/bs-colors.css) — color utility stylesheet

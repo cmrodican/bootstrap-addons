@@ -10,7 +10,7 @@
 .bi {
   vertical-align: -0.125em;
   fill: currentColor;
-  stroke: none; /* site.css sets a global svg stroke for line icons */
+  stroke: none; /* guard against page styles that set a global svg stroke for line icons */
 }
 
 /* Float the switcher above sticky headers, offcanvas backdrops and modals'

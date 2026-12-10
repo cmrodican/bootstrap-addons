@@ -21,7 +21,7 @@ Start from the included demo page and its dependencies. The example uses Bootstr
 
 ```html
 <!-- Include Bootstrap 5.3 and Bootstrap Icons -->
-<link rel="stylesheet" href="appmenu/css/style.css">
+<link rel="stylesheet" href="app-menu/app-menu.css">
 <div id="navbar-container"></div>
 <div id="modal-container"></div>
 <script src="js/script.js"></script>
@@ -40,7 +40,7 @@ The supplied example page includes the required containers and Bootstrap bundle.
 
 ## Project files
 
-- [index.html](../appmenu/index.html) — working example page
-- [js/script.js](../appmenu/js/script.js) — menu setup, configuration, and actions
-- [css/style.css](../appmenu/css/style.css) — menu presentation
-- [README.md](../appmenu/README.md) — detailed setup notes
+- [index.html](../addons/app-menu/examples/index.html) — working example page
+- [js/script.js](../addons/app-menu/app-menu.js) — menu setup, configuration, and actions
+- [css/style.css](../addons/app-menu/app-menu.css) — menu presentation
+- [README.md](../addons/app-menu/README.md) — detailed setup notes

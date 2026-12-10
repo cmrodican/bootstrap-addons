@@ -26,16 +26,16 @@ Add these CDN links to your HTML file:
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
 
 <!-- Enhanced Table CSS -->
-<link href="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons/enhanced-bootstrap-table/enhancedTable.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table.css" rel="stylesheet">
 
 <!-- Bootstrap 5.3 JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
 
 <!-- Enhanced Table JS -->
-<script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons/enhanced-bootstrap-table/enhancedTable.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table.js"></script>
 
 <!-- JSON Data Populator (Optional) -->
-<script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons/enhanced-bootstrap-table/JSONforEnhancedTable.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table-json.js"></script>
 ```
 
 ### Manual Installation
@@ -309,7 +309,7 @@ tableDataPopulator.addRows('my-table', newEmployees);
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
     
     <!-- Enhanced Table CSS -->
-    <link href="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons/enhanced-bootstrap-table/enhancedTable.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table.css" rel="stylesheet">
 </head>
 <body>
     <div class="container-fluid py-4">
@@ -344,10 +344,10 @@ tableDataPopulator.addRows('my-table', newEmployees);
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     
     <!-- Enhanced Table JS -->
-    <script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons/enhanced-bootstrap-table/enhancedTable.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table.js"></script>
     
     <!-- JSON Data Populator -->
-    <script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons/enhanced-bootstrap-table/JSONforEnhancedTable.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table-json.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

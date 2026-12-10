@@ -45,6 +45,6 @@ For a full-page structure, load `semantic-grid.css` and wrap semantic elements i
 
 ## Project files
 
-- [css-grid.css](../css-grid/css-grid.css) — utility grid classes
-- [semantic-grid.css](../css-grid/semantic-grid.css) — semantic page layout
-- [README.md](../css-grid/README.md) — further examples and class reference
+- [css-grid.css](../addons/css-grid/css-grid.css) — utility grid classes
+- [semantic-grid.css](../addons/css-grid/semantic-grid.css) — semantic page layout
+- [README.md](../addons/css-grid/README.md) — further examples and class reference

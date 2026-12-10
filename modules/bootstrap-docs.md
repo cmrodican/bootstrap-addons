@@ -117,8 +117,8 @@ The layout, navbar, sidebar, callouts and palette swatches are built from Bootst
 
 ## Files
 
-- [`bootstrap-docs.css`](../bootstrap-docs/bootstrap-docs.css) — documentation and grid styles
-- [`bs-code-blocks.js`](../bootstrap-docs/bs-code-blocks.js) — wraps, highlights and adds copy buttons to code blocks
-- [`bs-code-blocks.css`](../bootstrap-docs/bs-code-blocks.css) — standalone code-block styles, if you don't load `bootstrap-docs.css`
-- [`README.md`](../bootstrap-docs/README.md) — resource notes
+- [`bootstrap-docs.css`](../addons/bootstrap-docs/bootstrap-docs.css) — documentation and grid styles
+- [`bs-code-blocks.js`](../addons/bootstrap-docs/bs-code-blocks.js) — wraps, highlights and adds copy buttons to code blocks
+- [`bs-code-blocks.css`](../addons/bootstrap-docs/bs-code-blocks.css) — standalone code-block styles, if you don't load `bootstrap-docs.css`
+- [`README.md`](../addons/bootstrap-docs/README.md) — resource notes
 - [`modules/bootstrap-docs.md`](bootstrap-docs.md) — the Markdown source of this page

@@ -16,12 +16,12 @@ Load the framework CSS and JavaScript. Creating an instance initializes the navi
 
 ```html
 <link rel="stylesheet"
-  href="tv-navigation-framework/tv-navigation-framework.css">
+  href="tv-navigation/tv-navigation.css">
 
 <button class="tv-nav-focusable">Play</button>
 <a class="tv-nav-focusable" href="/browse">Browse</a>
 
-<script src="tv-navigation-framework/tv-navigation-framework.js"></script>
+<script src="tv-navigation/tv-navigation.js"></script>
 <script>
   const tvNavigation = new TVNavigationFramework({
     enableAudio: false
@@ -43,8 +43,8 @@ The framework starts automatically in its constructor; do not call `init()` agai
 
 ## Examples and source
 
-- [example.html](../tv-navigation-framework/example.html) — interactive keyboard navigation test page
-- [Netflix-style demo](../tv-navigation-framework/examples/netflix-demo.html) — larger-screen sample layout
-- [tv-navigation-framework.js](../tv-navigation-framework/tv-navigation-framework.js) — main framework
-- [tv-navigation-framework.css](../tv-navigation-framework/tv-navigation-framework.css) — focus and interface styles
-- [tv-navigation-themes.css](../tv-navigation-framework/tv-navigation-themes.css) — theme styles
+- [example.html](../addons/tv-navigation/examples/test-page.html) — interactive keyboard navigation test page
+- [Netflix-style demo](../addons/tv-navigation/examples/netflix-demo.html) — larger-screen sample layout
+- [tv-navigation.js](../addons/tv-navigation/tv-navigation.js) — main framework
+- [tv-navigation.css](../addons/tv-navigation/tv-navigation.css) — focus and interface styles
+- [tv-navigation-themes.css](../addons/tv-navigation/tv-navigation-themes.css) — theme styles

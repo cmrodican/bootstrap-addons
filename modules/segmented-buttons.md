@@ -38,6 +38,6 @@ For a vertical arrangement, add `btn-segmented-vertical` to the button. Segments
 
 ## Project files
 
-- [segmented-buttons.css](../segmented-buttons/segmented-buttons.css) — reusable styles
-- [segmented-buttons-example.html](../segmented-buttons/segmented-buttons-example.html) — complete demo
-- [README.md](../segmented-buttons/README.md) — quick reference
+- [segmented-buttons.css](../addons/segmented-buttons/segmented-buttons.css) — reusable styles
+- [examples/index.html](../addons/segmented-buttons/examples/index.html) — complete demo
+- [README.md](../addons/segmented-buttons/README.md) — quick reference

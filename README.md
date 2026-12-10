@@ -14,40 +14,51 @@ To publish or update it, configure GitHub Pages in the repository settings to de
 
 ## Repository structure
 
-| Path | Description |
+```
+addons/        # the add-ons: copy files from here into your project
+  <name>/
+    <name>.css / <name>.js   main files
+    examples/                demo pages
+    README.md                documentation
+modules/       # project website: one page per add-on
+site/          # project website: home page styles
+index.html     # project website: home page
+```
+
+| Add-on | Description |
 | --- | --- |
-| [appmenu/](./appmenu) | Desktop-style application menu bar with dynamic actions and modal support. |
-| [css-grid/](./css-grid) | CSS Grid utilities and semantic layout helpers for Bootstrap layouts. |
-| [enhanced-bootstrap-table/](./enhanced-bootstrap-table) | Feature-rich table enhancement with filtering, sorting, resizing, and JSON support. |
-| [segmented-buttons/](./segmented-buttons) | Button group styling for segmented controls and compact action toolbars. |
-| [tv-navigation-framework/](./tv-navigation-framework) | Keyboard-driven navigation designed for TV, kiosk, and remote-control experiences. |
-| [bootstrap-docs/](./bootstrap-docs) | Shared Bootstrap-inspired CSS assets and documentation helpers. |
-| [bsColors.css](./bsColors.css) | Extra Bootstrap color utilities and helper styles. |
-| [LICENSE](./LICENSE) | GNU GPL v2.0 licence text. |
+| [app-menu](./addons/app-menu) | Desktop-style application menu bar with dynamic actions and modal support. |
+| [bootstrap-docs](./addons/bootstrap-docs) | Bootstrap-docs-style layout, callouts and code blocks for your own documentation pages. |
+| [bs-colors](./addons/bs-colors) | Named text and background color classes. |
+| [color-switcher](./addons/color-switcher) | Light, dark and auto color-mode toggle. |
+| [css-grid](./addons/css-grid) | CSS Grid utilities and semantic layout helpers for Bootstrap layouts. |
+| [enhanced-bootstrap-table](./addons/enhanced-bootstrap-table) | Table enhancement with filtering, sorting, resizing, and JSON support. |
+| [segmented-buttons](./addons/segmented-buttons) | Button group styling for segmented controls and compact action toolbars. |
+| [tv-navigation](./addons/tv-navigation) | Keyboard-driven navigation for TV, kiosk, and remote-control experiences. |
 
 ## Featured modules
 
 ### App Menu
-The [appmenu](./appmenu) module adds a desktop-style application menu bar with hover navigation, modal-driven actions, and JavaScript-based menu configuration.
+The [app-menu](./addons/app-menu) module adds a desktop-style application menu bar with hover navigation, modal-driven actions, and JavaScript-based menu configuration.
 
 ### CSS Grid
-The [css-grid](./css-grid) module introduces utility classes that extend Bootstrap layouts with CSS Grid patterns, including responsive column spans and semantic page layouts.
+The [css-grid](./addons/css-grid) module introduces utility classes that extend Bootstrap layouts with CSS Grid patterns, including responsive column spans and semantic page layouts.
 
 ### Enhanced Bootstrap Table
-The [enhanced-bootstrap-table](./enhanced-bootstrap-table) module turns a regular Bootstrap table into a richer data grid with sorting, filters, resizing, and JSON population support.
+The [enhanced-bootstrap-table](./addons/enhanced-bootstrap-table) module turns a regular Bootstrap table into a richer data grid with sorting, filters, resizing, and JSON population support.
 
 ### TV Navigation Framework
-The [tv-navigation-framework](./tv-navigation-framework) module provides keyboard navigation patterns for TVs, remote controls, and kiosk interfaces. It is designed to make static Bootstrap pages easier to navigate without a mouse.
+The [tv-navigation](./addons/tv-navigation) module provides keyboard navigation patterns for TVs, remote controls, and kiosk interfaces. It is designed to make static Bootstrap pages easier to navigate without a mouse.
 
 ### Segmented Buttons
-The [segmented-buttons](./segmented-buttons) module adds horizontally or vertically segmented button layouts for compact action groups and menu-like controls.
+The [segmented-buttons](./addons/segmented-buttons) module adds horizontally or vertically segmented button layouts for compact action groups and menu-like controls.
 
 ### Documentation Pages
-The [bootstrap-docs](./bootstrap-docs) folder contains styles and scripts for documentation pages and component examples. It is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>.
+The [bootstrap-docs](./addons/bootstrap-docs) add-on contains styles and scripts for documentation pages and component examples. It is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>.
 
 ## Getting started
 
-1. Browse the module folders above to choose the component you need.
+1. Browse the add-on folders under `addons/` to choose the component you need.
 2. Open the module's local README, demo HTML file, or example page.
 3. Copy the relevant CSS or JavaScript file into your project and include it alongside Bootstrap.
 4. Customize the component by editing its configuration or example markup.

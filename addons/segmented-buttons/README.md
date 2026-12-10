@@ -14,7 +14,7 @@ This module is useful when a single toolbar or button cluster needs to present s
 ## Files
 
 - `segmented-buttons.css` — main styling for the segmented button pattern
-- `segmented-buttons-example.html` — complete sample page with live usage examples
+- `examples/index.html` — complete sample page with live usage examples
 
 ## Quick usage
 
@@ -29,4 +29,4 @@ For a vertical layout, add the `btn-segmented-vertical` class to the same struct
 
 ## Example page
 
-Open `segmented-buttons-example.html` in a browser to preview the available styles and configurations.
+Open `examples/index.html` in a browser to preview the available styles and configurations.

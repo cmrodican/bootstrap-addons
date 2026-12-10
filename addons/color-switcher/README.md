@@ -6,11 +6,11 @@
 To add to any page, include the css and js files, add the `<svg>` after the opening `<body>` tag, and add the dropdown just before the closing `</body>` tag.
 
 ```html
-<link rel="stylesheet" href="bootstrap-color-switcher.css">
+<link rel="stylesheet" href="color-switcher.css">
 ```
 
 ```html
-<script type="text/javascript" src="bootstrap-color-switcher.js"></script>
+<script type="text/javascript" src="color-switcher.js"></script>
 ```
 
 

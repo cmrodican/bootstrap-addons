@@ -26,9 +26,9 @@ This component requires three files:
 
 | File | Description |
 | :--- | :--- |
-| `index.html` | The main HTML file linking all dependencies and setting up the target containers. |
-| `js/script.js` | Contains the `menuData` configuration, core action handlers, and the menu generation/hover logic. |
-| `css/style.css` | Custom CSS to achieve the slim, desktop-like appearance and hover effects. |
+| `examples/index.html` | The demo HTML file linking all dependencies and setting up the target containers. |
+| `app-menu.js` | Contains the `menuData` configuration, core action handlers, and the menu generation/hover logic. |
+| `app-menu.css` | Custom CSS to achieve the slim, desktop-like appearance and hover effects. |
 
 ### 3. Setup HTML Containers
 

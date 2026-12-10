@@ -13,8 +13,8 @@
 Add a unique `data-column` identifier to each header. A `data-type` enables type-aware sorting.
 
 ```html
-<link rel="stylesheet" href="enhanced-bootstrap-table/enhancedTable.css">
-<script src="enhanced-bootstrap-table/enhancedTable.js"></script>
+<link rel="stylesheet" href="enhanced-bootstrap-table/enhanced-bootstrap-table.css">
+<script src="enhanced-bootstrap-table/enhanced-bootstrap-table.js"></script>
 
 <table class="table resizable-table" id="people">
   <thead><tr>
@@ -32,7 +32,7 @@ Add a unique `data-column` identifier to each header. A `data-type` enables type
 
 <div class="bd-callout bd-callout-info">
 
-For JSON population, include `JSONforEnhancedTable.js` and see the full module README for the data-populator API.
+For JSON population, include `enhanced-bootstrap-table-json.js` and see the full module README for the data-populator API.
 
 </div>
 
@@ -47,7 +47,7 @@ Use values such as `text`, `whole-number`, `decimal`, `currency`, `date`, `time`
 
 ## Project files
 
-- [enhancedTable.js](../enhanced-bootstrap-table/enhancedTable.js) — table interactions
-- [enhancedTable.css](../enhanced-bootstrap-table/enhancedTable.css) — component styles
-- [JSONforEnhancedTable.js](../enhanced-bootstrap-table/JSONforEnhancedTable.js) — optional JSON helper
-- [README.md](../enhanced-bootstrap-table/README.md) — full usage and API reference
+- [enhanced-bootstrap-table.js](../addons/enhanced-bootstrap-table/enhanced-bootstrap-table.js) — table interactions
+- [enhanced-bootstrap-table.css](../addons/enhanced-bootstrap-table/enhanced-bootstrap-table.css) — component styles
+- [enhanced-bootstrap-table-json.js](../addons/enhanced-bootstrap-table/enhanced-bootstrap-table-json.js) — optional JSON helper
+- [README.md](../addons/enhanced-bootstrap-table/README.md) — full usage and API reference

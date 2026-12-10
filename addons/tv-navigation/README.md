@@ -6,10 +6,10 @@ This module focuses on directional movement between focusable elements, making i
 
 ## What it includes
 
-- `tv-navigation-framework.js` — core navigation logic
-- `tv-navigation-framework.css` — base visual styling and focus states
+- `tv-navigation.js` — core navigation logic
+- `tv-navigation.css` — base visual styling and focus states
 - `examples/` — demo pages and sample layouts
-- `tv-navigation-framework-utils.js` — helper utilities for testing and debugging
+- `tv-navigation-utils.js` — helper utilities for testing and debugging
 
 ## Typical use cases
 
@@ -28,8 +28,8 @@ This module focuses on directional movement between focusable elements, making i
 Example:
 
 ```html
-<link rel="stylesheet" href="tv-navigation-framework.css" />
-<script src="tv-navigation-framework.js"></script>
+<link rel="stylesheet" href="tv-navigation.css" />
+<script src="tv-navigation.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const nav = new TVNavigationFramework();
@@ -44,7 +44,7 @@ The `examples/` folder contains interactive demo pages such as the Netflix-style
 
 ## Related files
 
-- `example.html` — simplified test page
-- `example2.html` — alternate implementation example
+- `examples/test-page.html` — simplified test page
+- `examples/simple-navigation.html` — alternate, simplified implementation
 - `examples/index.html` — demonstration hub
 - `examples/netflix-demo.html` — TV-style UI example
