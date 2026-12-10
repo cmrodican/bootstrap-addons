@@ -71,7 +71,7 @@ The [bootstrap-docs](./addons/bootstrap-docs) add-on contains styles and scripts
 
 ## Contributing
 
-Contributions are welcome. If you would like to improve a component, add examples, or document usage more clearly, please open an issue or submit a pull request.
+Contributions are welcome. If you would like to improve a component, add examples, or document usage more clearly, please open an issue or submit a pull request. See [CONTRIBUTING.md](./CONTRIBUTING.md) for how the repository is organized.
 
 ## License
 
