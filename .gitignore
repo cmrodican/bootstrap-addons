@@ -12,3 +12,5 @@ desktop.ini
 # Local backups and scratch copies
 *.bak
 *(copy*)*
+
+NOTES.md

@@ -5,17 +5,17 @@
 
 A powerful, feature-rich enhancement for Bootstrap 5.3 tables that adds advanced searching, filtering, sorting, and column resizing capabilities with a clean, intuitive interface.
 
-## 🚀 Features
+## Features
 
-- ✅ **Advanced Filtering**: Dropdown menus with checkbox filters and search functionality
-- ✅ **Smart Sorting**: Data-type aware sorting (text, numbers, dates, currency, etc.)
-- ✅ **Column Resizing**: Drag to resize table columns
-- ✅ **Data Type Support**: 10 different data types with automatic formatting
-- ✅ **JSON Data Population**: Easy integration with JSON data sources
-- ✅ **Responsive Design**: Mobile-friendly with Bootstrap 5.3
-- ✅ **No other dependencies**: only requires Bootstrap 5.3 and Bootstrap Icons
+- **Advanced Filtering**: Dropdown menus with checkbox filters and search functionality
+- **Smart Sorting**: Data-type aware sorting (text, numbers, dates, currency, etc.)
+- **Column Resizing**: Drag to resize table columns
+- **Data Type Support**: 10 different data types with automatic formatting
+- **JSON Data Population**: Easy integration with JSON data sources
+- **Responsive Design**: Mobile-friendly with Bootstrap 5.3
+- **No other dependencies**: only requires Bootstrap 5.3 and Bootstrap Icons
 
-## 📦 Installation
+## Installation
 
 Download these files and add them to your project:
 
@@ -43,7 +43,7 @@ Then link them after Bootstrap and Bootstrap Icons, adjusting the paths to where
 <script src="enhanced-bootstrap-table-json.js"></script>
 ```
 
-## 🎯 Quick Start
+## Quick Start
 
 ### Basic HTML Structure
 
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 ```
 
-## 📋 Configuration
+## Configuration
 
 ### Table Classes
 
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function() {
 | `data-type` | Data type for smart sorting and formatting | `data-type="currency"` |
 | `data-custom-filters` | Comma-separated list of custom filter options | `data-custom-filters="Active,Pending,Inactive"` |
 
-## 🎛️ Data Types
+## Data Types
 
 The enhanced table supports 10 different data types with automatic sorting and formatting:
 
@@ -156,7 +156,7 @@ The enhanced table supports 10 different data types with automatic sorting and f
 <th data-column="department" data-type="text" data-custom-filters="Engineering,Marketing,Sales,HR">Department</th>
 ```
 
-## 🔧 JavaScript API
+## JavaScript API
 
 ### Basic Enhancement
 
@@ -175,7 +175,7 @@ tableEnhancer.enhance('table-id');
 tableEnhancer.clearAllFilters('table-id');
 ```
 
-## 📊 JSON Data Population
+## JSON Data Population
 
 ### Basic Usage
 
@@ -260,7 +260,7 @@ const newEmployees = [{ name: "Bob Johnson", email: "bob@example.com" }];
 tableDataPopulator.addRows('my-table', newEmployees);
 ```
 
-## 💅 Styling and Customization
+## Styling and Customization
 
 ### Custom Badge Styles
 
@@ -291,7 +291,7 @@ tableDataPopulator.addRows('my-table', newEmployees);
 }
 ```
 
-## 🎨 Complete Example
+## Complete Example
 
 ```html
 <!DOCTYPE html>
@@ -392,27 +392,17 @@ tableDataPopulator.addRows('my-table', newEmployees);
 </html>
 ```
 
-## 🛠️ Browser Support
+## Browser Support
 
 - Chrome 90+
 - Firefox 88+
 - Safari 14+
 - Edge 90+
 
-## 📝 License
+## License
 
 Part of Bootstrap Addons, licensed under the [GNU GPL v2.0](../../LICENSE).
 
-
-
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit issues and enhancement requests on GitHub.
-
-## 📞 Support
-
-For questions or issues, please create an issue on the GitHub repository.
-
----
-
-**Happy coding! 🚀**

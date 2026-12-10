@@ -2,15 +2,11 @@
 
 A curated collection of Bootstrap enhancements, UI controls, and interaction patterns for static websites.
 
-This repository groups small, independent modules that can be dropped into Bootstrap-based projects without a build process or framework setup. Each component is designed to be easy to copy, adapt, and integrate into custom dashboards, admin panels, kiosks, and static marketing sites.
+This repository groups small, independent modules that can be dropped into Bootstrap-based projects without a build process or framework setup. Each component is designed to be easy to copy, adapt, and integrate into custom websites and pages, including dashboards, admin panels, kiosks, other static sites.  Some are bigger than others.
 
 This project is not affiliated with Bootstrap. For the official project, see [bootstrap](https://github.com/twbs/bootstrap) and [getbootstrap.com](https://getbootstrap.com/).
 
-## Project website
 
-The static project website is ready to publish with GitHub Pages at [cmrodican.github.io/bootstrap-addons](https://cmrodican.github.io/bootstrap-addons/). It includes an overview and a page for each add-on. Each add-on page is `site/addon.html?name=<name>`, which renders that add-on's `README.md`, so the README is the single source for its documentation. To add an add-on to the site, add an entry to the list in [site/addon.js](./site/addon.js).
-
-To publish or update it, configure GitHub Pages in the repository settings to deploy from the root of the `main` branch. The site uses plain HTML and CSS and does not require a build step.
 
 ## Repository structure
 
@@ -26,14 +22,14 @@ index.html     # project website: home page
 
 | Add-on | Description |
 | --- | --- |
-| [app-menu](./addons/app-menu) | Desktop-style application menu bar with dynamic actions and modal support. |
+| [app-menu](./addons/app-menu) | Desktop-style application menu bar with dynamic actions and modal support.  Very much a work in progress and not yet ready for production as-is. |
 | [bootstrap-docs](./addons/bootstrap-docs) | Bootstrap-docs-style layout, callouts and code blocks for your own documentation pages. |
 | [bs-colors](./addons/bs-colors) | Named text and background color classes. |
 | [color-switcher](./addons/color-switcher) | Light, dark and auto color-mode toggle. |
 | [css-grid](./addons/css-grid) | CSS Grid utilities and semantic layout helpers for Bootstrap layouts. |
 | [enhanced-bootstrap-table](./addons/enhanced-bootstrap-table) | Table enhancement with filtering, sorting, resizing, and JSON support. |
 | [segmented-buttons](./addons/segmented-buttons) | Button group styling for segmented controls and compact action toolbars. |
-| [tv-navigation](./addons/tv-navigation) | Keyboard-driven navigation for TV, kiosk, and remote-control experiences. |
+| [tv-navigation](./addons/tv-navigation) | Keyboard-driven navigation for TV, kiosk, and remote-control experiences.  Very much a work in progress and not yet ready for production as-is. |
 
 ## Featured modules
 
