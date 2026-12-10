@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhanced Bootstrap Table Example</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
+
+  <!-- Enhanced Table CSS -->
+  <link rel="stylesheet" href="../enhanced-bootstrap-table.css" />
+</head>
+<body>
+  <div class="container-fluid py-4">
+    <div class="row">
+      <div class="col-12">
+        <h1 class="mb-4">Employee Directory</h1>
+
+        <div class="table-container">
+          <table class="table table-striped table-hover resizable-table" id="employee-table">
+            <thead class="table-dark">
+              <tr>
+                <th scope="col" data-column="name" data-type="text">Name</th>
+                <th scope="col" data-column="email" data-type="email-address">Email</th>
+                <th scope="col" data-column="department" data-type="text" data-custom-filters="Engineering,Marketing,Sales,HR,Finance">Department</th>
+                <th scope="col" data-column="salary" data-type="currency">Salary</th>
+                <th scope="col" data-column="status" data-type="text" data-custom-filters="Active,Pending,Inactive">Status</th>
+                <th scope="col" data-column="joinDate" data-type="date">Join Date</th>
+                <th scope="col" data-column="isManager" data-type="true-false">Manager</th>
+                <th scope="col" data-column="phone" data-type="phone-number">Phone</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Data will be populated via JSON -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Enhanced Table JS -->
+  <script src="../enhanced-bootstrap-table.js"></script>
+
+  <!-- JSON Data Populator -->
+  <script src="../enhanced-bootstrap-table-json.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize table enhancer
+      const tableEnhancer = new BootstrapTableEnhancer();
+      tableEnhancer.enhance('employee-table');
+
+      // Sample data
+      const employees = [
+        {
+          name: "John Smith",
+          email: "john.smith@example.com",
+          department: "Engineering",
+          salary: 85000,
+          status: "Active",
+          joinDate: "2022-01-15",
+          isManager: true,
+          phone: "5551234567"
+        },
+        {
+          name: "Sarah Johnson",
+          email: "sarah.johnson@example.com",
+          department: "Marketing",
+          salary: 65000,
+          status: "Active",
+          joinDate: "2021-11-03",
+          isManager: false,
+          phone: "5552345678"
+        }
+      ];
+
+      // Populate table with data
+      tableDataPopulator.populateTable('employee-table', employees, {
+        badgeColumn: 'status',
+        badgeMapping: {
+          'Active': 'bg-success',
+          'Pending': 'bg-warning',
+          'Inactive': 'bg-danger'
+        }
+      });
+    });
+  </script>
+</body>
+</html>

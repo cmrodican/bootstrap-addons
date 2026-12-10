@@ -79,6 +79,9 @@
     if (window.bsCodeBlocks) window.bsCodeBlocks(content)
     else if (window.Prism) Prism.highlightAllUnder(content)
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+
+    // Let the page adjust the rendered content, for example to rewrite links.
+    content.dispatchEvent(new CustomEvent('docs:rendered', { bubbles: true }))
   }
 
   fetch(SOURCE)

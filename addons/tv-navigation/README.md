@@ -50,9 +50,32 @@ The framework starts automatically in its constructor; do not call `init()` agai
 
 </div>
 
-## Usage
+## Options
 
-Use the focusable selector option to match the framework to your UI. The default selector includes buttons, links, form controls, and elements marked with `.tv-nav-focusable`.
+Pass options to the constructor. Anything you leave out keeps its default.
+
+```js
+const tvNavigation = new TVNavigationFramework({
+  enableAudio: false,
+  focusableSelector: '.tv-nav-focusable, button, a'
+});
+```
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `enableAudio` | `true` | Sets up optional audio feedback |
+| `enableGamepad` | `true` | Listens for gamepad input |
+| `enableFocusTrapping` | `true` | Keeps focus inside an open modal |
+| `focusableSelector` | `'.tv-nav-focusable, button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])'` | Elements that can receive focus |
+| `skipSelector` | `'.tv-nav-skip'` | Elements to leave out of navigation |
+| `modalSelector` | `'.modal, .offcanvas, [role="dialog"], [role="alertdialog"]'` | Elements treated as modals for focus trapping |
+| `debugMode` | `false` | Logs navigation details to the console |
+
+<div class="bd-callout bd-callout-info">
+
+`enableVisualFeedback`, `enableKeyboard`, `enableBreadcrumbs`, `enableHelp` and `audioVolume` are also accepted, but the current version doesn't use them yet.
+
+</div>
 
 ## Files
 
@@ -60,8 +83,8 @@ Use the focusable selector option to match the framework to your UI. The default
 - [tv-navigation.css](tv-navigation.css) — focus and interface styles
 - [tv-navigation-themes.css](tv-navigation-themes.css) — optional themes
 - [tv-navigation-utils.js](tv-navigation-utils.js) — helpers for testing and debugging
-- `legacy/` — the earlier v1.0 build, kept for pages that still use it
+- `legacy/` — the earlier v1.0 build; no page in this repository uses it, and it is kept for reference only
 - [examples/test-page.html](examples/test-page.html) — interactive keyboard navigation test page
 - [examples/netflix-demo.html](examples/netflix-demo.html) — larger-screen media layout with themes
 - [examples/index.html](examples/index.html) — demonstration hub
-- [examples/simple-navigation.html](examples/simple-navigation.html) — a simplified implementation, with its own CSS and JavaScript
+- [examples/simple-navigation.html](examples/simple-navigation.html) — a simplified test implementation (`SimpleTVNavigation`) with its own CSS and JavaScript, separate from the framework

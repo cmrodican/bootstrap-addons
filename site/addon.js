@@ -26,7 +26,8 @@
     {
       name: 'enhanced-bootstrap-table',
       label: 'Enhanced Table',
-      description: 'Add filtering, sorting, and column resizing to Bootstrap tables.'
+      description: 'Add filtering, sorting, and column resizing to Bootstrap tables.',
+      links: [['Open the demo', 'examples/index.html']]
     },
     {
       name: 'segmented-buttons',
@@ -100,4 +101,16 @@
   })
 
   document.getElementById('doc-content').dataset.source = dir + 'README.md'
+
+  // A README links to another add-on as ../<name>/README.md, which works on GitHub.
+  // Here, send those links to that add-on's page instead of the raw Markdown.
+  const addonsRoot = new URL('../addons/', location.href)
+  document.addEventListener('docs:rendered', event => {
+    event.target.querySelectorAll('a[href]').forEach(link => {
+      const url = new URL(link.href)
+      if (url.origin !== addonsRoot.origin || !url.pathname.startsWith(addonsRoot.pathname)) return
+      const match = url.pathname.slice(addonsRoot.pathname.length).match(/^([a-z0-9-]+)\/(?:README\.md)?$/)
+      if (match && ADDONS.some(a => a.name === match[1])) link.href = `addon.html?name=${match[1]}${url.hash}`
+    })
+  })
 })()

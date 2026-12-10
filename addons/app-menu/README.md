@@ -45,14 +45,14 @@ Download [app-menu.css](app-menu.css) and [app-menu.js](app-menu.js), then link 
 
 ## Configure the menu
 
-Edit the `menuData` array in `app-menu.js` to define your menu structure.
+The menu is defined by the `menuData` array near the top of `app-menu.js`. While the add-on is in progress there is no separate configuration file, so you edit `app-menu.js` itself.
 
 ```js
 const menuData = [
   {
     label: "File",
     items: [
-      { label: "New", action: "logAction" },
+      { label: "New", action: "logAction", shortcut: "Ctrl+N" },
       // Separators are marked with separator: true
       { label: "---", separator: true },
       { label: "Close", action: "closeApplication" }
@@ -67,6 +67,23 @@ const menuData = [
   }
 ];
 ```
+
+Each top-level entry has a `label` and an `items` array. Each item can use these properties:
+
+| Property | Effect |
+| --- | --- |
+| `label` | Text shown in the menu |
+| `action` | Name of a global function to call, routed through `handleMenuAction()` |
+| `modal` | ID of a Bootstrap modal to open, without the `#` |
+| `separator` | `true` draws a divider instead of an item |
+| `shortcut` | Keyboard shortcut, shown next to the label and handled from the keyboard |
+| `id` | ID for the generated menu item, so you can target it from your own code |
+
+<div class="bd-callout bd-callout-warning">
+
+**Write shortcuts without spaces**, for example `Ctrl+N`. The keyboard handler matches shortcuts in the form `ctrl+n`, so a shortcut written as `Ctrl + N` is displayed but never triggers. The sample `menuData` in `app-menu.js` currently uses the spaced form.
+
+</div>
 
 ## Implement actions
 
@@ -84,17 +101,22 @@ window.closeApplication = function () {
 };
 ```
 
-## Initialize
+`logStatus()` writes to the `#app-status` element. The sample editing and zoom actions also look for `#editor` and `#zoom-level` elements, as in the [demo page](examples/index.html).
 
-The component sets itself up on page load. Keep these calls in your `DOMContentLoaded` listener:
+## Keyboard navigation
 
-```js
-document.addEventListener('DOMContentLoaded', () => {
-  generateMenuBar();
-  createAboutModal(); // only if you use the example About modal
-  initializeDesktopMenuHover();
-});
-```
+| Key | Effect |
+| --- | --- |
+| <kbd>Alt</kbd> | Moves focus to the first top-level menu |
+| <kbd>←</kbd> <kbd>→</kbd> | Move between top-level menus; if a menu is open, open the neighboring one instead |
+| <kbd>↓</kbd> | Open the focused menu, then move down its items |
+| <kbd>↑</kbd> | Move up the items of an open menu |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Open the focused menu, or activate the focused item |
+| <kbd>Esc</kbd> | Close the menu |
+
+## Startup
+
+`app-menu.js` starts itself when the page has loaded, so you don't call anything. On `DOMContentLoaded` it checks that Bootstrap's JavaScript is present, builds the menu bar, creates the sample About modal, and turns on hover switching, keyboard navigation and shortcuts. If something fails, the error is shown in `#app-status`.
 
 ## Files
 

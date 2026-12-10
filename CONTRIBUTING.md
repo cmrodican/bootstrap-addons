@@ -53,6 +53,7 @@ An add-on's `README.md` is its only documentation: GitHub shows it in the folder
 
 - Keep license, contributing and browser-support notes in the root README, not in each add-on's README.
 - Write links relative to the add-on's folder, such as `[demo](examples/index.html)`. They work on GitHub and on the website.
+- Link to another add-on as `../<name>/README.md`. On GitHub that opens its README; on the website it opens its page.
 - Fence a block as `html example` to show a live preview above the code on the website. GitHub shows it as ordinary HTML.
 
 ## Adding an add-on to the website

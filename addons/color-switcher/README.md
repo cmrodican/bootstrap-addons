@@ -5,6 +5,8 @@
 
 A floating light / dark / auto toggle, the same pattern used in the Bootstrap docs. It sets Bootstrap 5.3's `data-bs-theme` attribute and follows the system setting in auto mode.
 
+Every page of the [project website](https://cmrodican.github.io/bootstrap-addons/) uses it: try the button in the bottom-right corner.
+
 ## Requirements
 
 - Bootstrap 5.3 CSS and JavaScript. The toggle is a Bootstrap dropdown.
@@ -127,6 +129,18 @@ Place the dropdown before the closing `</body>` tag:
   </ul>
 </div>
 ```
+
+## Customize the button
+
+The markup uses Bootstrap's `btn-primary`, so the button takes your theme's primary color. `color-switcher.css` also includes an optional `.btn-bd-primary` class with the violet button from the Bootstrap docs; to use it, change `btn-primary` to `btn-bd-primary` on the `#bd-theme` button. If you don't use it, you can delete that rule.
+
+## Credits
+
+Based on the color mode toggler from the [Bootstrap docs](https://getbootstrap.com/docs/5.3/customize/color-modes/), © 2011–2025 The Bootstrap Authors, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). `color-switcher.css` is extracted from the Bootstrap docs examples.
+
+Changes from the original:
+
+- `color-switcher.js` adds a null guard in `showActiveTheme()`, so a page without the `[data-bs-theme-value]` buttons no longer throws an error.
 
 ## Files
 

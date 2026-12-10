@@ -55,13 +55,9 @@ For a vertical arrangement, add `btn-segmented-vertical` to the button. Segments
 
 ### Shaded segments
 
-To shade one segment, for example to set an icon apart from its label, the [example page](examples/index.html) defines a small `bg-darker` utility. It is not part of `segmented-buttons.css`, so add it yourself:
+Add `bg-darker` to a segment to shade it, for example to set an icon apart from its label:
 
-```css
-.bg-darker { background: rgba(0, 0, 0, 0.15); }
-```
-
-```html
+```html example
 <button type="button" class="btn btn-success btn-segmented">
   <span class="bg-darker"><i class="bi bi-check"></i></span>
   <span>Success</span>

@@ -257,139 +257,35 @@ tableDataPopulator.addRows('my-table', newEmployees);
 
 ## Styling and customization
 
-### Custom badge styles
-
-```html
-<!-- In your table data -->
-<td><span class="badge bg-success">Active</span></td>
-<td><span class="badge bg-warning">Pending</span></td>
-<td><span class="badge bg-danger">Inactive</span></td>
-```
-
 ### Custom CSS classes
 
+Override the add-on's classes after loading `enhanced-bootstrap-table.css`. Scope menu rules to table headers so other dropdowns on the page are unaffected:
+
 ```css
-/* Custom filter badge styling */
+/* Filter count badge in a column header */
 .filter-badge {
   font-size: 0.75em;
   margin-left: 5px;
 }
 
-/* Custom dropdown menu styling */
-.dropdown-menu {
+/* Column menus only, not every dropdown on the page */
+.table th .dropdown-menu {
   min-width: 280px;
 }
 
-/* Custom resize handle styling */
-.resize-handle:hover {
-  border-right-color: #your-color !important;
+/* Resize handle */
+.resizable-table th .resize-handle:hover {
+  border-right-color: var(--bs-primary) !important;
 }
 ```
 
 ## Complete example
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Enhanced Bootstrap Table Example</title>
-  
-  <!-- Bootstrap 5.3 CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
-  
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
-  
-  <!-- Enhanced Table CSS -->
-  <link rel="stylesheet" href="enhanced-bootstrap-table.css" />
-</head>
-<body>
-  <div class="container-fluid py-4">
-    <div class="row">
-      <div class="col-12">
-        <h1 class="mb-4">Employee Directory</h1>
-        
-        <div class="table-container">
-          <table class="table table-striped table-hover resizable-table" id="employee-table">
-            <thead class="table-dark">
-              <tr>
-                <th scope="col" data-column="name" data-type="text">Name</th>
-                <th scope="col" data-column="email" data-type="email-address">Email</th>
-                <th scope="col" data-column="department" data-type="text" data-custom-filters="Engineering,Marketing,Sales,HR,Finance">Department</th>
-                <th scope="col" data-column="salary" data-type="currency">Salary</th>
-                <th scope="col" data-column="status" data-type="text" data-custom-filters="Active,Pending,Inactive">Status</th>
-                <th scope="col" data-column="joinDate" data-type="date">Join Date</th>
-                <th scope="col" data-column="isManager" data-type="true-false">Manager</th>
-                <th scope="col" data-column="phone" data-type="phone-number">Phone</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Data will be populated via JSON -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bootstrap 5.3 JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
-  
-  <!-- Enhanced Table JS -->
-  <script src="enhanced-bootstrap-table.js"></script>
-  
-  <!-- JSON Data Populator -->
-  <script src="enhanced-bootstrap-table-json.js"></script>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Initialize table enhancer
-      const tableEnhancer = new BootstrapTableEnhancer();
-      tableEnhancer.enhance('employee-table');
-
-      // Sample data
-      const employees = [
-        {
-          name: "John Smith",
-          email: "john.smith@example.com",
-          department: "Engineering",
-          salary: 85000,
-          status: "Active",
-          joinDate: "2022-01-15",
-          isManager: true,
-          phone: "5551234567"
-        },
-        {
-          name: "Sarah Johnson",
-          email: "sarah.johnson@example.com",
-          department: "Marketing",
-          salary: 65000,
-          status: "Active",
-          joinDate: "2021-11-03",
-          isManager: false,
-          phone: "5552345678"
-        }
-      ];
-
-      // Populate table with data
-      tableDataPopulator.populateTable('employee-table', employees, {
-        badgeColumn: 'status',
-        badgeMapping: {
-          'Active': 'bg-success',
-          'Pending': 'bg-warning',
-          'Inactive': 'bg-danger'
-        }
-      });
-    });
-  </script>
-</body>
-</html>
-```
+[examples/index.html](examples/index.html) is a complete working page: an employee directory filled from JSON, with badges for the status column, custom filters and every data type. Open it in a browser, or copy it as a starting point.
 
 ## Files
 
 - [enhanced-bootstrap-table.css](enhanced-bootstrap-table.css) — table, menu and resize-handle styles
 - [enhanced-bootstrap-table.js](enhanced-bootstrap-table.js) — filtering, sorting and column resizing (`BootstrapTableEnhancer`)
 - [enhanced-bootstrap-table-json.js](enhanced-bootstrap-table-json.js) — optional JSON data populator (`tableDataPopulator`)
+- [examples/index.html](examples/index.html) — complete working example

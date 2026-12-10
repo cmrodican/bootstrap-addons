@@ -1,5 +1,5 @@
 <!-- title: Documentation Pages -->
-<!-- lead: A stylesheet for your own documentation pages and component demos, heavily inspired by and borrowing from Bootstrap 5.3's Documentation Pages.  It is being used to power the documentation pages on this very project, including this one! -->
+<!-- lead: A stylesheet for your own documentation pages and component demos, inspired by Bootstrap 5.3's documentation, and the one that powers these pages. -->
 
 # Documentation Pages
 
@@ -101,7 +101,7 @@ Fence a block as `html example` in your Markdown and `bootstrap-docs.js` renders
 
 ## The grid
 
-The stylesheet also includes Bootstrap's CSS Grid utilities. Set the columns on `.grid` and span them with `.g-col-*`:
+`bootstrap-docs.css` also includes CSS Grid utilities: `.grid` and `.g-col-*`, the same class names as the [CSS Grid](../css-grid/README.md) add-on, which documents them in full.
 
 ```html example
 <div class="grid text-center">
@@ -113,7 +113,7 @@ The stylesheet also includes Bootstrap's CSS Grid utilities. Set the columns on 
 
 <div class="bd-callout bd-callout-warning">
 
-**Check for overlap.** Bootstrap's own `.grid` and `.g-col-*` classes use the same names. Review the file before loading it with a Bootstrap build that already includes the grid.
+**Check for overlap.** Bootstrap's own CSS Grid build and the CSS Grid add-on use the same class names. If you load either alongside `bootstrap-docs.css`, check that their rules agree.
 
 </div>
 
