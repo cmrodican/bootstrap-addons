@@ -1,22 +1,3 @@
-:root {
-        font-family: "Oxygen", sans-serif;
-      }
-
-body {
-        font-family: "Oxygen", sans-serif;
-        background-color: #f8f9fa;
-      }
-
-      h1,
-      h2,
-      h3,
-      h4,
-      h5,
-      h6 {
-        font-family: "Lora", serif;
-        font-weight: 700;
-        color: #55298a;
-      }
 
       .header-section {
         background: linear-gradient(135deg, #55298a 0%, #20cb98 100%);

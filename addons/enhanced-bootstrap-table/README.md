@@ -17,35 +17,31 @@ A powerful, feature-rich enhancement for Bootstrap 5.3 tables that adds advanced
 
 ## 📦 Installation
 
-### CDN Links (Recommended)
+Download these files and add them to your project:
 
-Add these CDN links to your HTML file:
+- [enhanced-bootstrap-table.css](enhanced-bootstrap-table.css)
+- [enhanced-bootstrap-table.js](enhanced-bootstrap-table.js)
+- [enhanced-bootstrap-table-json.js](enhanced-bootstrap-table-json.js) (optional, for JSON data population)
+
+Then link them after Bootstrap and Bootstrap Icons, adjusting the paths to where you saved them:
 
 ```html
-<!-- Bootstrap 5.3 CSS -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-
-<!-- Bootstrap Icons -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+<!-- Bootstrap 5.3 CSS and Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
 
 <!-- Enhanced Table CSS -->
-<link href="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table.css" rel="stylesheet">
+<link rel="stylesheet" href="enhanced-bootstrap-table.css" />
 
 <!-- Bootstrap 5.3 JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
 
 <!-- Enhanced Table JS -->
-<script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table.js"></script>
+<script src="enhanced-bootstrap-table.js"></script>
 
-<!-- JSON Data Populator (Optional) -->
-<script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table-json.js"></script>
+<!-- JSON Data Populator (optional) -->
+<script src="enhanced-bootstrap-table-json.js"></script>
 ```
-
-### Manual Installation
-
-1. Download the files from the GitHub repository
-2. Include the CSS and JS files in your project
-3. Add the script tags to your HTML
 
 ## 🎯 Quick Start
 
@@ -306,13 +302,12 @@ tableDataPopulator.addRows('my-table', newEmployees);
     <title>Enhanced Bootstrap Table Example</title>
     
     <!-- Bootstrap 5.3 CSS -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
     
     <!-- Bootstrap Icons -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
     
     <!-- Enhanced Table CSS -->
-    <link href="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table.css" rel="stylesheet">
+    <link rel="stylesheet" href="enhanced-bootstrap-table.css" />
 </head>
 <body>
     <div class="container-fluid py-4">
@@ -344,13 +339,13 @@ tableDataPopulator.addRows('my-table', newEmployees);
     </div>
 
     <!-- Bootstrap 5.3 JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
     
     <!-- Enhanced Table JS -->
-    <script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table.js"></script>
+    <script src="enhanced-bootstrap-table.js"></script>
     
     <!-- JSON Data Populator -->
-    <script src="https://cdn.jsdelivr.net/gh/cmrodican/bootstrap-addons@main/addons/enhanced-bootstrap-table/enhanced-bootstrap-table-json.js"></script>
+    <script src="enhanced-bootstrap-table-json.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

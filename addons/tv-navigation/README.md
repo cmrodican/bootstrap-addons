@@ -3,6 +3,12 @@
 
 # TV Navigation Framework
 
+<div class="bd-callout bd-callout-warning">
+
+**In progress.** This add-on is still being developed and is not ready for production use. Its features, files and API may change.
+
+</div>
+
 A lightweight navigation layer for Bootstrap-based interfaces designed for remote controls, TV screens, kiosks, or touchless browsing. It moves focus between elements in the direction pressed, so the interface works without a mouse.
 
 ## Navigation features

@@ -1,5 +1,5 @@
 <!-- title: Documentation Pages -->
-<!-- lead: A stylesheet for your own documentation pages and component demos, heavily inspired by and borrowing from Bootstrap 5.3's Documentation Pages. -->
+<!-- lead: A stylesheet for your own documentation pages and component demos, heavily inspired by and borrowing from Bootstrap 5.3's Documentation Pages.  It is being used to power the documentation pages on this very project, inluding this one! -->
 
 # Documentation Pages
 
@@ -7,7 +7,7 @@ On the [project website](https://cmrodican.github.io/bootstrap-addons/site/addon
 
 ## What it is
 
-Documentation Pages is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>. Its stylesheet, `bootstrap-docs.css`, is based on the one that powers the layout and components of [getbootstrap.com/docs](https://getbootstrap.com/docs/). Load it next to Bootstrap 5.3 and you can reuse the same classes in your own docs, demos and component showcases without installing anything.
+Documentation Pages is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>. It's stylesheet, `bootstrap-docs.css`, is based on the one that powers the layout and components of [getbootstrap.com/docs](https://getbootstrap.com/docs/). Load it next to Bootstrap 5.3 and you can reuse the same classes in your own docs, demos and component showcases without installing anything.
 
 <div class="bd-callout bd-callout-info">
 
@@ -20,7 +20,7 @@ Documentation Pages is heavily inspired by and borrows from Bootstrap 5.3's <a h
 Add the stylesheet after Bootstrap:
 
 ```html
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
 <link rel="stylesheet" href="bootstrap-docs.css">
 ```
 
