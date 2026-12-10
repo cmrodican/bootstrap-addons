@@ -50,4 +50,4 @@ Use values such as `text`, `whole-number`, `decimal`, `currency`, `date`, `time`
 - [enhancedTable.js](../enhanced-bootstrap-table/enhancedTable.js) — table interactions
 - [enhancedTable.css](../enhanced-bootstrap-table/enhancedTable.css) — component styles
 - [JSONforEnhancedTable.js](../enhanced-bootstrap-table/JSONforEnhancedTable.js) — optional JSON helper
-- [readme.md](../enhanced-bootstrap-table/readme.md) — full usage and API reference
+- [README.md](../enhanced-bootstrap-table/README.md) — full usage and API reference

@@ -23,7 +23,7 @@ To publish or update it, configure GitHub Pages in the repository settings to de
 | [tv-navigation-framework/](./tv-navigation-framework) | Keyboard-driven navigation designed for TV, kiosk, and remote-control experiences. |
 | [bootstrap-docs/](./bootstrap-docs) | Shared Bootstrap-inspired CSS assets and documentation helpers. |
 | [bsColors.css](./bsColors.css) | Extra Bootstrap color utilities and helper styles. |
-| [LICENSE](./LICENSE) and [license.txt](./license.txt) | Repository licensing information. |
+| [LICENSE](./LICENSE) | GNU GPL v2.0 licence text. |
 
 ## Featured modules
 
@@ -65,7 +65,7 @@ Contributions are welcome. If you would like to improve a component, add example
 
 ## License
 
-This project is licensed under the terms of the [GNU General Public License v2.0](./LICENSE). See [license.txt](./license.txt) for the full text.
+This project is licensed under the terms of the [GNU General Public License v2.0](./LICENSE).
 
 ---
 
