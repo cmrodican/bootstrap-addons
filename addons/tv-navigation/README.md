@@ -1,50 +1,60 @@
+<!-- title: TV Navigation Framework -->
+<!-- lead: Add directional keyboard, gamepad, and remote-style focus navigation to interfaces built for TVs, kiosks, and large screens. -->
+
 # TV Navigation Framework
 
-A lightweight keyboard-navigation layer for Bootstrap-based interfaces that are designed for remote controls, TV screens, kiosks, or touchless browsing.
+A lightweight navigation layer for Bootstrap-based interfaces designed for remote controls, TV screens, kiosks, or touchless browsing. It moves focus between elements in the direction pressed, so the interface works without a mouse.
 
-This module focuses on directional movement between focusable elements, making it easier to build accessible experiences for smart TVs and embedded interfaces without a mouse.
+## Navigation features
 
-## What it includes
+- Directional movement between focusable elements.
+- Keyboard and gamepad support.
+- Focus management for modals and dynamic content.
+- Optional focus styles, help, status, and audio feedback.
 
-- `tv-navigation.js` — core navigation logic
-- `tv-navigation.css` — base visual styling and focus states
-- `examples/` — demo pages and sample layouts
-- `tv-navigation-utils.js` — helper utilities for testing and debugging
-
-## Typical use cases
-
-- smart TV dashboards
-- remote-controlled web apps
-- kiosks and large-screen interfaces
-- accessibility-focused keyboard navigation
+Use the focusable selector option to match the framework to your UI. The default selector includes buttons, links, form controls, and elements marked with `.tv-nav-focusable`.
 
 ## Quick start
 
-1. Include Bootstrap and the framework files in your page.
-2. Add focusable elements to your HTML.
-3. Initialize the framework with your preferred settings.
-4. Use arrow keys or remote-style controls to move focus between items.
-
-Example:
+Load the framework CSS and JavaScript. Creating an instance initialises the navigation behaviour.
 
 ```html
-<link rel="stylesheet" href="tv-navigation.css" />
+<link rel="stylesheet" href="tv-navigation.css">
+
+<button class="tv-nav-focusable">Play</button>
+<a class="tv-nav-focusable" href="/browse">Browse</a>
+
 <script src="tv-navigation.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const nav = new TVNavigationFramework();
-    nav.init();
+  const tvNavigation = new TVNavigationFramework({
+    enableAudio: false
   });
 </script>
 ```
 
+<div class="bd-callout bd-callout-warning">
+
+The framework starts automatically in its constructor; do not call `init()` again. Set `enableAudio: false` if your interface should not initialise optional audio feedback.
+
+</div>
+
+## Good fit for
+
+- Smart TV interfaces
+- Remote-driven kiosks and large-screen interfaces
+- Keyboard-first and accessibility-focused applications
+
+## Files
+
+- [tv-navigation.js](tv-navigation.js) — main framework
+- [tv-navigation.css](tv-navigation.css) — focus and interface styles
+- [tv-navigation-themes.css](tv-navigation-themes.css) — optional themes
+- [tv-navigation-utils.js](tv-navigation-utils.js) — helpers for testing and debugging
+- `legacy/` — the earlier v1.0 build, kept for pages that still use it
+
 ## Examples
 
-The `examples/` folder contains interactive demo pages such as the Netflix-style sample and other navigation test layouts.
-
-## Related files
-
-- `examples/test-page.html` — simplified test page
-- `examples/simple-navigation.html` — alternate, simplified implementation
-- `examples/index.html` — demonstration hub
-- `examples/netflix-demo.html` — TV-style UI example
+- [examples/test-page.html](examples/test-page.html) — interactive keyboard navigation test page
+- [examples/netflix-demo.html](examples/netflix-demo.html) — larger-screen media layout with themes
+- [examples/index.html](examples/index.html) — demonstration hub
+- [examples/simple-navigation.html](examples/simple-navigation.html) — a simplified implementation, with its own CSS and JavaScript

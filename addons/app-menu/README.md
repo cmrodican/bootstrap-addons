@@ -1,109 +1,106 @@
-# Appmenu Addon for Bootstrap Addons
+<!-- title: App Menu -->
+<!-- lead: Bring the familiar File / Edit / View / Help pattern to Bootstrap-powered web applications with a menu configured in JavaScript. -->
 
-A custom, desktop-style application menu bar component built on **Bootstrap 5**, providing a traditional **File/Edit/View/Help** menu experience that is fully dynamic and JavaScript-driven. This component mimics the hover-to-switch behavior common in desktop applications.
+# App Menu
 
-## ✨ Features
+A desktop-style application menu bar built on Bootstrap 5, providing a traditional **File / Edit / View / Help** experience that is generated from JavaScript.
 
-* **Desktop Look & Feel:** Mimics classic desktop menus with a slim bar, underlined first letters on top-level items (via CSS), and a tight layout.
-* **Hover-to-Switch Logic:** Once a menu is opened (either by click or initial hover-click), simply **hovering** over adjacent top-level menu items (e.g., hovering from **File** to **Edit**) will automatically close the current menu and open the new one.
-* **Dynamic Configuration:** The entire menu structure is generated from a simple JavaScript object (`menuData`), making it easy to configure, modify, and extend.
-* **Bootstrap 5 Integration:** Built using standard Bootstrap 5 classes, utilities, and JavaScript components (Dropdowns, Modals).
-* **Action Routing:** All menu items are routed through a single `handleMenuAction(action)` function, simplifying the connection between UI elements and underlying application logic.
-* **Simulated Actions:** Includes handlers for common actions like **Cut/Copy/Paste**, **Zoom In/Out**, and **Full Screen** mode.
+<div class="bd-callout bd-callout-info">
 
-## 🚀 Getting Started
+**It builds on Bootstrap, it doesn't replace it.** Load Bootstrap's CSS and JavaScript first, then the App Menu CSS.
 
-### 1. Prerequisites
-
-This project relies on the following standard libraries:
-
-* **Bootstrap 5.3+ CSS & JS:** Required for styling, dropdowns, and modals.
-* **Bootstrap Icons:** Used for the icon within the About Modal.
-
-### 2. File Structure
-
-This component requires three files:
-
-| File | Description |
-| :--- | :--- |
-| `examples/index.html` | The demo HTML file linking all dependencies and setting up the target containers. |
-| `app-menu.js` | Contains the `menuData` configuration, core action handlers, and the menu generation/hover logic. |
-| `app-menu.css` | Custom CSS to achieve the slim, desktop-like appearance and hover effects. |
-
-### 3. Setup HTML Containers
-
-Ensure your `index.html` has the necessary containers for the dynamic components:
-```
-html
-<div id="navbar-container"></div>
-
-<div id="app-status" class="alert alert-info">
-    Action Status: Ready
 </div>
 
+## Features
+
+- **Desktop look and feel:** a slim bar with underlined first letters on top-level items and a tight layout.
+- **Hover to switch:** once a menu is open, hovering over a neighbouring top-level item (for example from **File** to **Edit**) closes the current menu and opens the new one.
+- **Dynamic configuration:** the whole menu is generated from one JavaScript array (`menuData`).
+- **Bootstrap integration:** uses standard Bootstrap dropdowns, modals and utilities.
+- **Action routing:** every item is routed through one `handleMenuAction(action)` function.
+- **Simulated actions:** includes handlers for Cut / Copy / Paste, Zoom In / Out and Full Screen.
+
+## Requirements
+
+- Bootstrap 5.3+ CSS and JavaScript
+- Bootstrap Icons, for the sample About modal
+
+## Quick start
+
+Start from the [demo page](examples/index.html), which includes the required containers and the Bootstrap bundle.
+
+```html
+<!-- Bootstrap 5.3 and Bootstrap Icons first -->
+<link rel="stylesheet" href="app-menu.css">
+
+<div id="navbar-container"></div>
+<div id="app-status" class="alert alert-info">Action Status: Ready</div>
 <div id="modal-container"></div>
+
+<script src="app-menu.js"></script>
 ```
 
-### 4. Configure Your Menu Data
-Modify the menuData array in script.js to define your application's menu structure.
+## Configure the menu
 
-```
-// Example menu configuration from script.js
+Edit the `menuData` array in `app-menu.js` to define your menu structure.
+
+```js
 const menuData = [
-    {
-        label: "File",
-        items: [
-            { label: "New", action: "logAction" },
-            // Separators are marked with 'separator: true'
-            { label: "---", separator: true },
-            // Menu items can link to a Bootstrap Modal
-            { label: "Close", action: "closeApplication" }
-        ]
-    },
-    {
-        label: "Help",
-        items: [
-            // Menu items open a modal using its ID (e.g., 'aboutModal')
-            { label: "About", modal: "aboutModal" } 
-        ]
-    }
-    // ... other menus
+  {
+    label: "File",
+    items: [
+      { label: "New", action: "logAction" },
+      // Separators are marked with separator: true
+      { label: "---", separator: true },
+      { label: "Close", action: "closeApplication" }
+    ]
+  },
+  {
+    label: "Help",
+    items: [
+      // Open a Bootstrap modal by its ID
+      { label: "About", modal: "aboutModal" }
+    ]
+  }
 ];
 ```
-##  🛠 Usage and Integration
 
-### 1. Implementing Actions
-All functional menu items require an action property, which corresponds to a global JavaScript function name.
+## Implement actions
 
-`script.js` example:
+Each item's `action` names a global JavaScript function.
 
-```
-// This function name is referenced in menuData: { label: "New", action: "logAction" }
-window.logAction = function(action) {
-    logStatus(`Menu Action: ${action} clicked.`);
+```js
+// Referenced in menuData as { label: "New", action: "logAction" }
+window.logAction = function (action) {
+  logStatus(`Menu Action: ${action} clicked.`);
 };
 
-// This function is referenced in menuData: { label: "Close", action: "closeApplication" }
-window.closeApplication = function() {
-    logStatus('Application Closed (Simulated)');
-    // Add your application closing logic here
+// Referenced in menuData as { label: "Close", action: "closeApplication" }
+window.closeApplication = function () {
+  logStatus('Application Closed (Simulated)');
 };
 ```
 
-### 2. Initializing
-The component initializes itself upon page load. Make sure the call to `generateMenuBar()` and `initializeDesktopMenuHover()` is present within your DOMContentLoaded listener.
+## Initialise
 
-`script.js` initialization:
+The component sets itself up on page load. Keep these calls in your `DOMContentLoaded` listener:
 
-```
+```js
 document.addEventListener('DOMContentLoaded', () => {
-    // ... other initializations
-    generateMenuBar();
-    createAboutModal(); // If you are using the example About modal
-    initializeDesktopMenuHover();
+  generateMenuBar();
+  createAboutModal(); // only if you use the example About modal
+  initializeDesktopMenuHover();
 });
 ```
 
+## Files
+
+- [app-menu.js](app-menu.js) — menu configuration, actions, and menu generation and hover logic
+- [app-menu.css](app-menu.css) — menu presentation
+- [examples/index.html](examples/index.html) — working demo
+- [examples/clipboard.html](examples/clipboard.html) — clipboard actions example
+- [examples/find.html](examples/find.html) — find-in-page example
+
 ## License
 
-This product is protected under GNU GPL 3.0
+Part of Bootstrap Addons, licensed under the [GNU GPL v2.0](../../LICENSE).

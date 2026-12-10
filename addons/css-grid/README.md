@@ -1,145 +1,89 @@
-# Grid
-This addon contains two CSS files, which may be used together or separately to add additional functionality to a bootstrap project: `CSS-grid.css` and `semantic-grid.css`. This project is in no way affiliated with Bootstrap, which can be found at `https://github.com/twbs/bootstrap` or `https://getbootstrap.com`.
+<!-- title: CSS Grid -->
+<!-- lead: Use responsive, CSS-only grid utilities alongside Bootstrap, or structure a whole page with semantic layout regions. -->
 
-## CSS Grid (`bs-grid.css`)
+# CSS Grid
 
-This CSS file provides a responsive grid system inspired by Bootstrap's grid, but implemented purely with CSS Grid and custom properties (CSS variables). It enables you to quickly create flexible, responsive layouts with simple utility classes.
+Two stylesheets that can be used together or separately:
 
-### Features
+- `css-grid.css` provides grid utilities such as responsive column spans and start positions.
+- `semantic-grid.css` provides a page-level template using header, navigation, main, sidebar, and footer areas.
 
-- **12-column grid** by default, configurable via CSS variables.
-- **Responsive breakpoints** for `sm`, `md`, `lg`, `xl`, and `xxl` (matching Bootstrap's breakpoints).
-- **Easy column spanning**: Use classes like `.g-col-6` to span 6 columns.
-- **Column start utilities**: Use `.g-start-3` to start an element at column 3.
-- **Gap customization** via the `--bs-gap` variable.
-- **No dependencies**—just pure CSS.
+Neither needs JavaScript, and Bootstrap is optional.
 
-### Usage
+## Utility grid
 
-1. **Include the CSS file** in your HTML:
-    ```html
-    <!-- Link Bootstrap -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.7/css/bootstrap.min.css" integrity="sha512-fw7f+TcMjTb7bpbLJZlP8g2Y4XcCyFZW8uy8HsRZsH/SwbMw0plKHFHr99DN3l04VsYNwvzicUX/6qurvIxbxw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- And then link this file -->
-    <link rel="stylesheet" href="bs-grid.css">
-    ```
+A responsive grid system inspired by Bootstrap's grid, implemented with CSS Grid and custom properties.
 
-2. **Wrap your grid items with `.grid`:**
-    ```html
-    <div class="grid">
-      <div class="g-col-6">Column 1 (spans 6)</div>
-      <div class="g-col-6">Column 2 (spans 6)</div>
-    </div>
-    ```
+- **12 columns** by default, configurable with CSS variables.
+- **Responsive breakpoints** for `sm`, `md`, `lg`, `xl` and `xxl`, matching Bootstrap's.
+- **Column spans** such as `.g-col-6` and **start positions** such as `.g-start-3`.
+- **Gap control** with the `--bs-gap` variable.
 
-3. **Responsive columns:**
-    Use breakpoint classes to change column spans at different screen sizes.
-    ```html
-    <div class="grid">
-      <div class="g-col-12 g-col-md-6 g-col-lg-4">Responsive Column</div>
-      <div class="g-col-12 g-col-md-6 g-col-lg-8">Responsive Column</div>
-    </div>
-    ```
+### Quick start
 
-4. **Customizing rows, columns, and gap:**
-    ```css
-    .grid {
-      --bs-rows: 2;      /* Number of rows */
-      --bs-columns: 6;   /* Number of columns */
-      --bs-gap: 2rem;    /* Grid gap */
-    }
-    ```
-
-5. **Column starts:**
-    ```html
-    <div class="grid">
-      <div class="g-col-4 g-start-3">Starts at column 3, spans 4 columns</div>
-    </div>
-    ```
-
-### Class List Reference
-
-- `.g-col-[N]`: Span `N` columns (1-12).
-- `.g-start-[N]`: Start at column `N` (1-11).
-- Responsive variants:  
-  `.g-col-sm-[N]`, `.g-col-md-[N]`, `.g-col-lg-[N]`, `.g-col-xl-[N]`, `.g-col-xxl-[N]`  
-  `.g-start-sm-[N]`, `.g-start-md-[N]`, `.g-start-lg-[N]`, `.g-start-xl-[N]`, `.g-start-xxl-[N]`
-
-### Example
+Load the stylesheet, create a `.grid` container, and set spans on its children.
 
 ```html
+<link rel="stylesheet" href="css-grid.css">
+```
+
+```html example
 <div class="grid">
-  <div class="g-col-12 g-col-md-8">Main Content</div>
-  <div class="g-col-12 g-col-md-4">Sidebar</div>
+  <div class="g-col-12 g-col-md-8 p-3 bg-body-tertiary border rounded">Main content</div>
+  <div class="g-col-12 g-col-md-4 p-3 bg-body-tertiary border rounded">Sidebar</div>
 </div>
 ```
 
-### Customization
+Start an item at a given column with `.g-start-*`:
 
-You can adjust the number of columns, rows, and gap by overriding the CSS variables on the `.grid` container.
+```html example
+<div class="grid">
+  <div class="g-col-4 g-start-3 p-3 bg-body-tertiary border rounded">Starts at column 3, spans 4</div>
+</div>
+```
+
+### Customise columns, rows and gap
+
+Override the variables on the `.grid` container:
 
 ```css
 .grid {
   --bs-columns: 16;
-  --bs-rows: 1;
+  --bs-rows: 2;
   --bs-gap: 1rem;
 }
 ```
 
-## Bootstrap Semantic Grid Addon (`semantic-grid.css`)
+### Class reference
 
-This addon provides a simple, semantic approach to creating a full-page layout using CSS Grid. It is designed to complement Bootstrap's existing utility-first grid classes (.g-col-*) by focusing on the overall page structure using HTML5 semantic tags like `<header>`, `<main>`, and `<footer>`.
+| Class | Effect |
+| --- | --- |
+| `.g-col-{N}` | Span `N` columns (1–12) |
+| `.g-start-{N}` | Start at column `N` (1–11) |
+| `.g-col-{bp}-{N}` | Span `N` columns from breakpoint `bp` up (`sm`, `md`, `lg`, `xl`, `xxl`) |
+| `.g-start-{bp}-{N}` | Start at column `N` from breakpoint `bp` up |
 
-### Features
+## Semantic page layout
 
-- **Semantic-First Layout: Uses grid-area to map semantic HTML tags to specific areas of the page.
-- **Responsive Design: Automatically stacks content on smaller screens for mobile-first compatibility.
-- **Easy Integration: A single CSS file that can be dropped into any static Bootstrap project.
-- **"Holy Grail" Layout: The default configuration provides a classic and flexible two-column layout with a header, navigation, and footer.
+`semantic-grid.css` maps HTML5 semantic elements to named grid areas, giving a classic "holy grail" layout: header, navigation, main content, sidebar and footer. On smaller screens the areas stack.
 
+Load the stylesheet and wrap the semantic elements in `.grid-container`:
 
-    ```
-
-
-
-
-
-<!-- Your semantic grid addon CSS -->
-<link rel="stylesheet" href="path/to/bootstrap-semantic-grid.css">
-
-Step 2: Structure Your HTML
-Wrap your main page content in a parent container with the .grid-container class. Then, place your semantic HTML tags inside this container.
+```html
+<link rel="stylesheet" href="semantic-grid.css">
 
 <div class="grid-container">
-    <header>
-        <!-- Your header content -->
-        <h1>Site Title</h1>
-    </header>
-
-    <nav>
-        <!-- Your navigation links -->
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
-    </nav>
-
-    <main>
-        <!-- Main content of the page -->
-        <p>This is the main content area.</p>
-    </main>
-
-    <aside>
-        <!-- Sidebar content -->
-        <p>This is the sidebar area.</p>
-    </aside>
-
-    <footer>
-        <!-- Footer content -->
-        <p>&copy; 2024 Your Company</p>
-    </footer>
+  <header>Site title</header>
+  <nav>Navigation</nav>
+  <main>Page content</main>
+  <aside>Sidebar</aside>
+  <footer>Footer</footer>
 </div>
+```
 
-That's it! The CSS in the addon will automatically position these elements to create the responsive layout.
+To change column widths or the arrangement of areas on desktop, edit the `.grid-container` rule. You can add `grid-area` properties for other elements in the same way.
 
-Customization
-You can easily modify the layout to fit your needs by editing the CSS. For example, to change the column widths or the arrangement of the grid areas on desktop, you would edit the .grid-container block. You can also add more grid-area properties to new semantic tags if needed.
+## Files
+
+- [css-grid.css](css-grid.css) — utility grid classes
+- [semantic-grid.css](semantic-grid.css) — semantic page layout

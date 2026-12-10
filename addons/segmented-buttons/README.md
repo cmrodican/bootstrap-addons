@@ -1,22 +1,45 @@
+<!-- title: Segmented Buttons -->
+<!-- lead: Group a set of related actions into a single, polished control with horizontal and vertical segmented button styles. -->
+
 # Segmented Buttons
 
-A compact Bootstrap-friendly styling pattern for grouping actions into segmented controls.
+A Bootstrap-friendly styling pattern that presents several related actions as one cohesive control, for toolbars, button clusters and menu-like action groups.
 
-This module is useful when a single toolbar or button cluster needs to present several related actions as one cohesive control while preserving the overall Bootstrap visual language.
+## Preview
 
-## What it does
+The CSS styles the direct children as connected segments, preserving the outer button shape and adding separators.
 
-- supports horizontal and vertical segmented layouts
-- works with Bootstrap button classes and icons
-- helps create compact menu-like action groups
-- provides a clean demo for common UI patterns
+```html example
+<button type="button" class="btn btn-primary btn-segmented">
+  <span>Day</span>
+  <span>Week</span>
+  <span>Month</span>
+</button>
+```
 
-## Files
+## Quick start
 
-- `segmented-buttons.css` — main styling for the segmented button pattern
-- `examples/index.html` — complete sample page with live usage examples
+Include Bootstrap and the add-on stylesheet, then place segment elements inside a Bootstrap button.
 
-## Quick usage
+```html
+<link rel="stylesheet" href="segmented-buttons.css">
+```
+
+For a vertical arrangement, add `btn-segmented-vertical` to the button. Segments may contain text, icons, or other inline content.
+
+```html example
+<button type="button" class="btn btn-outline-secondary btn-segmented-vertical">
+  <span><i class="bi bi-scissors"></i> Cut</span>
+  <span><i class="bi bi-files"></i> Copy</span>
+  <span><i class="bi bi-clipboard"></i> Paste</span>
+</button>
+```
+
+To shade one segment, for example to set an icon apart from its label, the [example page](examples/index.html) defines a small `bg-darker` utility. It is not part of `segmented-buttons.css`, so add it yourself:
+
+```css
+.bg-darker { background: rgba(0, 0, 0, 0.15); }
+```
 
 ```html
 <button type="button" class="btn btn-success btn-segmented">
@@ -25,8 +48,12 @@ This module is useful when a single toolbar or button cluster needs to present s
 </button>
 ```
 
-For a vertical layout, add the `btn-segmented-vertical` class to the same structure.
+## Requirements
 
-## Example page
+- Bootstrap button styles
+- Bootstrap Icons are optional
 
-Open `examples/index.html` in a browser to preview the available styles and configurations.
+## Files
+
+- [segmented-buttons.css](segmented-buttons.css) — reusable styles
+- [examples/index.html](examples/index.html) — complete demo of the available styles

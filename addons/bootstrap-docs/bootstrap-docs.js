@@ -1,10 +1,10 @@
 // Renders a module's Markdown file into the page using marked.js, styled by bootstrap-docs.css.
-// The file comes from data-source on #doc-content (default: bootstrap-docs.md).
+// The file comes from data-source on #doc-content (default: README.md).
 (() => {
   'use strict'
 
   const content = document.getElementById('doc-content')
-  const SOURCE = content.dataset.source || 'bootstrap-docs.md'
+  const SOURCE = content.dataset.source || 'README.md'
   const toc = document.getElementById('TableOfContents')
 
   const slug = text => text.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '')
@@ -58,6 +58,23 @@
     document.getElementById('doc-lead').textContent = meta('lead') || ''
 
     content.innerHTML = marked.parse(markdown, { renderer, gfm: true })
+
+    // A leading "# Title" repeats the page title shown above the content, so drop it.
+    const h1 = content.firstElementChild
+    if (h1 && h1.tagName === 'H1') {
+      if (!title) document.getElementById('doc-title').textContent = h1.firstChild.textContent
+      h1.remove()
+    }
+
+    // Resolve relative links and images against the Markdown file, not the page,
+    // so one README reads correctly both on GitHub and on the site.
+    const base = new URL(SOURCE, location.href)
+    content.querySelectorAll('a[href], img[src]').forEach(el => {
+      const attr = el.tagName === 'A' ? 'href' : 'src'
+      const value = el.getAttribute(attr)
+      if (!/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(value)) el.setAttribute(attr, new URL(value, base).href)
+    })
+
     buildToc()
     if (window.bsCodeBlocks) window.bsCodeBlocks(content)
     else if (window.Prism) Prism.highlightAllUnder(content)

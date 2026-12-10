@@ -1,4 +1,9 @@
-# Color Switcher for Bootstrap Websites
+<!-- title: Color Switcher -->
+<!-- lead: A light, dark and auto color-mode toggle for Bootstrap 5.3 sites that remembers each visitor's choice. -->
+
+# Color Switcher
+
+A floating light / dark / auto toggle, the same pattern used in the Bootstrap docs. It sets Bootstrap 5.3's `data-bs-theme` attribute and follows the system setting in auto mode.
 
 
 ## Implementation

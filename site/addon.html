@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Add filtering, sorting, and column resizing to Bootstrap tables.">
-    <title>Enhanced Bootstrap Table — Bootstrap Addons</title>
+    <meta name="description" content="">
+    <title>Bootstrap Addons</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/5.3.8/pulse/bootstrap.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.js" integrity="sha512-EqIdUTUWB1cbXz6G2hy/WxW+S/Rlvxj2KGwNXDATKQIvhamAbwBwgQ8Vgq9ON+utM01mZqGMZ7owHpsLQpHgvg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <link rel="stylesheet" href="../addons/bootstrap-docs/bootstrap-docs.css">
@@ -57,26 +57,15 @@
       <aside class="bd-sidebar">
         <nav class="bd-links" aria-label="Add-on pages">
           <strong class="d-block h6 my-2 pb-2 border-bottom">Explore add-ons</strong>
-          <ul class="list-unstyled mb-0 pb-3 pb-md-2 pe-md-2">
-              <li><a class="bd-links-link d-inline-block rounded" href="app-menu.html">App Menu</a></li>
-              <li><a class="bd-links-link d-inline-block rounded" href="css-grid.html">CSS Grid</a></li>
-              <li><a class="bd-links-link d-inline-block rounded active" href="enhanced-bootstrap-table.html" aria-current="page">Enhanced Table</a></li>
-              <li><a class="bd-links-link d-inline-block rounded" href="segmented-buttons.html">Segmented Buttons</a></li>
-              <li><a class="bd-links-link d-inline-block rounded" href="tv-navigation.html">TV Navigation</a></li>
-              <li><a class="bd-links-link d-inline-block rounded" href="bs-colors.html">bsColors</a></li>
-              <li><a class="bd-links-link d-inline-block rounded" href="bootstrap-docs.html">Documentation Pages</a></li>
-              </ul>
+          <ul class="list-unstyled mb-0 pb-3 pb-md-2 pe-md-2" id="addon-nav"></ul>
         </nav>
       </aside>
 
       <main class="bd-main order-1" id="main">
         <div class="bd-intro pt-2 ps-lg-2">
-          <h1 class="bd-title mb-0" id="doc-title">Enhanced Bootstrap Table</h1>
+          <h1 class="bd-title mb-0" id="doc-title"></h1>
           <p class="bd-lead" id="doc-lead"></p>
-          <div class="d-flex flex-wrap gap-2 mb-3">
-            <a class="btn btn-primary" href="../addons/enhanced-bootstrap-table/README.md">Read the full guide <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-            <a class="btn btn-outline-secondary" href="https://github.com/cmrodican/bootstrap-addons/tree/main/addons/enhanced-bootstrap-table">Browse source <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-          </div>
+          <div class="d-flex flex-wrap gap-2 mb-3" id="addon-links"></div>
         </div>
         <div class="bd-toc mt-3 mb-5 my-lg-0 mb-lg-5 px-sm-1 text-body-secondary">
           <button class="btn btn-link p-md-0 mb-2 mb-md-0 text-decoration-none bd-toc-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#tocContents" aria-expanded="false" aria-controls="tocContents">On this page <i class="bi bi-chevron-expand ms-md-2" aria-hidden="true"></i></button>
@@ -86,8 +75,9 @@
             <nav id="TableOfContents"></nav>
           </div>
         </div>
-        <div class="bd-content ps-lg-2" id="doc-content" data-source="enhanced-bootstrap-table.md">
+        <div class="bd-content ps-lg-2" id="doc-content">
           <p class="text-body-secondary">Loading documentation…</p>
+          <noscript><p>This page needs JavaScript. Each add-on's documentation is also its <a href="https://github.com/cmrodican/bootstrap-addons/tree/main/addons">README on GitHub</a>.</p></noscript>
         </div>
       </main>
     </div>
@@ -170,6 +160,7 @@
     </div>
     <script type="text/javascript" src="../addons/color-switcher/color-switcher.js"></script>
     <script src="../addons/bootstrap-docs/bs-code-blocks.js"></script>
+    <script src="addon.js"></script>
     <script src="../addons/bootstrap-docs/bootstrap-docs.js"></script>
   </body>
 </html>

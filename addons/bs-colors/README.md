@@ -1,9 +1,13 @@
 <!-- title: bsColors -->
 <!-- lead: A broad palette of named CSS color helpers, exposed as text and background utility classes for quick styling. -->
 
+# bsColors
+
+Named CSS colors as text and background utility classes.
+
 ## Preview
 
-Text utilities use the `.text-{color-name}` naming pattern, and background utilities use `.bg-{color-name}`.
+Text utilities use the `.text-{color-name}` pattern, and background utilities use `.bg-{color-name}`.
 
 ```html example
 <p class="text-light-coral mb-1">.text-light-coral</p>
@@ -37,6 +41,6 @@ The stylesheet includes text classes and background-color variants. Class names 
 - Plain CSS
 - Works with or without Bootstrap
 
-## Project file
+## Files
 
-- [bs-colors.css](../addons/bs-colors/bs-colors.css) — color utility stylesheet
+- [bs-colors.css](bs-colors.css) — color utility stylesheet

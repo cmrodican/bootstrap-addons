@@ -1,3 +1,6 @@
+<!-- title: Enhanced Bootstrap Table -->
+<!-- lead: Add useful data-table interactions to existing Bootstrap tables: filter values, sort by data type, and resize columns. -->
+
 # Enhanced Bootstrap Table
 
 A powerful, feature-rich enhancement for Bootstrap 5.3 tables that adds advanced searching, filtering, sorting, and column resizing capabilities with a clean, intuitive interface.
@@ -10,7 +13,7 @@ A powerful, feature-rich enhancement for Bootstrap 5.3 tables that adds advanced
 - ✅ **Data Type Support**: 10 different data types with automatic formatting
 - ✅ **JSON Data Population**: Easy integration with JSON data sources
 - ✅ **Responsive Design**: Mobile-friendly with Bootstrap 5.3
-- ✅ **Zero Dependencies**: Only requires Bootstrap 5.3 and Bootstrap Icons
+- ✅ **No other dependencies**: only requires Bootstrap 5.3 and Bootstrap Icons
 
 ## 📦 Installation
 
@@ -403,8 +406,7 @@ tableDataPopulator.addRows('my-table', newEmployees);
 
 ## 📝 License
 
-The Bootstrap Addons project is licensed under the terms of the [GNU General PublicLicense v2.0.  
-See the [LICENSE file](https://github.com/cmrodican/bootstrap-addons/blob/main/LICENSE) for details.
+Part of Bootstrap Addons, licensed under the [GNU GPL v2.0](../../LICENSE).
 
 
 

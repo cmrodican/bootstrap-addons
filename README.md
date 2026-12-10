@@ -8,7 +8,7 @@ This project is not affiliated with Bootstrap. For the official project, see [bo
 
 ## Project website
 
-The static project website is ready to publish with GitHub Pages at [cmrodican.github.io/bootstrap-addons](https://cmrodican.github.io/bootstrap-addons/). It includes an overview and a dedicated page for each add-on.
+The static project website is ready to publish with GitHub Pages at [cmrodican.github.io/bootstrap-addons](https://cmrodican.github.io/bootstrap-addons/). It includes an overview and a page for each add-on. Each add-on page is `site/addon.html?name=<name>`, which renders that add-on's `README.md`, so the README is the single source for its documentation. To add an add-on to the site, add an entry to the list in [site/addon.js](./site/addon.js).
 
 To publish or update it, configure GitHub Pages in the repository settings to deploy from the root of the `main` branch. The site uses plain HTML and CSS and does not require a build step.
 
@@ -20,8 +20,7 @@ addons/        # the add-ons: copy files from here into your project
     <name>.css / <name>.js   main files
     examples/                demo pages
     README.md                documentation
-modules/       # project website: one page per add-on
-site/          # project website: home page styles
+site/          # project website: home page styles and the add-on page template
 index.html     # project website: home page
 ```
 
