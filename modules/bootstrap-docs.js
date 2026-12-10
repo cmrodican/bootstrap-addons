@@ -1,9 +1,10 @@
-// Renders modules/bootstrap-docs.md into the page using marked.js, styled by bootstrap-docs.css.
+// Renders a module's Markdown file into the page using marked.js, styled by bootstrap-docs.css.
+// The file comes from data-source on #doc-content (default: bootstrap-docs.md).
 (() => {
   'use strict'
 
-  const SOURCE = 'bootstrap-docs.md'
   const content = document.getElementById('doc-content')
+  const SOURCE = content.dataset.source || 'bootstrap-docs.md'
   const toc = document.getElementById('TableOfContents')
 
   const slug = text => text.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '')
@@ -17,11 +18,12 @@
     return `<h${level} id="${id}">${text}<a class="anchor-link" href="#${id}" aria-label="Link to this section: ${escapeHtml(text.replace(/<[^>]*>/g, ''))}"></a></h${level}>\n`
   }
 
-  // Fenced code becomes a .highlight block. "html example" also renders a live .bd-example first.
+  // Fenced code becomes a bare <pre><code class="language-*">; bs-code-blocks.js then wraps it
+  // in a .bd-code-snippet with a copy button. "html example" also renders a live .bd-example first.
   renderer.code = (code, infostring) => {
     const [lang = 'plaintext', flag] = (infostring || '').split(/\s+/)
-    const highlight = `<div class="highlight"><pre><code class="language-${lang}">${escapeHtml(code)}</code></pre></div>\n`
-    return flag === 'example' ? `<div class="bd-example">${code}</div>\n${highlight}` : highlight
+    const block = `<pre><code class="language-${lang}">${escapeHtml(code)}</code></pre>\n`
+    return flag === 'example' ? `<div class="bd-example">${code}</div>\n${block}` : block
   }
 
   // Wide tables scroll inside .table-responsive, using the docs table styling.
@@ -57,7 +59,8 @@
 
     content.innerHTML = marked.parse(markdown, { renderer, gfm: true })
     buildToc()
-    if (window.Prism) Prism.highlightAllUnder(content)
+    if (window.bsCodeBlocks) window.bsCodeBlocks(content)
+    else if (window.Prism) Prism.highlightAllUnder(content)
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
   }
 

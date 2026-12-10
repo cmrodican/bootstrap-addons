@@ -1,11 +1,11 @@
-<!-- title: Bootstrap Docs CSS -->
-<!-- lead: A standalone stylesheet that gives your own documentation pages and component demos the look of the official Bootstrap docs. -->
+<!-- title: Documentation Pages -->
+<!-- lead: A stylesheet for your own documentation pages and component demos, heavily inspired by and borrowing from Bootstrap 5.3's Documentation Pages. -->
 
 This page is a live demo. It is written in Markdown, rendered in your browser by [marked.js](https://marked.js.org/), and styled entirely by `bootstrap-docs.css`: the navbar, sidebar, "On this page" table of contents, callouts, examples and code blocks you see here all come from that one file.
 
 ## What it is
 
-`bootstrap-docs.css` is the stylesheet that powers the layout and components of [getbootstrap.com/docs](https://getbootstrap.com/docs/). Load it next to Bootstrap 5.3 and you can reuse the same classes in your own docs, demos and component showcases without installing anything.
+Documentation Pages is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>. Its stylesheet, `bootstrap-docs.css`, is based on the one that powers the layout and components of [getbootstrap.com/docs](https://getbootstrap.com/docs/). Load it next to Bootstrap 5.3 and you can reuse the same classes in your own docs, demos and component showcases without installing anything.
 
 <div class="bd-callout bd-callout-info">
 
@@ -113,10 +113,12 @@ The stylesheet also includes Bootstrap's CSS Grid utilities. Set the columns on 
 
 ## Light and dark mode
 
-The stylesheet defines its colors for both `data-bs-theme="light"` and `data-bs-theme="dark"`. Use the theme button in the corner of this page to switch, and watch the sidebar, callouts and code blocks follow.
+The layout, navbar, sidebar, callouts and palette swatches are built from Bootstrap's CSS variables (`--bs-primary`, `--bs-body-bg`, `--bs-border-color` and so on), so loading any Bootstrap theme, such as a Bootswatch build, gives them its colors. Code blocks are the exception: their syntax highlighting uses the fixed light and dark palettes from the Bootstrap docs, set in the `--base*` and `--bd-pre-bg` variables, which you can override to match your theme. Use the theme button in the corner of this page to switch between light and dark.
 
 ## Files
 
 - [`bootstrap-docs.css`](../bootstrap-docs/bootstrap-docs.css) — documentation and grid styles
+- [`bs-code-blocks.js`](../bootstrap-docs/bs-code-blocks.js) — wraps, highlights and adds copy buttons to code blocks
+- [`bs-code-blocks.css`](../bootstrap-docs/bs-code-blocks.css) — standalone code-block styles, if you don't load `bootstrap-docs.css`
 - [`README.md`](../bootstrap-docs/README.md) — resource notes
 - [`modules/bootstrap-docs.md`](bootstrap-docs.md) — the Markdown source of this page

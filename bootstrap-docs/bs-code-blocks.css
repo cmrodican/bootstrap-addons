@@ -1,0 +1,117 @@
+
+    /* ==========================================================
+       Standalone CSS for Bootstrap Docs style code blocks
+       ========================================================== */
+
+    /* Theme variables (light + dark), copied from the Bootstrap docs */
+    :root,
+    [data-bs-theme="light"] {
+      --bd-pre-bg: var(--bs-tertiary-bg);
+      --base03: #565c64;
+      --base05: #333;
+      --base07: #13795b;
+      --base08: #c6303e;
+      --base09: #087990;
+      --base0A: #6f42c1;
+      --base0B: #084298;
+      --base0C: #084298;
+      --base0E: #ab296a;
+    }
+    [data-bs-theme="dark"] {
+      --bd-pre-bg: #1b1f22;
+      --base03: #868e96;
+      --base05: #abb2bf;
+      --base07: #feb272;
+      --base08: #6edff6;
+      --base09: #feb272;
+      --base0A: #ffe69c;
+      --base0B: #79dfc1;
+      --base0C: #79dfc1;
+      --base0E: #c29ffa;
+    }
+
+    /* Outer wrapper */
+    .bd-code-snippet {
+      position: relative;
+      margin-bottom: 1rem;
+      border: 1px solid var(--bs-border-color);
+      border-radius: var(--bs-border-radius);
+    }
+
+    /* Code area */
+    .highlight {
+      position: relative;
+      padding: .75rem 1.25rem;
+      background-color: var(--bd-pre-bg);
+      border-radius: calc(var(--bs-border-radius) - 1px);
+    }
+    .highlight pre {
+      padding: .25rem 0 .875rem;
+      margin: .8125rem 0 0;
+      overflow: auto;
+      white-space: pre;
+      background-color: transparent;
+      border: 0;
+    }
+    @media (min-width: 992px) {
+      .highlight pre { margin-right: 1.875rem; } /* room for the copy button */
+    }
+    .highlight pre code {
+      font-size: inherit;
+      color: var(--bs-body-color);
+      word-wrap: normal;
+    }
+
+    /* Copy button */
+    .bd-clipboard {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 2;
+    }
+    .btn-clipboard {
+      position: relative;
+      z-index: 2;
+      display: block;
+      padding: .5em;
+      margin-top: 1.25rem;
+      margin-right: .75rem;
+      line-height: 1;
+      color: var(--bs-body-color);
+      background-color: var(--bd-pre-bg);
+      border: 0;
+      border-radius: .25rem;
+    }
+    .btn-clipboard:hover { color: var(--bs-link-hover-color); }
+    .btn-clipboard:focus { z-index: 3; }
+
+    /* "$ " prompt on shell blocks (not selectable, not copied) */
+    .language-bash .line::before,
+    .language-sh .line::before,
+    .language-shell .line::before {
+      display: inline-block;
+      color: var(--base03);
+      content: "$ ";
+      user-select: none;
+    }
+
+    /* Syntax colors (Prism tokens) */
+    .token.comment, .token.prolog, .token.doctype, .token.cdata { color: var(--base03); }
+    .token.punctuation { color: var(--base05); }
+    .token.property { color: var(--base0A); }
+    .token.tag { color: var(--base08); }
+    .token.boolean, .token.number { color: var(--base09); }
+    .token.constant, .token.symbol, .token.deleted { color: var(--base08); }
+    .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted { color: var(--base0C); }
+    .token.operator, .token.entity, .token.url { color: var(--base05); }
+    .token.atrule, .token.attr-value, .token.keyword { color: var(--base0E); }
+    .token.function { color: var(--base0B); }
+    .token.selector, .token.class-name { color: var(--base07); }
+    .token.regex, .token.important { color: var(--base0A); }
+    .token.variable { color: var(--base08); }
+    .token.important, .token.bold { font-weight: 700; }
+    .token.italic { font-style: italic; }
+    .token.entity { cursor: help; }
+    .language-diff .token.deleted { color: #e35d6a; background-color: transparent; }
+    .language-diff .token.inserted { color: #479f76; background-color: transparent; }
+    .language-bash .token.comment, .language-sh .token.comment { color: var(--base03); }

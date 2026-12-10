@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap-style code blocks</title>
+
+  <!-- Bootstrap 5.3 + Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css">
+
+  <!-- Standalone Bootstrap Docs Code Blocks CSS -->
+  <link rel="stylesheet" href="bs-code-blocks.css">
+
+  <!-- Prism (syntax highlighting; the Bootstrap docs use Prism token classes) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+  <style>
+    /* ==========================================================
+       Bootstrap-docs style code blocks
+       ========================================================== */
+
+    /* Theme variables (light + dark), copied from the Bootstrap docs */
+    :root,
+    [data-bs-theme="light"] {
+      --bd-pre-bg: var(--bs-tertiary-bg);
+      --base03: #565c64;
+      --base05: #333;
+      --base07: #13795b;
+      --base08: #c6303e;
+      --base09: #087990;
+      --base0A: #6f42c1;
+      --base0B: #084298;
+      --base0C: #084298;
+      --base0E: #ab296a;
+    }
+    [data-bs-theme="dark"] {
+      --bd-pre-bg: #1b1f22;
+      --base03: #868e96;
+      --base05: #abb2bf;
+      --base07: #feb272;
+      --base08: #6edff6;
+      --base09: #feb272;
+      --base0A: #ffe69c;
+      --base0B: #79dfc1;
+      --base0C: #79dfc1;
+      --base0E: #c29ffa;
+    }
+
+    /* Outer wrapper */
+    .bd-code-snippet {
+      position: relative;
+      margin-bottom: 1rem;
+      border: 1px solid var(--bs-border-color);
+      border-radius: var(--bs-border-radius);
+    }
+
+    /* Code area */
+    .highlight {
+      position: relative;
+      padding: .75rem 1.25rem;
+      background-color: var(--bd-pre-bg);
+      border-radius: calc(var(--bs-border-radius) - 1px);
+    }
+    .highlight pre {
+      padding: .25rem 0 .875rem;
+      margin: .8125rem 0 0;
+      overflow: auto;
+      white-space: pre;
+      background-color: transparent;
+      border: 0;
+    }
+    @media (min-width: 992px) {
+      .highlight pre { margin-right: 1.875rem; } /* room for the copy button */
+    }
+    .highlight pre code {
+      font-size: inherit;
+      color: var(--bs-body-color);
+      word-wrap: normal;
+    }
+
+    /* Copy button */
+    .bd-clipboard {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 2;
+    }
+    .btn-clipboard {
+      position: relative;
+      z-index: 2;
+      display: block;
+      padding: .5em;
+      margin-top: 1.25rem;
+      margin-right: .75rem;
+      line-height: 1;
+      color: var(--bs-body-color);
+      background-color: var(--bd-pre-bg);
+      border: 0;
+      border-radius: .25rem;
+    }
+    .btn-clipboard:hover { color: var(--bs-link-hover-color); }
+    .btn-clipboard:focus { z-index: 3; }
+
+    /* "$ " prompt on shell blocks (not selectable, not copied) */
+    .language-bash .line::before,
+    .language-sh .line::before,
+    .language-shell .line::before {
+      display: inline-block;
+      color: var(--base03);
+      content: "$ ";
+      user-select: none;
+    }
+
+    /* Syntax colors (Prism tokens) */
+    .token.comment, .token.prolog, .token.doctype, .token.cdata { color: var(--base03); }
+    .token.punctuation { color: var(--base05); }
+    .token.property { color: var(--base0A); }
+    .token.tag { color: var(--base08); }
+    .token.boolean, .token.number { color: var(--base09); }
+    .token.constant, .token.symbol, .token.deleted { color: var(--base08); }
+    .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted { color: var(--base0C); }
+    .token.operator, .token.entity, .token.url { color: var(--base05); }
+    .token.atrule, .token.attr-value, .token.keyword { color: var(--base0E); }
+    .token.function { color: var(--base0B); }
+    .token.selector, .token.class-name { color: var(--base07); }
+    .token.regex, .token.important { color: var(--base0A); }
+    .token.variable { color: var(--base08); }
+    .token.important, .token.bold { font-weight: 700; }
+    .token.italic { font-style: italic; }
+    .token.entity { cursor: help; }
+    .language-diff .token.deleted { color: #e35d6a; background-color: transparent; }
+    .language-diff .token.inserted { color: #479f76; background-color: transparent; }
+    .language-bash .token.comment, .language-sh .token.comment { color: var(--base03); }
+  </style>
+</head>
+<body>
+  <main class="container py-5" style="max-width: 800px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="h3 mb-0">Code blocks demo</h1>
+      <button class="btn btn-outline-secondary btn-sm" id="themeToggle" type="button">
+        <i class="bi bi-moon-stars"></i> Toggle dark mode
+      </button>
+    </div>
+    <p>To add these code blocks to your Bootstrap 5.3 site, you will need to include <span class="text-danger">bs-code-blocks.js</span> as well as either <span class="text-danger">bootstrap-docs.css</span> or the standalone <span class="text-danger">bs-code-blocks.css</span>.</p>
+    <pre><code class="language-html">
+&lt;!-- Either the Documentation Pages CSS or the standalone Code Blocks CSS --&gt;
+
+&lt;link rel="stylesheet" href="bootstrap-docs.css"&gt;
+&lt;!-- OR --&gt;
+&lt;link rel="stylesheet" href="bs-code-blocks.css"&gt;
+
+&lt;!-- Code Blocks JS --&gt;
+&lt;script src="bs-code-blocks.js"&gt;&lt;/script&gt;
+    </code></pre>
+    <p>For automatic syntax highlighting, I recommend including <a href="https://github.com/PrismJS/prism">Prism</a> via <a href="https://cdnjs.com/">CDNJS</a>. </p>
+    <pre><code class="language-html">
+&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"&gt;&lt;/script&gt;
+    </code></pre>
+    <p>Just write a plain <code>&lt;pre&gt;&lt;code class="language-…"&gt;</code> and the script wraps it, highlights it, and adds the copy button.</p>
+
+    <h2 class="h5 mt-4">HTML</h2>
+<pre><code class="language-html">&lt;button type="button" class="btn btn-primary"&gt;
+  &lt;i class="bi bi-check2"&gt;&lt;/i&gt; Save changes
+&lt;/button&gt;</code></pre>
+
+    <h2 class="h5 mt-4">CSS</h2>
+<pre><code class="language-css">.card {
+  --bs-card-border-radius: 1rem;
+  border-color: var(--bs-border-color);
+}</code></pre>
+
+    <h2 class="h5 mt-4">JavaScript</h2>
+<pre><code class="language-js">const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+tooltips.forEach(el =&gt; new bootstrap.Tooltip(el));</code></pre>
+
+    <h2 class="h5 mt-4">Shell</h2>
+<pre><code class="language-bash">npm install bootstrap@5.3.8
+npm install bootstrap-icons</code></pre>
+  </main>
+
+  <!-- Bootstrap JS (bundle includes Popper, needed for tooltips) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ==========================================================
+       Bootstrap-docs style code blocks: wrap, highlight, copy
+       ========================================================== */
+    (function () {
+      var COPY_LABEL = 'Copy to clipboard';
+
+      // Remove common leading indentation and surrounding blank lines
+      function tidy(text) {
+        var lines = text.replace(/\r\n?/g, '\n').replace(/^\s*\n/, '').replace(/\s+$/, '').split('\n');
+        var indent = Math.min.apply(null, lines.filter(function (l) { return l.trim(); })
+          .map(function (l) { return l.match(/^[ \t]*/)[0].length; }));
+        if (isFinite(indent) && indent > 0) {
+          lines = lines.map(function (l) { return l.slice(indent); });
+        }
+        return lines.join('\n');
+      }
+
+      // 1. Wrap any bare <pre><code class="language-*"> in the docs markup
+      document.querySelectorAll('pre > code[class*="language-"]').forEach(function (code) {
+        var pre = code.parentElement;
+        if (pre.closest('.bd-code-snippet')) return;
+
+        code.textContent = tidy(code.textContent);
+
+        var snippet = document.createElement('div');
+        snippet.className = 'bd-code-snippet';
+        snippet.innerHTML =
+          '<div class="bd-clipboard">' +
+            '<button type="button" class="btn-clipboard" aria-label="' + COPY_LABEL + '">' +
+              '<i class="bi bi-clipboard"></i>' +
+            '</button>' +
+          '</div>' +
+          '<div class="highlight"></div>';
+
+        pre.parentNode.insertBefore(snippet, pre);
+        snippet.querySelector('.highlight').appendChild(pre);
+
+        // Prism looks for language-* on <pre> as well, so keep them in sync
+        if (!pre.className.match(/language-/)) {
+          pre.className = (pre.className + ' ' + code.className.match(/language-\S+/)[0]).trim();
+        }
+      });
+
+      // 2. Shell blocks: wrap each non-empty line so the "$ " prompt can be drawn in CSS
+      if (window.Prism) {
+        Prism.hooks.add('before-insert', function (env) {
+          if (!/^(bash|sh|shell)$/.test(env.language)) return;
+          env.highlightedCode = env.highlightedCode.split('\n').map(function (line) {
+            return line.trim() ? '<span class="line">' + line + '</span>' : line;
+          }).join('\n');
+        });
+        Prism.highlightAll();
+      }
+
+      // 3. Copy buttons
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:absolute;left:-9999px;top:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        return ok;
+      }
+
+      document.querySelectorAll('.btn-clipboard').forEach(function (btn) {
+        var tip = bootstrap.Tooltip.getOrCreateInstance(btn, { title: COPY_LABEL });
+        var icon = btn.querySelector('.bi');
+        var timer;
+
+        function resetTip() { tip.setContent({ '.tooltip-inner': COPY_LABEL }); }
+
+        btn.addEventListener('click', function () {
+          var highlight = btn.closest('.bd-code-snippet').querySelector('.highlight');
+          var text = highlight.textContent.trim();
+
+          copyText(text).then(function (ok) {
+            if (ok) {
+              tip.setContent({ '.tooltip-inner': 'Copied!' });
+              icon.classList.replace('bi-clipboard', 'bi-check2');
+              clearTimeout(timer);
+              timer = setTimeout(function () { icon.classList.replace('bi-check2', 'bi-clipboard'); }, 2000);
+            } else {
+              tip.setContent({ '.tooltip-inner': (/mac/i.test(navigator.userAgent) ? '⌘' : 'Ctrl-') + 'C to copy' });
+              var pre = highlight.querySelector('pre');
+              var range = document.createRange();
+              range.selectNodeContents(pre);
+              var sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(range);
+            }
+            tip.show();
+            btn.addEventListener('hidden.bs.tooltip', resetTip, { once: true });
+          });
+        });
+      });
+
+      // Demo only: dark mode toggle (delete if you don't need it)
+      var toggle = document.getElementById('themeToggle');
+      if (toggle) toggle.addEventListener('click', function () {
+        var root = document.documentElement;
+        root.setAttribute('data-bs-theme', root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

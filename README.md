@@ -42,8 +42,8 @@ The [tv-navigation-framework](./tv-navigation-framework) module provides keyboar
 ### Segmented Buttons
 The [segmented-buttons](./segmented-buttons) module adds horizontally or vertically segmented button layouts for compact action groups and menu-like controls.
 
-### Bootstrap Docs CSS
-The [bootstrap-docs](./bootstrap-docs) folder contains Bootstrap-inspired documentation styles used for examples and theme assets across the repository.
+### Documentation Pages
+The [bootstrap-docs](./bootstrap-docs) folder contains styles and scripts for documentation pages and component examples. It is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>.
 
 ## Getting started
 

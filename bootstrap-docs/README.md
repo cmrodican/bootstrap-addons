@@ -1,6 +1,6 @@
-# Bootstrap Docs
+# Documentation Pages
 
-This folder contains documentation-oriented CSS assets inspired by bootstrap's design system and reference styles.
+This folder contains styles and scripts for documentation pages and component examples. It is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>.
 
 ## Purpose
 
