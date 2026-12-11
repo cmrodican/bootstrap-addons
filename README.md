@@ -16,7 +16,8 @@ addons/        # the add-ons: copy files from here into your project
     <name>.css / <name>.js   main files
     examples/                demo pages
     README.md                documentation
-site/          # project website: home page styles and the add-on page template
+docs/          # project documentation, such as the Getting Started guide
+site/          # project website: home page styles and the documentation page template (docs.html)
 index.html     # project website: home page
 ```
 
@@ -47,10 +48,11 @@ The [Documentation Pages](./addons/bootstrap-docs) add-on contains styles and sc
 
 ## Getting started
 
-1. Browse the add-on folders under `addons/` to choose the component you need.
-2. Open the module's local README, demo HTML file, or example page.
-3. Copy the relevant CSS or JavaScript file into your project and include it alongside Bootstrap.
-4. Customize the component by editing its configuration or example markup.
+1. Choose an add-on from the table above.
+2. Copy its CSS and JavaScript files into your project.
+3. Link them after Bootstrap, as shown in the add-on's README.
+
+The [Getting Started guide](./docs/getting-started.md) covers requirements, downloading the files, a complete example page and using several add-ons together.
 
 ## Browser support
 

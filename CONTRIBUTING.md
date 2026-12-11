@@ -18,7 +18,7 @@ Name the main files after the folder. Put extra files next to them with the same
 
 ## Documentation
 
-An add-on's `README.md` is its only documentation: GitHub shows it in the folder, and the website renders it at `site/addon.html?name=<name>`.
+An add-on's `README.md` is its only documentation: GitHub shows it in the folder, and the website renders it at `site/docs.html?name=<name>`.
 
 - Start the file with two comments, which the website uses for the page title and introduction:
 
@@ -56,10 +56,16 @@ An add-on's `README.md` is its only documentation: GitHub shows it in the folder
 - Link to another add-on as `../<name>/README.md`. On GitHub that opens its README; on the website it opens its page.
 - Fence a block as `html example` to show a live preview above the code on the website. GitHub shows it as ordinary HTML.
 
+## Documentation pages
+
+Project-wide guides, such as [Getting Started](docs/getting-started.md), live in `docs/` as `<name>.md`. They follow the same rules as an add-on's README: start with the `title` and `lead` comments, and write links relative to the file, such as `../addons/<name>/README.md`.
+
+To add one to the website, add an entry for it to the `DOCS` list in [site/docs.js](site/docs.js). It appears under **Documentation** in the sidebar, at `site/docs.html?name=<name>`.
+
 ## Adding an add-on to the website
 
 1. Create `addons/<name>/` with the layout above.
-2. Add an entry for it to the list in [site/addon.js](site/addon.js). List the stylesheets its live examples need under `css`.
+2. Add an entry for it to the list in [site/docs.js](site/docs.js). List the stylesheets its live examples need under `css`.
 3. Add a card for it to [index.html](index.html).
 
 ## Previewing

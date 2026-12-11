@@ -21,7 +21,8 @@
   // Fenced code becomes a bare <pre><code class="language-*">; bs-code-blocks.js then wraps it
   // in a .bd-code-snippet with a copy button. "html example" also renders a live .bd-example first.
   renderer.code = (code, infostring) => {
-    const [lang = 'plaintext', flag] = (infostring || '').split(/\s+/)
+    const [name, flag] = (infostring || '').trim().split(/\s+/)
+    const lang = name || 'plaintext'
     const block = `<pre><code class="language-${lang}">${escapeHtml(code)}</code></pre>\n`
     return flag === 'example' ? `<div class="bd-example">${code}</div>\n${block}` : block
   }

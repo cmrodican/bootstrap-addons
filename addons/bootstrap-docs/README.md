@@ -5,7 +5,7 @@
 
 Documentation Pages is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>. Its stylesheet, `bootstrap-docs.css`, is based on the one that powers the layout and components of [getbootstrap.com/docs](https://getbootstrap.com/docs/). Load it next to Bootstrap 5.3 and you can reuse the same classes in your own docs, demos and component showcases without installing anything.
 
-On the [project website](https://cmrodican.github.io/bootstrap-addons/site/addon.html?name=bootstrap-docs) this page is a live demo. It is written in Markdown, rendered in your browser by [marked.js](https://marked.js.org/), and styled entirely by `bootstrap-docs.css`: the navbar, sidebar, "On this page" table of contents, callouts, examples and code blocks all come from that one file.
+On the [project website](https://cmrodican.github.io/bootstrap-addons/site/docs.html?name=bootstrap-docs) this page is a live demo. It is written in Markdown, rendered in your browser by [marked.js](https://marked.js.org/), and styled entirely by `bootstrap-docs.css`: the navbar, sidebar, "On this page" table of contents, callouts, examples and code blocks all come from that one file.
 
 ## Requirements
 

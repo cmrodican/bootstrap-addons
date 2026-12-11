@@ -43,8 +43,9 @@
       snippet.querySelector('.highlight').appendChild(pre);
 
       // Prism looks for language-* on <pre> as well, so keep them in sync
-      if (!pre.className.match(/language-/)) {
-        pre.className = (pre.className + ' ' + code.className.match(/language-\S+/)[0]).trim();
+      var lang = code.className.match(/language-\S+/);
+      if (lang && !pre.className.match(/language-/)) {
+        pre.className = (pre.className + ' ' + lang[0]).trim();
       }
     });
   }

@@ -47,7 +47,7 @@
         <a class="navbar-brand d-inline-flex align-items-center gap-2 fw-semibold text-white text-decoration-none" href="../index.html"><span class="brand-mark d-inline-flex align-items-center justify-content-center rounded text-primary bg-white fw-bold px-1" aria-hidden="true">B<span>+</span></span><span>Bootstrap Addons</span></a>
         <ul class="navbar-nav flex-row ms-auto">
           <li class="nav-item"><a class="nav-link px-2" href="../index.html">Overview</a></li>
-          <li class="nav-item"><a class="nav-link px-2 active" href="../index.html#addons">Add-ons</a></li>
+          <li class="nav-item"><a class="nav-link px-2" id="nav-docs" href="docs.html?name=getting-started">Documentation</a></li>
           <li class="nav-item"><a class="nav-link px-2" href="https://github.com/cmrodican/bootstrap-addons"><span class="me-3">Github</span><i class="bi bi-box-arrow-up-right"></i></a></li>
         </ul>
       </nav>
@@ -55,7 +55,9 @@
 
     <div class="container-xxl bd-gutter mt-3 my-md-4 bd-layout">
       <aside class="bd-sidebar">
-        <nav class="bd-links" aria-label="Add-on pages">
+        <nav class="bd-links" aria-label="Documentation and add-on pages">
+          <strong class="d-block h6 my-2 pb-2 border-bottom">Documentation</strong>
+          <ul class="list-unstyled mb-0 pb-3 pb-md-2 pe-md-2" id="doc-nav"></ul>
           <strong class="d-block h6 my-2 pb-2 border-bottom">Explore add-ons</strong>
           <ul class="list-unstyled mb-0 pb-3 pb-md-2 pe-md-2" id="addon-nav"></ul>
         </nav>
@@ -77,7 +79,7 @@
         </div>
         <div class="bd-content ps-lg-2" id="doc-content">
           <p class="text-body-secondary">Loading documentation…</p>
-          <noscript><p>This page needs JavaScript. Each add-on's documentation is also its <a href="https://github.com/cmrodican/bootstrap-addons/tree/main/addons">README on GitHub</a>.</p></noscript>
+          <noscript><p>This page needs JavaScript. The same documentation is on GitHub: the <a href="https://github.com/cmrodican/bootstrap-addons/tree/main/docs">guides</a> and each <a href="https://github.com/cmrodican/bootstrap-addons/tree/main/addons">add-on's README</a>.</p></noscript>
         </div>
       </main>
     </div>
@@ -160,7 +162,7 @@
     </div>
     <script type="text/javascript" src="../addons/color-switcher/color-switcher.js"></script>
     <script src="../addons/bootstrap-docs/bs-code-blocks.js"></script>
-    <script src="addon.js"></script>
+    <script src="docs.js"></script>
     <script src="../addons/bootstrap-docs/bootstrap-docs.js"></script>
   </body>
 </html>

@@ -47,7 +47,7 @@
           </a>
           <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Overview</a></li>
-            <li class="nav-item d-none d-sm-block"><a class="nav-link" href="#addons">Add-ons</a></li>
+            <li class="nav-item"><a class="nav-link" href="site/docs.html?name=getting-started">Documentation</a></li>
             <li class="nav-item"><a class="nav-link" href="https://github.com/cmrodican/bootstrap-addons"><span class="me-3">Github</span><i class="bi bi-box-arrow-up-right"></i></a></li>
           </ul>
         </div>
@@ -82,22 +82,14 @@
         </div>
       </section>
 
-      <section class="container mb-5" aria-label="Project highlights">
-        <div class="row g-0 border rounded bg-body-tertiary py-2">
-          <div class="col-md-4 d-flex align-items-center gap-3 p-3"><span class="value-icon d-inline-flex align-items-center justify-content-center rounded border border-primary-subtle bg-primary-subtle text-primary-emphasis small">01</span><p class="m-0"><strong class="d-block">Pick what you need</strong><small class="text-body-secondary">Independent, focused components</small></p></div>
-          <div class="col-md-4 d-flex align-items-center gap-3 p-3 border-top border-md-top-0 border-start-md"><span class="value-icon d-inline-flex align-items-center justify-content-center rounded border border-primary-subtle bg-primary-subtle text-primary-emphasis small">02</span><p class="m-0"><strong class="d-block">Use your own stack</strong><small class="text-body-secondary">Designed for existing Bootstrap sites</small></p></div>
-          <div class="col-md-4 d-flex align-items-center gap-3 p-3 border-top border-md-top-0 border-start-md"><span class="value-icon d-inline-flex align-items-center justify-content-center rounded border border-primary-subtle bg-primary-subtle text-primary-emphasis small">03</span><p class="m-0"><strong class="d-block">Adapt it freely</strong><small class="text-body-secondary">Readable source to copy and customize</small></p></div>
-        </div>
-      </section>
-
       <section class="container py-5" id="addons">
         <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
-          <div><p class="small fw-bold text-primary mb-1">THE TOOLKIT</p><h2 class="fw-bold mb-0">Find the right add-on</h2></div>
-          <p class="small text-body-secondary mb-0 section-intro">Each component has its own page with a quick overview, source files, and a starting point for using it.</p>
+          <div><p class="small fw-bold text-primary mb-1">THE TOOLKIT</p><h2 class="fw-bold mb-0">Some of our add-ons</h2></div>
+          <p class="small text-body-secondary mb-0 section-intro">Each component has its own page, created using the Documentation Pages addon, with a quick overview, source files, and a starting point for using it.</p>
         </div>
         <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
           <div class="col">
-            <a class="card addon-card h-100 text-decoration-none" href="site/addon.html?name=enhanced-tables">
+            <a class="card addon-card h-100 text-decoration-none" href="site/docs.html?name=enhanced-tables">
               <div class="card-body d-flex flex-column align-items-start">
                 <span class="card-icon d-inline-flex align-items-center justify-content-center rounded border mb-3 text-primary-emphasis bg-primary-subtle border-primary-subtle" aria-hidden="true"><i class="bi bi-table"></i></span>
                 <span class="small fw-bold text-body-secondary mb-1">DATA &amp; DISPLAY</span>
@@ -108,18 +100,18 @@
             </a>
           </div>
           <div class="col">
-            <a class="card addon-card h-100 text-decoration-none" href="site/addon.html?name=color-switcher">
+            <a class="card addon-card h-100 text-decoration-none" href="site/docs.html?name=color-switcher">
               <div class="card-body d-flex flex-column align-items-start">
                 <span class="card-icon d-inline-flex align-items-center justify-content-center rounded border mb-3 text-success-emphasis bg-success-subtle border-success-subtle" aria-hidden="true"><i class="bi bi-circle-half"></i></span>
                 <span class="small fw-bold text-body-secondary mb-1">THEMING</span>
                 <h3 class="h5 fw-bold card-title">Color Switcher</h3>
-                <p class="small text-body-secondary mb-3">A light, dark, and auto color-mode toggle that remembers each visitor's choice.</p>
+                <p class="small text-body-secondary mb-3">A light, dark, and auto color-mode toggle that remembers each visitor's choice.  As seen on Bootstrap's own documentation pages.</p>
                 <span class="d-flex align-items-center justify-content-between w-100 mt-auto pt-3 border-top small fw-semibold">Explore color modes <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
               </div>
             </a>
           </div>
           <div class="col">
-            <a class="card addon-card h-100 text-decoration-none" href="site/addon.html?name=appmenu">
+            <a class="card addon-card h-100 text-decoration-none" href="site/docs.html?name=appmenu">
               <div class="card-body d-flex flex-column align-items-start">
                 <span class="card-icon d-inline-flex align-items-center justify-content-center rounded border mb-3 text-warning-emphasis bg-warning-subtle border-warning-subtle" aria-hidden="true"><i class="bi bi-menu-app"></i></span>
                 <span class="small fw-bold text-body-secondary mb-1">NAVIGATION</span>
@@ -130,7 +122,7 @@
             </a>
           </div>
           <div class="col">
-            <a class="card addon-card h-100 text-decoration-none" href="site/addon.html?name=bootstrap-docs">
+            <a class="card addon-card h-100 text-decoration-none" href="site/docs.html?name=bootstrap-docs">
               <div class="card-body d-flex flex-column align-items-start">
                 <span class="card-icon d-inline-flex align-items-center justify-content-center rounded border mb-3 text-dark-emphasis bg-dark-subtle border-dark-subtle" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></span>
                 <span class="small fw-bold text-body-secondary mb-1">RESOURCE</span>
@@ -141,12 +133,15 @@
             </a>
           </div>
         </div>
+        <div class="d-flex justify-content-end mt-3">
+          <a class="small fw-bold text-decoration-none" href="site/docs.html?name=getting-started">See all <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+        </div>
       </section>
 
       <section class="container mb-5">
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 rounded border border-primary-subtle bg-primary-subtle p-4 p-md-5">
           <div><p class="small fw-bold text-primary-emphasis mb-1">GET STARTED</p><h2 class="fw-bold">Start with one file.</h2><p class="mb-0 install-copy">Choose an add-on, include its CSS or JavaScript, and adapt it to your project. No package manager or compilation needed.</p></div>
-          <a class="btn btn-primary flex-shrink-0" href="https://github.com/cmrodican/bootstrap-addons"><span class="me-3">Browse the source</span><i class="bi bi-arrow-right"></i></a>
+          <a class="btn btn-primary flex-shrink-0" href="site/docs.html?name=getting-started"><span class="me-3">Read Getting Started</span><i class="bi bi-arrow-right"></i></a>
         </div>
       </section>
 
