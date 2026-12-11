@@ -14,3 +14,7 @@ desktop.ini
 *(copy*)*
 
 NOTES.md
+
+# Claude Code local files
+.claude/settings.local.json
+CLAUDE.local.md

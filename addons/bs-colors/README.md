@@ -1,5 +1,5 @@
 <!-- title: bsColors -->
-<!-- lead: A broad palette of named CSS color helpers, exposed as text and background utility classes for quick styling. -->
+<!-- lead: A broad palette of color classes based on named CSS color helpers, exposed as text and background utility classes for quick styling. -->
 
 # bsColors
 
@@ -194,3 +194,7 @@ The 141 colors, each available as `.text-{name}` and `.bg-{name}`:
 ## Files
 
 - [bs-colors.css](bs-colors.css) — color utility stylesheet
+
+## See Also
+
+- [Named Color CSS type - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/named-color)
