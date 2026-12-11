@@ -1,5 +1,5 @@
 /* Custom styling for the menu bar to match the requested height/look */
-        #menubar-container {
+        #appmenu {
             position: sticky;
             top: 0;
             z-index: 1030; /* Above regular content */
@@ -8,43 +8,43 @@
             -moz-user-select: none; /* Firefox */
             -ms-user-select: none; /* IE/Edge */
         }
-        .app-menubar {
-            height: var(--app-menubar-height, 30px);
+        .appmenu-bar {
+            height: var(--appmenu-height, 30px);
             padding: 0;
         }
-        /* Scoped to .menubar so other navs and dropdowns on the page are unaffected */
-        .menubar .nav-link.text-dark {
+        /* Scoped to .appmenu-bar so other navs and dropdowns on the page are unaffected */
+        .appmenu-bar .nav-link.text-dark {
             padding: 0.25rem 0.5rem; /* Reduce padding for a tighter look */
         }
-        .menubar .dropdown-menu {
+        .appmenu-bar .dropdown-menu {
             margin-top: -5px !important;
             border-radius: 0;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
         /* Style for the status output */
-        #app-status {
+        #appmenu-status {
             padding: 10px;
             margin-top: 15px;
             border: 1px dashed #ccc;
             min-height: 50px;
         }
 
-        /* --- Custom Styles for standard desktop application menu bar (menubar class) --- */
-        .menubar .nav-link {
+        /* --- Custom Styles for standard desktop application menu bar (appmenu-bar class) --- */
+        .appmenu-bar .nav-link {
             cursor: default;
         }
         
-        .menubar .nav-link::first-letter {
+        .appmenu-bar .nav-link::first-letter {
             text-decoration: underline;
         }
         
-        .menubar .dropdown-item {
+        .appmenu-bar .dropdown-item {
             width: 300px !important;
             margin-top: 0 !important;
         }
         
-        .menubar .dropdown-item:hover, .menubar .dropdown-item:focus,
-        .menubar .dropdown-item.active, .menubar .dropdown-item:active {
+        .appmenu-bar .dropdown-item:hover, .appmenu-bar .dropdown-item:focus,
+        .appmenu-bar .dropdown-item.active, .appmenu-bar .dropdown-item:active {
             /* Standard hover/active behavior but ensuring default cursor */
             color: var(--bs-dropdown-link-active-color);
             text-decoration: none;
@@ -52,30 +52,30 @@
             cursor: default;
         }
         
-        .menubar .dropdown-toggle::after {
+        .appmenu-bar .dropdown-toggle::after {
             content: none; /* Hides the standard Bootstrap dropdown arrow */
         }
 
         /* Keyboard navigation focus styles */
-        .menubar .dropdown-toggle.focused {
+        .appmenu-bar .dropdown-toggle.focused {
             background-color: #e9ecef;
             outline: 2px solid #0d6efd;
             outline-offset: -2px;
         }
 
         /* Highlight the currently open menu */
-        .menubar .dropdown-toggle.menu-open {
+        .appmenu-bar .dropdown-toggle.menu-open {
             background-color: #0d6efd;
             color: white !important;
         }
 
-        .menubar .dropdown-item:focus,
-        .menubar .dropdown-item.active {
+        .appmenu-bar .dropdown-item:focus,
+        .appmenu-bar .dropdown-item.active {
             outline: none;
         }
 
         /* Keyboard shortcut display */
-        .menubar .dropdown-item {
+        .appmenu-bar .dropdown-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -89,9 +89,9 @@
         }
 
         /* --- Find bar (Edit > Find, Ctrl+F) --- */
-        .app-find-bar {
+        .appmenu-find-bar {
             position: fixed;
-            top: calc(var(--app-menubar-height, 30px) + 0.5rem); /* just below the menu bar */
+            top: calc(var(--appmenu-height, 30px) + 0.5rem); /* just below the menu bar */
             right: 1rem;
             z-index: 1040; /* above the menu bar (1030), below modals and their backdrop (1050+) */
             width: 300px;
@@ -99,12 +99,12 @@
         }
 
         /* Matches use <mark>, so they follow Bootstrap's highlight colours, light and dark */
-        .app-find-match {
+        .appmenu-find-match {
             padding: 0; /* Bootstrap pads <mark>; padding here would shift the text */
             border-radius: 2px;
         }
 
-        .app-find-match.current {
+        .appmenu-find-match.current {
             background-color: var(--bs-primary);
             color: var(--bs-white);
         }

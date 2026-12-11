@@ -9,10 +9,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
     <link href="simple-navigation.css" rel="stylesheet" />
 </head>
-<body class="tv-nav-enabled">
+<body class="tenfoot-enabled">
 
     <!-- Status Indicator -->
-    <div class="tv-nav-status" id="status">Loading...</div>
+    <div class="tenfoot-status" id="status">Loading...</div>
     
     <!-- Debug Info -->
     <div class="debug-info" id="debugInfo">
@@ -30,17 +30,17 @@
             <p class="lead">Use arrow keys to navigate, Enter to select, Escape to go back</p>
             <div class="row">
                 <div class="col-md-4">
-                    <button class="btn btn-primary btn-lg tv-nav-focusable w-100" onclick="testToast('success')">
+                    <button class="btn btn-primary btn-lg tenfoot-focusable w-100" onclick="testToast('success')">
                         Test Success
                     </button>
                 </div>
                 <div class="col-md-4">
-                    <button class="btn btn-warning btn-lg tv-nav-focusable w-100" onclick="testToast('warning')">
+                    <button class="btn btn-warning btn-lg tenfoot-focusable w-100" onclick="testToast('warning')">
                         Test Warning
                     </button>
                 </div>
                 <div class="col-md-4">
-                    <button class="btn btn-danger btn-lg tv-nav-focusable w-100" onclick="testToast('error')">
+                    <button class="btn btn-danger btn-lg tenfoot-focusable w-100" onclick="testToast('error')">
                         Test Error
                     </button>
                 </div>
@@ -53,13 +53,13 @@
             <p>Navigate between these buttons using arrow keys:</p>
             <div class="control-grid">
                 <div></div>
-                <button class="btn btn-outline-primary tv-nav-focusable" onclick="showMessage('Up button clicked')">↑ Up</button>
+                <button class="btn btn-outline-primary tenfoot-focusable" onclick="showMessage('Up button clicked')">↑ Up</button>
                 <div></div>
-                <button class="btn btn-outline-primary tv-nav-focusable" onclick="showMessage('Left button clicked')">← Left</button>
-                <button class="btn btn-primary tv-nav-focusable" onclick="showMessage('Center button clicked')">⚪ Center</button>
-                <button class="btn btn-outline-primary tv-nav-focusable" onclick="showMessage('Right button clicked')">Right →</button>
+                <button class="btn btn-outline-primary tenfoot-focusable" onclick="showMessage('Left button clicked')">← Left</button>
+                <button class="btn btn-primary tenfoot-focusable" onclick="showMessage('Center button clicked')">⚪ Center</button>
+                <button class="btn btn-outline-primary tenfoot-focusable" onclick="showMessage('Right button clicked')">Right →</button>
                 <div></div>
-                <button class="btn btn-outline-primary tv-nav-focusable" onclick="showMessage('Down button clicked')">↓ Down</button>
+                <button class="btn btn-outline-primary tenfoot-focusable" onclick="showMessage('Down button clicked')">↓ Down</button>
                 <div></div>
             </div>
         </section>
@@ -69,7 +69,7 @@
             <h2>Card Navigation Test</h2>
             <div class="row">
                 <div class="col-md-4">
-                    <div class="card tv-nav-focusable h-100" onclick="showMessage('Card 1 selected')">
+                    <div class="card tenfoot-focusable h-100" onclick="showMessage('Card 1 selected')">
                         <div class="card-body text-center">
                             <h5 class="card-title">Card 1</h5>
                             <p class="card-text">This is the first test card</p>
@@ -77,7 +77,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card tv-nav-focusable h-100" onclick="showMessage('Card 2 selected')">
+                    <div class="card tenfoot-focusable h-100" onclick="showMessage('Card 2 selected')">
                         <div class="card-body text-center">
                             <h5 class="card-title">Card 2</h5>
                             <p class="card-text">This is the second test card</p>
@@ -85,7 +85,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card tv-nav-focusable h-100" onclick="showMessage('Card 3 selected')">
+                    <div class="card tenfoot-focusable h-100" onclick="showMessage('Card 3 selected')">
                         <div class="card-body text-center">
                             <h5 class="card-title">Card 3</h5>
                             <p class="card-text">This is the third test card</p>
@@ -103,11 +103,11 @@
                     <form>
                         <div class="mb-3">
                             <label for="testInput1" class="form-label">Test Input 1</label>
-                            <input type="text" class="form-control tv-nav-focusable" id="testInput1" placeholder="Type here...">
+                            <input type="text" class="form-control tenfoot-focusable" id="testInput1" placeholder="Type here...">
                         </div>
                         <div class="mb-3">
                             <label for="testSelect" class="form-label">Test Select</label>
-                            <select class="form-select tv-nav-focusable" id="testSelect">
+                            <select class="form-select tenfoot-focusable" id="testSelect">
                                 <option>Option 1</option>
                                 <option>Option 2</option>
                                 <option>Option 3</option>
@@ -115,28 +115,28 @@
                         </div>
                         <div class="mb-3">
                             <label for="testTextarea" class="form-label">Test Textarea</label>
-                            <textarea class="form-control tv-nav-focusable" id="testTextarea" rows="3" placeholder="Type here..."></textarea>
+                            <textarea class="form-control tenfoot-focusable" id="testTextarea" rows="3" placeholder="Type here..."></textarea>
                         </div>
                     </form>
                 </div>
                 <div class="col-md-6">
                     <div class="form-check mb-2">
-                        <input class="form-check-input tv-nav-focusable" type="checkbox" id="check1">
+                        <input class="form-check-input tenfoot-focusable" type="checkbox" id="check1">
                         <label class="form-check-label" for="check1">Checkbox 1</label>
                     </div>
                     <div class="form-check mb-2">
-                        <input class="form-check-input tv-nav-focusable" type="checkbox" id="check2">
+                        <input class="form-check-input tenfoot-focusable" type="checkbox" id="check2">
                         <label class="form-check-label" for="check2">Checkbox 2</label>
                     </div>
                     <div class="form-check mb-3">
-                        <input class="form-check-input tv-nav-focusable" type="radio" name="radio" id="radio1">
+                        <input class="form-check-input tenfoot-focusable" type="radio" name="radio" id="radio1">
                         <label class="form-check-label" for="radio1">Radio 1</label>
                     </div>
                     <div class="form-check mb-3">
-                        <input class="form-check-input tv-nav-focusable" type="radio" name="radio" id="radio2">
+                        <input class="form-check-input tenfoot-focusable" type="radio" name="radio" id="radio2">
                         <label class="form-check-label" for="radio2">Radio 2</label>
                     </div>
-                    <button class="btn btn-success tv-nav-focusable" onclick="showMessage('Form submitted!')">Submit</button>
+                    <button class="btn btn-success tenfoot-focusable" onclick="showMessage('Form submitted!')">Submit</button>
                 </div>
             </div>
         </section>
@@ -145,22 +145,22 @@
         <section class="test-section">
             <h2>Media Grid Navigation</h2>
             <div class="media-grid">
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 1 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 1 selected')">
                     <div class="media-item">Media 1</div>
                 </div>
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 2 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 2 selected')">
                     <div class="media-item">Media 2</div>
                 </div>
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 3 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 3 selected')">
                     <div class="media-item">Media 3</div>
                 </div>
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 4 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 4 selected')">
                     <div class="media-item">Media 4</div>
                 </div>
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 5 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 5 selected')">
                     <div class="media-item">Media 5</div>
                 </div>
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 6 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 6 selected')">
                     <div class="media-item">Media 6</div>
                 </div>
             </div>
@@ -172,18 +172,18 @@
             <div class="row">
                 <div class="col-md-6">
                     <ul class="list-group">
-                        <li class="list-group-item tv-nav-focusable" onclick="showMessage('List item 1')">List Item 1</li>
-                        <li class="list-group-item tv-nav-focusable" onclick="showMessage('List item 2')">List Item 2</li>
-                        <li class="list-group-item tv-nav-focusable" onclick="showMessage('List item 3')">List Item 3</li>
-                        <li class="list-group-item tv-nav-focusable" onclick="showMessage('List item 4')">List Item 4</li>
+                        <li class="list-group-item tenfoot-focusable" onclick="showMessage('List item 1')">List Item 1</li>
+                        <li class="list-group-item tenfoot-focusable" onclick="showMessage('List item 2')">List Item 2</li>
+                        <li class="list-group-item tenfoot-focusable" onclick="showMessage('List item 3')">List Item 3</li>
+                        <li class="list-group-item tenfoot-focusable" onclick="showMessage('List item 4')">List Item 4</li>
                     </ul>
                 </div>
                 <div class="col-md-6">
                     <div class="btn-group-vertical w-100" role="group">
-                        <button class="btn btn-outline-secondary tv-nav-focusable" onclick="showMessage('Button 1')">Button 1</button>
-                        <button class="btn btn-outline-secondary tv-nav-focusable" onclick="showMessage('Button 2')">Button 2</button>
-                        <button class="btn btn-outline-secondary tv-nav-focusable" onclick="showMessage('Button 3')">Button 3</button>
-                        <button class="btn btn-outline-secondary tv-nav-focusable" onclick="showMessage('Button 4')">Button 4</button>
+                        <button class="btn btn-outline-secondary tenfoot-focusable" onclick="showMessage('Button 1')">Button 1</button>
+                        <button class="btn btn-outline-secondary tenfoot-focusable" onclick="showMessage('Button 2')">Button 2</button>
+                        <button class="btn btn-outline-secondary tenfoot-focusable" onclick="showMessage('Button 3')">Button 3</button>
+                        <button class="btn btn-outline-secondary tenfoot-focusable" onclick="showMessage('Button 4')">Button 4</button>
                     </div>
                 </div>
             </div>
@@ -194,16 +194,16 @@
             <h2>Framework Controls</h2>
             <div class="row">
                 <div class="col-md-3">
-                    <button class="btn btn-info w-100 tv-nav-focusable" onclick="focusFirst()">Focus First</button>
+                    <button class="btn btn-info w-100 tenfoot-focusable" onclick="focusFirst()">Focus First</button>
                 </div>
                 <div class="col-md-3">
-                    <button class="btn btn-secondary w-100 tv-nav-focusable" onclick="showDebugInfo()">Debug Info</button>
+                    <button class="btn btn-secondary w-100 tenfoot-focusable" onclick="showDebugInfo()">Debug Info</button>
                 </div>
                 <div class="col-md-3">
-                    <button class="btn btn-warning w-100 tv-nav-focusable" onclick="resetNavigation()">Reset Nav</button>
+                    <button class="btn btn-warning w-100 tenfoot-focusable" onclick="resetNavigation()">Reset Nav</button>
                 </div>
                 <div class="col-md-3">
-                    <button class="btn btn-outline-primary w-100 tv-nav-focusable" onclick="toggleTheme()">Toggle Theme</button>
+                    <button class="btn btn-outline-primary w-100 tenfoot-focusable" onclick="toggleTheme()">Toggle Theme</button>
                 </div>
             </div>
         </section>

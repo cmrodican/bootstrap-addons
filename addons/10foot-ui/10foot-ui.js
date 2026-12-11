@@ -3,7 +3,7 @@
  * Improvements: Focus trapping, better modal support, dynamic content handling
  */
 
-class TVNavigationFramework {
+class TenFootUI {
   constructor(options = {}) {
     this.options = {
       enableAudio: true,
@@ -13,8 +13,8 @@ class TVNavigationFramework {
       enableBreadcrumbs: true,
       enableHelp: true,
       enableFocusTrapping: true, // NEW: Enable focus trapping for modals
-      focusableSelector: '.tv-nav-focusable, button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])',
-      skipSelector: '.tv-nav-skip',
+      focusableSelector: '.tenfoot-focusable, button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      skipSelector: '.tenfoot-skip',
       modalSelector: '.modal, .offcanvas, [role="dialog"], [role="alertdialog"]',
       audioVolume: 0.3,
       debugMode: false, // NEW: Enable debug logging
@@ -69,7 +69,7 @@ class TVNavigationFramework {
   // NEW: Debug logging
   debug(message, ...args) {
     if (this.options.debugMode) {
-      console.log(`[TVNav] ${message}`, ...args);
+      console.log(`[10foot UI] ${message}`, ...args);
     }
   }
 
@@ -366,7 +366,7 @@ class TVNavigationFramework {
     }
 
     // Try to find a back button
-    const backButton = document.querySelector('[data-tv-nav="back"], .btn-back, .close');
+    const backButton = document.querySelector('[data-tenfoot="back"], .btn-back, .close');
     if (backButton && this.isElementVisible(backButton)) {
       backButton.click();
       this.playSound('select');
@@ -434,12 +434,12 @@ class TVNavigationFramework {
 
     // Remove focus from current element
     if (this.currentFocus) {
-      this.currentFocus.classList.remove('tv-nav-focused');
+      this.currentFocus.classList.remove('tenfoot-focused');
       this.currentFocus.blur();
     }
 
     this.currentFocus = element;
-    element.classList.add('tv-nav-focused');
+    element.classList.add('tenfoot-focused');
     
     // Use setTimeout to ensure element is ready for focus
     setTimeout(() => {
@@ -520,11 +520,11 @@ class TVNavigationFramework {
     
     // Remove UI elements
     const elementsToRemove = [
-      'tv-nav-breadcrumb',
-      'tv-nav-status',
-      'tv-nav-loading',
-      'tv-nav-keyboard',
-      'tv-nav-help'
+      'tenfoot-breadcrumb',
+      'tenfoot-status',
+      'tenfoot-loading',
+      'tenfoot-keyboard',
+      'tenfoot-help'
     ];
     
     elementsToRemove.forEach(id => {
@@ -535,9 +535,9 @@ class TVNavigationFramework {
     });
     
     // Remove classes
-    document.body.classList.remove('tv-nav-enabled');
-    document.querySelectorAll('.tv-nav-focused').forEach(el => {
-      el.classList.remove('tv-nav-focused');
+    document.body.classList.remove('tenfoot-enabled');
+    document.querySelectorAll('.tenfoot-focused').forEach(el => {
+      el.classList.remove('tenfoot-focused');
     });
     
     // Close audio context

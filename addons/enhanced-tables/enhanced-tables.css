@@ -17,21 +17,21 @@
             overflow: visible;
         }
 
-        .table-header-content {
+        .enhanced-tables-header-content {
             display: flex;
             align-items: center;
             justify-content: space-between;
             min-width: 0;
         }
 
-        .table-header-icons {
+        .enhanced-tables-header-icons {
             display: flex;
             align-items: center;
             margin-left: auto;
         }
 
         /* Header title + chevron: click to sort */
-        .table-sort-btn {
+        .enhanced-tables-sort-btn {
             display: inline-flex;
             align-items: center;
             gap: 0.25rem;
@@ -45,34 +45,34 @@
             cursor: pointer;
         }
 
-        .table-sort-btn:focus-visible,
-        .table-header-menu-btn:focus-visible {
+        .enhanced-tables-sort-btn:focus-visible,
+        .enhanced-tables-menu-btn:focus-visible {
             outline: 2px solid var(--bs-primary);
             outline-offset: 2px;
             border-radius: var(--bs-border-radius-sm);
         }
 
-        .table-header-text {
+        .enhanced-tables-header-text {
             min-width: 0;
         }
 
-        .sort-indicator {
+        .enhanced-tables-sort-indicator {
             font-size: 0.75em;
             opacity: 0.4;
             transition: opacity 0.15s ease-in-out;
         }
 
-        .table-sort-btn:hover .sort-indicator,
-        .sort-indicator.active {
+        .enhanced-tables-sort-btn:hover .enhanced-tables-sort-indicator,
+        .enhanced-tables-sort-indicator.active {
             opacity: 1;
         }
 
-        .table-type-icon {
+        .enhanced-tables-type-icon {
             margin-right: 4px;
             opacity: 0.7;
         }
 
-        .table-header-menu-btn {
+        .enhanced-tables-menu-btn {
             background: none;
             border: none;
             color: inherit;
@@ -84,17 +84,17 @@
         }
 
         /* A tint of the header's own text color works on light and dark headers alike */
-        .table-header-menu-btn:hover {
+        .enhanced-tables-menu-btn:hover {
             background-color: color-mix(in srgb, currentColor 15%, transparent);
         }
 
-        .filter-badge {
+        .enhanced-tables-filter-badge {
             font-size: 0.75em;
             margin-left: 5px;
         }
 
         /* Column menus */
-        .table-column-menu {
+        .enhanced-tables-column-menu {
             position: absolute;
             top: 100%;
             left: 0;
@@ -107,35 +107,35 @@
             white-space: normal;
         }
 
-        .dropdown-section {
+        .enhanced-tables-menu-section {
             border-bottom: var(--bs-border-width) solid var(--bs-border-color);
             margin-bottom: 0.5rem;
             padding-bottom: 0.5rem;
         }
 
-        .dropdown-section:last-child {
+        .enhanced-tables-menu-section:last-child {
             border-bottom: none;
             margin-bottom: 0;
             padding-bottom: 0;
         }
 
-        .checkbox-filters {
+        .enhanced-tables-filters {
             max-height: 200px;
             overflow-y: auto;
         }
 
-        .checkbox-filter-item {
+        .enhanced-tables-filter-item {
             padding: 0.25rem 0;
         }
 
         /* Optional wrapper and clear button */
-        .table-container {
+        .enhanced-tables-container {
             box-shadow: var(--bs-box-shadow-sm);
             border-radius: var(--bs-border-radius);
             overflow: visible !important;
         }
 
-        .clear-filters-btn {
+        .enhanced-tables-clear-btn {
             position: absolute;
             top: 10px;
             right: 15px;
@@ -143,7 +143,7 @@
         }
 
         /* Resizable columns */
-        .resizable-table th .resize-handle {
+        .enhanced-tables-resizable th .enhanced-tables-resize-handle {
             position: absolute;
             right: 0;
             top: 0;
@@ -156,11 +156,11 @@
             transition: border-color 0.2s ease;
         }
 
-        .resizable-table th .resize-handle:hover,
-        .resize-handle.resizing {
+        .enhanced-tables-resizable th .enhanced-tables-resize-handle:hover,
+        .enhanced-tables-resize-handle.enhanced-tables-resizing {
             border-right-color: var(--bs-primary);
         }
 
-        .resizable-table th:last-child .resize-handle {
+        .enhanced-tables-resizable th:last-child .enhanced-tables-resize-handle {
             display: none;
         }

@@ -15,23 +15,25 @@
  */
 
 
+(() => {
+
 // ===============================================
 // 1. APPLICATION DATA (The "JSON" configuration)
 // ===============================================
 
 /**
- * Settings. Override any of these by defining window.appMenuSettings
+ * Settings. Override any of these by defining window.appmenuSettings
  * before this script loads, for example:
- *   <script>window.appMenuSettings = { findShortcut: false };</script>
+ *   <script>window.appmenuSettings = { findShortcut: false };</script>
  */
-const appMenuSettings = Object.assign({
+const appmenuSettings = Object.assign({
     // true: Ctrl+F opens the Appmenu Find bar.
     // false: Ctrl+F is left to the browser's own Find; Edit > Find still works.
     findShortcut: true,
     // CSS selector for the element Find searches. null searches the whole page.
     // The menu bar, the Find bar and modals are never searched.
     searchArea: null
-}, window.appMenuSettings || {});
+}, window.appmenuSettings || {});
 
 const menuData = [
     {
@@ -54,7 +56,7 @@ const menuData = [
             { label: "---", separator: true },
             { label: "Select All", action: "selectAllGlobal", shortcut: "Ctrl + A", nativeShortcut: true },
             { label: "---", separator: true },
-            { label: "Find", action: "openFind", shortcut: appMenuSettings.findShortcut ? "Ctrl + F" : undefined }
+            { label: "Find", action: "openFind", shortcut: appmenuSettings.findShortcut ? "Ctrl + F" : undefined }
         ]
     },
     {
@@ -69,8 +71,8 @@ const menuData = [
     {
         label: "Help",
         items: [
-            { label: "Documentation", action: "logAction", id: "docLink", shortcut: "F1" },
-            { label: "About", modal: "aboutModal", shortcut: "F2" } 
+            { label: "Documentation", action: "logAction", id: "appmenu-doc-link", shortcut: "F1" },
+            { label: "About", modal: "appmenu-about-modal", shortcut: "F2" } 
         ]
     }
 ];
@@ -92,10 +94,12 @@ const aboutData = {
 // 2. CORE UTILITY FUNCTIONS
 // ===============================================
 
+/** Menu actions, by the name used in menuData's action property. Add your own with appmenu.actions.name = function (action, label) { ... }. */
+const actions = {};
+
 let currentZoom = 100;
-// Ensure editor, zoomLevelSpan, and statusLog are only accessed after DOMContentLoaded
+// Ensure zoomLevelSpan and statusLog are only accessed after DOMContentLoaded
 // by checking them inside the functions, though they are declared globally for scope.
-let editor;
 let zoomLevelSpan;
 let statusLog;
 let lastEditableFocus = null; // Track last focused editable element
@@ -117,20 +121,20 @@ let menuReturnTarget = null;  // Editable element that lost focus to the menu ba
 
 // Track last focused editable element (the Find bar's own input doesn't count)
 document.addEventListener('focusin', (e) => {
-    if (isEditable(e.target) && !e.target.closest('#app-find-bar')) {
+    if (isEditable(e.target) && !e.target.closest('#appmenu-find-bar')) {
         lastEditableFocus = e.target;
     }
     // Focus moved somewhere other than the menu bar: nothing to return to
-    if (!e.target.closest('#menubar-container')) menuReturnTarget = null;
+    if (!e.target.closest('#appmenu')) menuReturnTarget = null;
 });
 
 // Opening a menu moves focus into the menu bar (Bootstrap focuses the menu's
 // heading, and keyboard navigation focuses menus and items). Remember the
 // editable element that lost focus that way, so Edit actions can return to it.
 document.addEventListener('focusout', (e) => {
-    if (!isEditable(e.target) || e.target.closest('#app-find-bar')) return;
+    if (!isEditable(e.target) || e.target.closest('#appmenu-find-bar')) return;
     const to = e.relatedTarget;
-    menuReturnTarget = to && to.closest('#menubar-container') ? e.target : null;
+    menuReturnTarget = to && to.closest('#appmenu') ? e.target : null;
 });
 
 // Remember the selection inside a contenteditable element, so it can be
@@ -152,7 +156,7 @@ document.addEventListener('selectionchange', () => {
 function restoreEditableFocus() {
     const active = document.activeElement;
     const target = menuReturnTarget;
-    if (!active || !active.closest('#menubar-container')) return;
+    if (!active || !active.closest('#appmenu')) return;
     if (!target || !target.isConnected) return;
 
     target.focus(); // inputs and textareas keep their own selection
@@ -183,18 +187,17 @@ function preview(text) {
 
 /**
  * Generic handler to route menu clicks to specific functions.
- * The function name is passed as a string from the menuData. The function
+ * The action name is passed as a string from the menuData and looked up in actions. The function
  * receives the action name and the menu item's label, for example
  * ('logAction', 'New'), so one function can serve several items.
  */
-window.handleMenuAction = function(action, label) {
-    // This allows the function string to be called as a global function
-    if (typeof window[action] === 'function') {
-        window[action](action, label);
+function handleMenuAction(action, label) {
+    if (typeof actions[action] === 'function') {
+        actions[action](action, label);
     } else {
         logStatus(`Action not implemented: ${action}`);
     }
-};
+}
 
 /**
  * Logs status messages to the UI. The message is inserted as text, so copied
@@ -202,7 +205,7 @@ window.handleMenuAction = function(action, label) {
  */
 function logStatus(message, label = `${new Date().toLocaleTimeString()}:`) {
     // We ensure statusLog is available before logging
-    if (!statusLog) statusLog = document.getElementById('app-status');
+    if (!statusLog) statusLog = document.getElementById('appmenu-status');
     if (statusLog) {
         const strong = document.createElement('strong');
         strong.textContent = label;
@@ -211,7 +214,7 @@ function logStatus(message, label = `${new Date().toLocaleTimeString()}:`) {
 }
 
 /** Toggles the application into or out of full-screen mode. */
-window.toggleFullScreen = function() {
+actions.toggleFullScreen = function() {
     if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().then(() => {
             logStatus('Entered Full Screen Mode');
@@ -228,13 +231,13 @@ window.toggleFullScreen = function() {
 };
 
 /** Simulates closing the application (or perhaps reloading the page). */
-window.closeApplication = function() {
+actions.closeApplication = function() {
     logStatus('Application Closed (Simulated - No action taken in this environment)');
     // In a real application, this might close a window or navigate away.
 };
 
 /** Cuts the selection: removes it from an editable element, or copies non-editable text. */
-window.performCut = async function() {
+actions.performCut = async function() {
     restoreEditableFocus();
     const selected = getSelectedText();
     if (!selected) {
@@ -279,7 +282,7 @@ window.performCut = async function() {
 };
 
 /** Selects all text in the active element or entire page. */
-window.selectAllGlobal = function() {
+actions.selectAllGlobal = function() {
     restoreEditableFocus();
     const el = document.activeElement;
 
@@ -308,7 +311,7 @@ window.selectAllGlobal = function() {
 };
 
 /** Copies the selected text to the clipboard. */
-window.performCopy = async function() {
+actions.performCopy = async function() {
     restoreEditableFocus();
     const selected = getSelectedText();
     if (!selected) {
@@ -330,7 +333,7 @@ window.performCopy = async function() {
 };
 
 /** Pastes clipboard text into the focused (or last focused) editable element. */
-window.performPaste = async function() {
+actions.performPaste = async function() {
     restoreEditableFocus();
     // Prefer current active editable; otherwise fallback to lastEditableFocus
     let el = document.activeElement;
@@ -368,8 +371,8 @@ window.performPaste = async function() {
 };
 
 /** Increases the simulated zoom level. */
-window.zoomIn = function() {
-    if (!zoomLevelSpan) zoomLevelSpan = document.getElementById('zoom-level');
+actions.zoomIn = function() {
+    if (!zoomLevelSpan) zoomLevelSpan = document.getElementById('appmenu-zoom-level');
     currentZoom += 10;
     if (currentZoom > 200) currentZoom = 200; // Cap zoom
     document.body.style.zoom = currentZoom + '%';
@@ -378,8 +381,8 @@ window.zoomIn = function() {
 };
 
 /** Decreases the simulated zoom level. */
-window.zoomOut = function() {
-    if (!zoomLevelSpan) zoomLevelSpan = document.getElementById('zoom-level');
+actions.zoomOut = function() {
+    if (!zoomLevelSpan) zoomLevelSpan = document.getElementById('appmenu-zoom-level');
     currentZoom -= 10;
     if (currentZoom < 50) currentZoom = 50; // Cap zoom
     document.body.style.zoom = currentZoom + '%';
@@ -388,7 +391,7 @@ window.zoomOut = function() {
 };
 
 /** Logs the menu item that was chosen, by label (New, Open, Save...). */
-window.logAction = function(action, label) {
+actions.logAction = function(action, label) {
     logStatus(`Menu Action: ${label || action}`);
 };
 
@@ -414,7 +417,7 @@ const createDropdownItems = (items) => {
         // Set Bootstrap attributes for modal links
         const dataToggleAttr = item.modal ? `data-bs-toggle="modal" data-bs-target="#${item.modal}"` : '';
 
-        // Set ID for specific targeting (like 'docLink')
+        // Set ID for specific targeting (like 'appmenu-doc-link')
         const idAttr = item.id ? `id="${item.id}"` : '';
 
         // Add shortcut display if present
@@ -435,11 +438,11 @@ const createDropdownItems = (items) => {
 /** Generates a full Bootstrap menubar using the menuData configuration. */
 
 function generateMenuBar() {
-    const menubarContainer = document.getElementById('menubar-container');
+    const appmenuContainer = document.getElementById('appmenu');
 
-    if (!menubarContainer) {
-        console.error('menubar-container element not found!');
-        throw new Error('menubar-container element not found');
+    if (!appmenuContainer) {
+        console.error('#appmenu element not found!');
+        throw new Error('#appmenu element not found');
     }
 
     // Generate the list of top-level menu items
@@ -461,9 +464,9 @@ function generateMenuBar() {
     // Wrap all menu items in the menu bar.
     // navbar, navbar-expand and navbar-nav are Bootstrap's own classes and must keep
     // these names: Bootstrap's layout and dropdown positioning depend on them.
-    // The menu bar's own styling hooks are app-menubar and menubar.
+    // The menu bar's own styling hook is appmenu-bar.
     const menuBarHTML = `
-        <nav class="navbar navbar-expand bg-white text-dark app-menubar menubar" aria-label="Application menu">
+        <nav class="navbar navbar-expand bg-white text-dark appmenu-bar" aria-label="Application menu">
             <div class="container-fluid shadow">
                 <ul class="navbar-nav me-auto">
                     ${navItems}
@@ -472,7 +475,7 @@ function generateMenuBar() {
         </nav>
     `;
 
-    menubarContainer.innerHTML = menuBarHTML;
+    appmenuContainer.innerHTML = menuBarHTML;
 }
 
 /**
@@ -482,7 +485,7 @@ function generateMenuBar() {
  * - click is cancelled so the href="#" links don't jump to the top of the page.
  */
 function initializeMenuItemClicks() {
-    const menubar = document.getElementById('menubar-container');
+    const menubar = document.getElementById('appmenu');
 
     menubar.addEventListener('mousedown', (e) => {
         if (e.target.closest('.dropdown-item')) e.preventDefault();
@@ -503,20 +506,20 @@ function initializeMenuItemClicks() {
 
 function createAboutModal() {
     const data = aboutData;
-    const container = document.getElementById('modal-container');
+    const container = document.getElementById('appmenu-modal-container');
 
     if (!container) {
-        console.error('modal-container element not found!');
-        throw new Error('modal-container element not found');
+        console.error('appmenu-modal-container element not found!');
+        throw new Error('appmenu-modal-container element not found');
     }
 
     const modalHTML = `
-        <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
+        <div class="modal fade" id="appmenu-about-modal" tabindex="-1" aria-labelledby="appmenu-about-modal-label" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <!-- Modal Header -->
                     <div class="modal-header bg-primary text-white">
-                        <h1 class="fs-5" id="aboutModalLabel">${data.modalTitle}</h1>
+                        <h1 class="fs-5" id="appmenu-about-modal-label">${data.modalTitle}</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="border: 2px black solid"></button>
                     </div>
                     
@@ -591,9 +594,8 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log('✓ Bootstrap library detected');
 
         // Initialize global elements once the DOM is ready
-        editor = document.getElementById('editor');
-        zoomLevelSpan = document.getElementById('zoom-level');
-        statusLog = document.getElementById('app-status');
+        zoomLevelSpan = document.getElementById('appmenu-zoom-level');
+        statusLog = document.getElementById('appmenu-status');
         console.log('✓ Global elements initialized');
 
         generateMenuBar();
@@ -637,8 +639,8 @@ document.addEventListener('DOMContentLoaded', () => {
  * and click-drag-release behavior.
  */
 function initializeDesktopMenuHover() {
-const menubar = document.querySelector('#menubar-container');
-const dropdownItems = document.querySelectorAll('#menubar-container .nav-item.dropdown');
+const menubar = document.querySelector('#appmenu');
+const dropdownItems = document.querySelectorAll('#appmenu .nav-item.dropdown');
 
 if (!menubar) {
 console.error('Menubar not found for hover initialization');
@@ -730,8 +732,8 @@ if (!menubar.contains(e.target)) {
  * Supports: Arrow keys, Enter, Escape, Tab, and Alt key activation
  */
 function initializeKeyboardNavigation() {
-const menubar = document.querySelector('#menubar-container');
-const topLevelItems = Array.from(document.querySelectorAll('#menubar-container .nav-item.dropdown'));
+const menubar = document.querySelector('#appmenu');
+const topLevelItems = Array.from(document.querySelectorAll('#appmenu .nav-item.dropdown'));
 
 let currentTopLevelIndex = -1;  // Which top-level menu is focused
 let currentDropdownIndex = -1;  // Which item within dropdown is focused
@@ -994,7 +996,7 @@ function initializeKeyboardShortcuts() {
     // Build a map of shortcuts to actions
     const shortcutMap = new Map();
 
-    document.querySelectorAll('#menubar-container .dropdown-item[data-shortcut]').forEach(item => {
+    document.querySelectorAll('#appmenu .dropdown-item[data-shortcut]').forEach(item => {
         const shortcut = item.getAttribute('data-shortcut');
         const action = item.getAttribute('data-action');
         const modal = item.getAttribute('data-bs-target');
@@ -1043,31 +1045,31 @@ const findState = {
 /** Creates the floating Find bar and wires up its controls. */
 function createFindBar() {
     const bar = document.createElement('div');
-    bar.id = 'app-find-bar';
-    bar.className = 'app-find-bar d-none bg-body p-2 rounded-3 shadow border';
+    bar.id = 'appmenu-find-bar';
+    bar.className = 'appmenu-find-bar d-none bg-body p-2 rounded-3 shadow border';
     bar.setAttribute('role', 'search');
     bar.innerHTML = `
         <div class="d-flex align-items-center mb-2">
-            <span id="app-find-counter" class="me-auto small text-body-secondary" aria-live="polite"></span>
-            <button type="button" class="btn-close" id="app-find-close" aria-label="Close Find"></button>
+            <span id="appmenu-find-counter" class="me-auto small text-body-secondary" aria-live="polite"></span>
+            <button type="button" class="btn-close" id="appmenu-find-close" aria-label="Close Find"></button>
         </div>
         <div class="input-group input-group-sm">
-            <input type="text" id="app-find-input" class="form-control" placeholder="Find in page" aria-label="Find in page" autocomplete="off">
-            <button type="button" class="btn btn-outline-secondary" id="app-find-prev" aria-label="Previous match" title="Previous match (Shift+Enter)" disabled>
+            <input type="text" id="appmenu-find-input" class="form-control" placeholder="Find in page" aria-label="Find in page" autocomplete="off">
+            <button type="button" class="btn btn-outline-secondary" id="appmenu-find-prev" aria-label="Previous match" title="Previous match (Shift+Enter)" disabled>
                 <i class="bi bi-chevron-up" aria-hidden="true"></i>
             </button>
-            <button type="button" class="btn btn-outline-secondary" id="app-find-next" aria-label="Next match" title="Next match (Enter)" disabled>
+            <button type="button" class="btn btn-outline-secondary" id="appmenu-find-next" aria-label="Next match" title="Next match (Enter)" disabled>
                 <i class="bi bi-chevron-down" aria-hidden="true"></i>
             </button>
         </div>
     `;
     document.body.appendChild(bar);
 
-    const input = bar.querySelector('#app-find-input');
+    const input = bar.querySelector('#appmenu-find-input');
 
-    bar.querySelector('#app-find-close').addEventListener('click', closeFind);
-    bar.querySelector('#app-find-next').addEventListener('click', () => navigateFind(1));
-    bar.querySelector('#app-find-prev').addEventListener('click', () => navigateFind(-1));
+    bar.querySelector('#appmenu-find-close').addEventListener('click', closeFind);
+    bar.querySelector('#appmenu-find-next').addEventListener('click', () => navigateFind(1));
+    bar.querySelector('#appmenu-find-prev').addEventListener('click', () => navigateFind(-1));
 
     // Search as the user types, after a short pause
     input.addEventListener('input', () => {
@@ -1089,22 +1091,22 @@ function createFindBar() {
     // Esc closes the bar, unless a dialog or a menu is open and should get it
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape' || bar.classList.contains('d-none')) return;
-        if (document.querySelector('.modal.show, #menubar-container .dropdown-menu.show')) return;
+        if (document.querySelector('.modal.show, #appmenu .dropdown-menu.show')) return;
         e.preventDefault();
         closeFind();
     });
 }
 
 /** Opens the Find bar (Edit > Find, Ctrl+F), or refocuses it if already open. */
-window.openFind = function() {
-    const bar = document.getElementById('app-find-bar');
-    const input = document.getElementById('app-find-input');
+actions.openFind = function() {
+    const bar = document.getElementById('appmenu-find-bar');
+    const input = document.getElementById('appmenu-find-input');
     if (!bar) return;
 
     const active = document.activeElement;
     if (bar.classList.contains('d-none')) {
         // Remember where the user was, unless focus is in the menu bar
-        findState.returnFocus = active && !active.closest('#menubar-container')
+        findState.returnFocus = active && !active.closest('#appmenu')
             ? active
             : menuReturnTarget;
         bar.classList.remove('d-none');
@@ -1115,12 +1117,12 @@ window.openFind = function() {
 
 /** Closes the Find bar, removes highlights and returns focus. */
 function closeFind() {
-    const bar = document.getElementById('app-find-bar');
+    const bar = document.getElementById('appmenu-find-bar');
     clearTimeout(findState.searchTimer);
     findState.searchTimer = null;
     clearFindHighlights();
     bar.classList.add('d-none');
-    document.getElementById('app-find-input').value = '';
+    document.getElementById('appmenu-find-input').value = '';
     updateFindUI('');
 
     const target = findState.returnFocus;
@@ -1145,9 +1147,9 @@ function clearFindHighlights() {
     findState.currentIndex = -1;
 }
 
-/** Returns the element to search: appMenuSettings.searchArea, or the whole page. */
+/** Returns the element to search: appmenuSettings.searchArea, or the whole page. */
 function getSearchArea() {
-    const selector = appMenuSettings.searchArea;
+    const selector = appmenuSettings.searchArea;
     return (selector && document.querySelector(selector)) || document.body;
 }
 
@@ -1157,7 +1159,7 @@ function performFind() {
     findState.searchTimer = null;
     clearFindHighlights();
 
-    const term = document.getElementById('app-find-input').value.trim();
+    const term = document.getElementById('appmenu-find-input').value.trim();
     if (term.length < 2) {               // require at least 2 characters
         updateFindUI(term);
         return;
@@ -1168,7 +1170,7 @@ function performFind() {
     const regex = new RegExp(safeTerm, 'gi');
 
     // Never search the menu bar, the Find bar, dialogs, or text that isn't page content
-    const excluded = '#menubar-container, #app-find-bar, .modal, script, style, noscript, template, textarea, select';
+    const excluded = '#appmenu, #appmenu-find-bar, .modal, script, style, noscript, template, textarea, select';
 
     const walker = document.createTreeWalker(getSearchArea(), NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
@@ -1197,7 +1199,7 @@ function performFind() {
                 fragment.appendChild(document.createTextNode(text.substring(lastIndex, match.index)));
             }
             const mark = document.createElement('mark');
-            mark.className = 'app-find-match';
+            mark.className = 'appmenu-find-match';
             mark.textContent = match[0];
             fragment.appendChild(mark);
             findState.matches.push(mark);
@@ -1230,13 +1232,13 @@ function navigateFind(direction) {
     const current = matches[findState.currentIndex];
     current.classList.add('current');
     current.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    updateFindUI(document.getElementById('app-find-input').value.trim());
+    updateFindUI(document.getElementById('appmenu-find-input').value.trim());
 }
 
 /** Updates the match counter and the Previous / Next buttons. */
 function updateFindUI(term) {
     const total = findState.matches.length;
-    const counter = document.getElementById('app-find-counter');
+    const counter = document.getElementById('appmenu-find-counter');
     if (total) {
         counter.textContent = `${findState.currentIndex + 1} of ${total}`;
     } else if (term.length >= 2) {
@@ -1244,6 +1246,10 @@ function updateFindUI(term) {
     } else {
         counter.textContent = '';
     }
-    document.getElementById('app-find-prev').disabled = !total;
-    document.getElementById('app-find-next').disabled = !total;
+    document.getElementById('appmenu-find-prev').disabled = !total;
+    document.getElementById('appmenu-find-next').disabled = !total;
 }
+
+// Public API: window.appmenu
+window.appmenu = { settings: appmenuSettings, actions, handleMenuAction, logStatus };
+})();

@@ -6,7 +6,7 @@
  */
 
         // Bootstrap Table JSON Data Populator Addon
-        class BootstrapTableDataPopulator {
+        class EnhancedTablesData {
             constructor() {
                 this.dataFormatters = {
                     'currency': (value) => {
@@ -117,9 +117,9 @@
                 this.populateRows(table, jsonData, columnConfig, config);
 
                 // Re-enhance table if enhancer is available
-                if (window.tableEnhancer && typeof window.tableEnhancer.enhance === 'function') {
+                if (window.enhancedTables && typeof window.enhancedTables.enhance === 'function') {
                     // Update the enhancer's data
-                    const enhancerConfig = window.tableEnhancer.tables.get(tableId);
+                    const enhancerConfig = window.enhancedTables.tables.get(tableId);
                     if (enhancerConfig) {
                         enhancerConfig.rows = Array.from(table.querySelectorAll('tbody tr'));
                         enhancerConfig.originalRows = Array.from(table.querySelectorAll('tbody tr'));
@@ -364,8 +364,8 @@
                 this.populateRows(table, newData, columnConfig, config);
 
                 // Update enhancer if available
-                if (window.tableEnhancer && typeof window.tableEnhancer.enhance === 'function') {
-                    const enhancerConfig = window.tableEnhancer.tables.get(tableId);
+                if (window.enhancedTables && typeof window.enhancedTables.enhance === 'function') {
+                    const enhancerConfig = window.enhancedTables.tables.get(tableId);
                     if (enhancerConfig) {
                         enhancerConfig.rows = Array.from(table.querySelectorAll('tbody tr'));
                         enhancerConfig.originalRows = Array.from(table.querySelectorAll('tbody tr'));
@@ -375,7 +375,7 @@
         }
 
         // Make the data populator globally available
-        window.tableDataPopulator = new BootstrapTableDataPopulator();
+        window.enhancedTablesData = new EnhancedTablesData();
 
         // Example usage after DOM is loaded
         document.addEventListener('DOMContentLoaded', function() {
@@ -415,7 +415,7 @@
 
             // Example of how to use the data populator
             // Uncomment the line below to replace the existing table data with JSON data
-            // tableDataPopulator.populateTable('enhanced-table', sampleData, {
+            // enhancedTablesData.populateTable('enhanced-table', sampleData, {
             //     badgeColumn: 'status',
             //     badgeMapping: {
             //         'Active': 'bg-success',

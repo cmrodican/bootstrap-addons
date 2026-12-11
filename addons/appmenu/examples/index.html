@@ -14,18 +14,18 @@
 
 <body>
     <!-- Target container for the dynamic menu bar -->
-    <div id="menubar-container"></div>
+    <div id="appmenu"></div>
     <!-- Application Content Area -->
     <div class="container mt-4">
         <h1 class="mb-4">Static Web App Content</h1>
 
         <!-- Status log for menu actions -->
-        <div id="app-status" class="alert alert-info"> Action Status: Ready </div>
+        <div id="appmenu-status" class="alert alert-info"> Action Status: Ready </div>
 
         <h2 class="fs-5 mt-4">Cut, Copy, Paste and Select All</h2>
         <p>Select text in either field, or in the page text below, then use the <strong>Edit</strong> menu. The menu also works from the keyboard: press <kbd>Alt</kbd>, then use the arrow keys and <kbd>Enter</kbd>.</p>
         <!-- Text area to test Cut/Copy/Paste -->
-        <textarea id="editor" class="form-control mb-3" rows="4" placeholder="Type here to test Cut, Copy, and Paste actions...">Hello world! Select some of this text and choose Edit > Cut.</textarea>
+        <textarea class="form-control mb-3" rows="4" placeholder="Type here to test Cut, Copy, and Paste actions...">Hello world! Select some of this text and choose Edit > Cut.</textarea>
         <!-- Editable area to test Cut/Copy/Paste outside a form field -->
         <div class="form-control mb-3" contenteditable="true" aria-label="Editable area">This is an editable area. Selected text here can be cut, copied and pasted over too.</div>
 
@@ -40,11 +40,11 @@
 
         <h2 class="fs-5 mt-4">View and Help</h2>
         <!-- Button to launch the About Modal -->
-        <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#aboutModal"> Open About Modal (Check Help Menu too!) </button>
-        <p class="mt-4"> Current Zoom Level: <span id="zoom-level">100%</span> </p>
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#appmenu-about-modal"> Open About Modal (Check Help Menu too!) </button>
+        <p class="mt-4"> Current Zoom Level: <span id="appmenu-zoom-level">100%</span> </p>
     </div>
     <!-- Target container for the dynamic About Modal -->
-    <div id="modal-container"></div>
+    <div id="appmenu-modal-container"></div>
     <!-- Bootstrap JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
     <script src="../appmenu.js"></script>

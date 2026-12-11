@@ -35,21 +35,21 @@
 
         <div id="netflix-html" class="code-content active">
             <pre><code>&lt;!-- Netflix-Style Media Grid --&gt;
-&lt;div class="media-app tv-nav-theme-netflix"&gt;
+&lt;div class="media-app tenfoot-theme-netflix"&gt;
   &lt;!-- Navigation Header --&gt;
   &lt;nav class="media-nav"&gt;
     &lt;div class="nav-brand"&gt;
       &lt;img src="logo.png" alt="StreamFlix"&gt;
     &lt;/div&gt;
     &lt;ul class="nav-menu"&gt;
-      &lt;li&gt;&lt;a href="#" class="nav-link tv-nav-focusable"&gt;Home&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href="#" class="nav-link tv-nav-focusable"&gt;Movies&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href="#" class="nav-link tv-nav-focusable"&gt;TV Shows&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href="#" class="nav-link tv-nav-focusable"&gt;My List&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#" class="nav-link tenfoot-focusable"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#" class="nav-link tenfoot-focusable"&gt;Movies&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#" class="nav-link tenfoot-focusable"&gt;TV Shows&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#" class="nav-link tenfoot-focusable"&gt;My List&lt;/a&gt;&lt;/li&gt;
     &lt;/ul&gt;
     &lt;div class="nav-actions"&gt;
-      &lt;button class="btn-search tv-nav-focusable"&gt;🔍&lt;/button&gt;
-      &lt;button class="btn-profile tv-nav-focusable"&gt;👤&lt;/button&gt;
+      &lt;button class="btn-search tenfoot-focusable"&gt;🔍&lt;/button&gt;
+      &lt;button class="btn-profile tenfoot-focusable"&gt;👤&lt;/button&gt;
     &lt;/div&gt;
   &lt;/nav&gt;
 
@@ -59,9 +59,9 @@
       &lt;h1 class="hero-title"&gt;Featured Movie Title&lt;/h1&gt;
       &lt;p class="hero-description"&gt;Epic adventure awaits in this blockbuster film...&lt;/p&gt;
       &lt;div class="hero-actions"&gt;
-        &lt;button class="btn-play tv-nav-focusable"&gt;▶️ Play&lt;/button&gt;
-        &lt;button class="btn-info tv-nav-focusable"&gt;ℹ️ More Info&lt;/button&gt;
-        &lt;button class="btn-list tv-nav-focusable"&gt;+ My List&lt;/button&gt;
+        &lt;button class="btn-play tenfoot-focusable"&gt;▶️ Play&lt;/button&gt;
+        &lt;button class="btn-info tenfoot-focusable"&gt;ℹ️ More Info&lt;/button&gt;
+        &lt;button class="btn-list tenfoot-focusable"&gt;+ My List&lt;/button&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="hero-background"&gt;
@@ -75,7 +75,7 @@
       &lt;h2 class="row-title"&gt;Trending Now&lt;/h2&gt;
       &lt;div class="media-carousel"&gt;
         &lt;div class="carousel-container"&gt;
-          &lt;div class="media-item tv-nav-focusable" data-movie-id="1"&gt;
+          &lt;div class="media-item tenfoot-focusable" data-movie-id="1"&gt;
             &lt;img src="movie1.jpg" alt="Movie 1"&gt;
             &lt;div class="media-overlay"&gt;
               &lt;h4&gt;Action Movie&lt;/h4&gt;
@@ -144,7 +144,7 @@
   transition: all 0.3s ease;
 }
 
-.nav-link.tv-nav-focused {
+.nav-link.tenfoot-focused {
   background: rgba(229, 9, 20, 0.8);
   color: white;
 }
@@ -189,7 +189,7 @@
   transition: all 0.3s ease;
 }
 
-.btn-play.tv-nav-focused {
+.btn-play.tenfoot-focused {
   background: #e5e5e5;
   transform: scale(1.05);
 }
@@ -238,7 +238,7 @@
   object-fit: cover;
 }
 
-.media-item.tv-nav-focused {
+.media-item.tenfoot-focused {
   transform: scale(1.08) translateZ(0);
   z-index: 10;
   box-shadow: 0 20px 40px rgba(0,0,0,0.8);
@@ -255,7 +255,7 @@
   transition: transform 0.3s ease;
 }
 
-.media-item.tv-nav-focused .media-overlay {
+.media-item.tenfoot-focused .media-overlay {
   transform: translateY(0);
 }
 
@@ -311,7 +311,7 @@ class NetflixInterface {
 
   setupNavigation() {
     // Enhanced navigation for media grid
-    document.addEventListener('tv-nav-navigate', (e) => {
+    document.addEventListener('tenfoot-navigate', (e) => {
       const { direction, from, to } = e.detail;
       
       if (direction === 'right' && this.isLastItemInRow(from)) {
@@ -338,7 +338,7 @@ class NetflixInterface {
 
   setupMediaHandlers() {
     // Handle media selection
-    document.addEventListener('tv-nav-activate', (e) => {
+    document.addEventListener('tenfoot-activate', (e) => {
       const element = e.detail.element;
       
       if (element.classList.contains('media-item')) {
@@ -397,9 +397,9 @@ class NetflixInterface {
     const nextSection = this.getNextSection(currentSection);
     
     if (nextSection) {
-      const firstItem = nextSection.querySelector('.media-item.tv-nav-focusable');
+      const firstItem = nextSection.querySelector('.media-item.tenfoot-focusable');
       if (firstItem) {
-        tvNav.setFocus(firstItem);
+        tenFoot.setFocus(firstItem);
         this.updateBreadcrumb(nextSection.dataset.section);
       }
     }
@@ -410,9 +410,9 @@ class NetflixInterface {
     const prevSection = this.getPreviousSection(currentSection);
     
     if (prevSection) {
-      const firstItem = prevSection.querySelector('.media-item.tv-nav-focusable');
+      const firstItem = prevSection.querySelector('.media-item.tenfoot-focusable');
       if (firstItem) {
-        tvNav.setFocus(firstItem);
+        tenFoot.setFocus(firstItem);
         this.updateBreadcrumb(prevSection.dataset.section);
       }
     }
@@ -455,13 +455,13 @@ class NetflixInterface {
       container.appendChild(mediaElement);
       
       // Make it focusable
-      tvNav.addFocusableElement(mediaElement);
+      tenFoot.addFocusableElement(mediaElement);
     });
   }
 
   createMediaItem(itemData) {
     const mediaItem = document.createElement('div');
-    mediaItem.className = 'media-item tv-nav-focusable';
+    mediaItem.className = 'media-item tenfoot-focusable';
     mediaItem.dataset.movieId = itemData.id;
     
     mediaItem.innerHTML = `
@@ -506,7 +506,7 @@ class NetflixInterface {
   }
 
   getCurrentSection() {
-    return tvNav.currentFocus?.closest('.content-row');
+    return tenFoot.currentFocus?.closest('.content-row');
   }
 
   getNextSection(currentSection) {
@@ -518,12 +518,12 @@ class NetflixInterface {
   }
 
   updateBreadcrumb(sectionName) {
-    tvNav.updateBreadcrumb(`${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}`);
+    tenFoot.updateBreadcrumb(`${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}`);
   }
 }
 
 // Initialize Netflix Interface
-document.addEventListener('tv-nav-ready', () => {
+document.addEventListener('tenfoot-ready', () => {
   const netflixInterface = new NetflixInterface();
   window.netflixInterface = netflixInterface;
 });</code></pre>
@@ -544,22 +544,22 @@ document.addEventListener('tv-nav-ready', () => {
 
         <div id="gaming-html" class="code-content active">
             <pre><code>&lt;!-- Gaming Console Interface --&gt;
-&lt;div class="gaming-dashboard tv-nav-theme-xbox"&gt;
+&lt;div class="gaming-dashboard tenfoot-theme-xbox"&gt;
   &lt;!-- Top Navigation --&gt;
   &lt;header class="gaming-header"&gt;
     &lt;div class="header-left"&gt;
-      &lt;button class="xbox-button tv-nav-focusable"&gt;🎮&lt;/button&gt;
+      &lt;button class="xbox-button tenfoot-focusable"&gt;🎮&lt;/button&gt;
       &lt;span class="user-gamertag"&gt;Player123&lt;/span&gt;
     &lt;/div&gt;
     &lt;nav class="header-nav"&gt;
-      &lt;button class="nav-tab tv-nav-focusable active" data-section="home"&gt;Home&lt;/button&gt;
-      &lt;button class="nav-tab tv-nav-focusable" data-section="games"&gt;My Games&lt;/button&gt;
-      &lt;button class="nav-tab tv-nav-focusable" data-section="store"&gt;Store&lt;/button&gt;
-      &lt;button class="nav-tab tv-nav-focusable" data-section="friends"&gt;Friends&lt;/button&gt;
+      &lt;button class="nav-tab tenfoot-focusable active" data-section="home"&gt;Home&lt;/button&gt;
+      &lt;button class="nav-tab tenfoot-focusable" data-section="games"&gt;My Games&lt;/button&gt;
+      &lt;button class="nav-tab tenfoot-focusable" data-section="store"&gt;Store&lt;/button&gt;
+      &lt;button class="nav-tab tenfoot-focusable" data-section="friends"&gt;Friends&lt;/button&gt;
     &lt;/nav&gt;
     &lt;div class="header-right"&gt;
-      &lt;button class="btn-settings tv-nav-focusable"&gt;⚙️&lt;/button&gt;
-      &lt;button class="btn-power tv-nav-focusable"&gt;⏻&lt;/button&gt;
+      &lt;button class="btn-settings tenfoot-focusable"&gt;⚙️&lt;/button&gt;
+      &lt;button class="btn-power tenfoot-focusable"&gt;⏻&lt;/button&gt;
     &lt;/div&gt;
   &lt;/header&gt;
 
@@ -576,9 +576,9 @@ document.addEventListener('tv-nav-ready', () => {
           &lt;h1 class="game-title"&gt;Halo Infinite&lt;/h1&gt;
           &lt;p class="game-description"&gt;Master Chief returns in the biggest Halo adventure yet.&lt;/p&gt;
           &lt;div class="featured-actions"&gt;
-            &lt;button class="btn-play-large tv-nav-focusable"&gt;Play&lt;/button&gt;
-            &lt;button class="btn-install tv-nav-focusable"&gt;Install&lt;/button&gt;
-            &lt;button class="btn-details tv-nav-focusable"&gt;Details&lt;/button&gt;
+            &lt;button class="btn-play-large tenfoot-focusable"&gt;Play&lt;/button&gt;
+            &lt;button class="btn-install tenfoot-focusable"&gt;Install&lt;/button&gt;
+            &lt;button class="btn-details tenfoot-focusable"&gt;Details&lt;/button&gt;
           &lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
@@ -587,40 +587,40 @@ document.addEventListener('tv-nav-ready', () => {
       &lt;div class="quick-access"&gt;
         &lt;h2&gt;Quick Access&lt;/h2&gt;
         &lt;div class="tile-grid"&gt;
-          &lt;div class="game-tile tv-nav-focusable large" data-game="forza"&gt;
+          &lt;div class="game-tile tenfoot-focusable large" data-game="forza"&gt;
             &lt;img src="forza.jpg" alt="Forza Horizon"&gt;
             &lt;div class="tile-info"&gt;
               &lt;h3&gt;Forza Horizon 5&lt;/h3&gt;
               &lt;p&gt;Last played 2 hours ago&lt;/p&gt;
             &lt;/div&gt;
           &lt;/div&gt;
-          &lt;div class="game-tile tv-nav-focusable" data-game="minecraft"&gt;
+          &lt;div class="game-tile tenfoot-focusable" data-game="minecraft"&gt;
             &lt;img src="minecraft.jpg" alt="Minecraft"&gt;
             &lt;div class="tile-info"&gt;
               &lt;h3&gt;Minecraft&lt;/h3&gt;
             &lt;/div&gt;
           &lt;/div&gt;
-          &lt;div class="game-tile tv-nav-focusable" data-game="cod"&gt;
+          &lt;div class="game-tile tenfoot-focusable" data-game="cod"&gt;
             &lt;img src="cod.jpg" alt="Call of Duty"&gt;
             &lt;div class="tile-info"&gt;
               &lt;h3&gt;Call of Duty&lt;/h3&gt;
             &lt;/div&gt;
           &lt;/div&gt;
-          &lt;div class="achievement-tile tv-nav-focusable"&gt;
+          &lt;div class="achievement-tile tenfoot-focusable"&gt;
             &lt;div class="achievement-icon"&gt;🏆&lt;/div&gt;
             &lt;div class="achievement-info"&gt;
               &lt;h3&gt;Recent Achievement&lt;/h3&gt;
               &lt;p&gt;"Master Chief" unlocked&lt;/p&gt;
             &lt;/div&gt;
           &lt;/div&gt;
-          &lt;div class="store-tile tv-nav-focusable"&gt;
+          &lt;div class="store-tile tenfoot-focusable"&gt;
             &lt;div class="store-icon"&gt;🏪&lt;/div&gt;
             &lt;div class="store-info"&gt;
               &lt;h3&gt;Game Pass&lt;/h3&gt;
               &lt;p&gt;New games this month&lt;/p&gt;
             &lt;/div&gt;
           &lt;/div&gt;
-          &lt;div class="friends-tile tv-nav-focusable"&gt;
+          &lt;div class="friends-tile tenfoot-focusable"&gt;
             &lt;div class="friends-icon"&gt;👥&lt;/div&gt;
             &lt;div class="friends-info"&gt;
               &lt;h3&gt;3 Friends Online&lt;/h3&gt;
@@ -636,9 +636,9 @@ document.addEventListener('tv-nav-ready', () => {
       &lt;div class="games-header"&gt;
         &lt;h2&gt;My Games &amp; Apps&lt;/h2&gt;
         &lt;div class="games-filters"&gt;
-          &lt;button class="filter-btn tv-nav-focusable active" data-filter="all"&gt;All&lt;/button&gt;
-          &lt;button class="filter-btn tv-nav-focusable" data-filter="installed"&gt;Installed&lt;/button&gt;
-          &lt;button class="filter-btn tv-nav-focusable" data-filter="ready"&gt;Ready to Install&lt;/button&gt;
+          &lt;button class="filter-btn tenfoot-focusable active" data-filter="all"&gt;All&lt;/button&gt;
+          &lt;button class="filter-btn tenfoot-focusable" data-filter="installed"&gt;Installed&lt;/button&gt;
+          &lt;button class="filter-btn tenfoot-focusable" data-filter="ready"&gt;Ready to Install&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;div class="games-grid"&gt;
@@ -651,10 +651,10 @@ document.addEventListener('tv-nav-ready', () => {
   &lt;aside class="side-panel" id="contextPanel"&gt;
     &lt;div class="panel-content"&gt;
       &lt;h3&gt;Game Options&lt;/h3&gt;
-      &lt;button class="panel-action tv-nav-focusable"&gt;Launch Game&lt;/button&gt;
-      &lt;button class="panel-action tv-nav-focusable"&gt;View Achievements&lt;/button&gt;
-      &lt;button class="panel-action tv-nav-focusable"&gt;Manage Game&lt;/button&gt;
-      &lt;button class="panel-action tv-nav-focusable"&gt;Uninstall&lt;/button&gt;
+      &lt;button class="panel-action tenfoot-focusable"&gt;Launch Game&lt;/button&gt;
+      &lt;button class="panel-action tenfoot-focusable"&gt;View Achievements&lt;/button&gt;
+      &lt;button class="panel-action tenfoot-focusable"&gt;Manage Game&lt;/button&gt;
+      &lt;button class="panel-action tenfoot-focusable"&gt;Uninstall&lt;/button&gt;
     &lt;/div&gt;
   &lt;/aside&gt;
 &lt;/div&gt;</code></pre>
@@ -697,7 +697,7 @@ document.addEventListener('tv-nav-ready', () => {
 }
 
 .nav-tab.active,
-.nav-tab.tv-nav-focused {
+.nav-tab.tenfoot-focused {
   background: #107c10;
   color: white;
   transform: scale(1.05);
@@ -778,7 +778,7 @@ document.addEventListener('tv-nav-ready', () => {
   transition: all 0.3s ease;
 }
 
-.btn-play-large.tv-nav-focused {
+.btn-play-large.tenfoot-focused {
   background: #0e6b0e;
   transform: scale(1.08);
   box-shadow: 0 10px 30px rgba(16, 124, 16, 0.5);
@@ -812,7 +812,7 @@ document.addEventListener('tv-nav-ready', () => {
   object-fit: cover;
 }
 
-.game-tile.tv-nav-focused {
+.game-tile.tenfoot-focused {
   transform: scale(1.1) translateZ(0);
   border-color: #107c10;
   box-shadow: 0 20px 40px rgba(16, 124, 16, 0.4);
@@ -830,7 +830,7 @@ document.addEventListener('tv-nav-ready', () => {
   transition: transform 0.3s ease;
 }
 
-.game-tile.tv-nav-focused .tile-info {
+.game-tile.tenfoot-focused .tile-info {
   transform: translateY(0);
 }
 
@@ -847,9 +847,9 @@ document.addEventListener('tv-nav-ready', () => {
   transition: all 0.3s ease;
 }
 
-.achievement-tile.tv-nav-focused,
-.store-tile.tv-nav-focused,
-.friends-tile.tv-nav-focused {
+.achievement-tile.tenfoot-focused,
+.store-tile.tenfoot-focused,
+.friends-tile.tenfoot-focused {
   border-color: #107c10;
   background: linear-gradient(135deg, #107c10 0%, #2d5a2d 100%);
   transform: scale(1.05);
@@ -896,7 +896,7 @@ document.addEventListener('tv-nav-ready', () => {
   text-align: left;
 }
 
-.panel-action.tv-nav-focused {
+.panel-action.tenfoot-focused {
   background: #107c10;
   transform: scale(1.02);
 }</code></pre>
@@ -929,7 +929,7 @@ class GamingDashboard {
     });
 
     // Enhanced gamepad support
-    document.addEventListener('tv-nav-navigate', (e) => {
+    document.addEventListener('tenfoot-navigate', (e) => {
       const { direction, from, to } = e.detail;
       
       // Handle grid navigation optimization
@@ -955,7 +955,7 @@ class GamingDashboard {
   }
 
   setupGameActions() {
-    document.addEventListener('tv-nav-activate', (e) => {
+    document.addEventListener('tenfoot-activate', (e) => {
       const element = e.detail.element;
       
       if (element.classList.contains('game-tile')) {
@@ -992,7 +992,7 @@ class GamingDashboard {
       if (e.key === 'ContextMenu' || e.code === 'XboxMenu') {
         e.preventDefault();
         
-        const currentGame = tvNav.currentFocus?.closest('.game-tile');
+        const currentGame = tenFoot.currentFocus?.closest('.game-tile');
         if (currentGame) {
           this.showGameContextMenu(currentGame);
         }
@@ -1021,9 +1021,9 @@ class GamingDashboard {
     this.currentSection = sectionName;
 
     // Focus first element in new section
-    const firstFocusable = newSection.querySelector('.tv-nav-focusable');
+    const firstFocusable = newSection.querySelector('.tenfoot-focusable');
     if (firstFocusable) {
-      tvNav.setFocus(firstFocusable);
+      tenFoot.setFocus(firstFocusable);
     }
 
     // Load section-specific content
@@ -1064,13 +1064,13 @@ class GamingDashboard {
       gamesGrid.appendChild(gameElement);
       
       // Make focusable
-      tvNav.addFocusableElement(gameElement);
+      tenFoot.addFocusableElement(gameElement);
     });
   }
 
   createGameElement(game) {
     const gameElement = document.createElement('div');
-    gameElement.className = 'game-tile tv-nav-focusable';
+    gameElement.className = 'game-tile tenfoot-focusable';
     gameElement.dataset.gameId = game.id;
     gameElement.dataset.gameTitle = game.title;
 
@@ -1105,12 +1105,12 @@ class GamingDashboard {
   }
 
   launchFeaturedGame() {
-    tvNav.showLoading(true);
-    tvNav.playSound('success');
+    tenFoot.showLoading(true);
+    tenFoot.playSound('success');
     
     setTimeout(() => {
-      tvNav.showLoading(false);
-      tvNav.showToast('Launching Halo Infinite...', 'success');
+      tenFoot.showLoading(false);
+      tenFoot.showToast('Launching Halo Infinite...', 'success');
       
       // Simulate game launch
       this.simulateGameLaunch('halo-infinite');
@@ -1133,11 +1133,11 @@ class GamingDashboard {
     
     panelContent.innerHTML = `
       &lt;h3&gt;${gameTitle}&lt;/h3&gt;
-      &lt;button class="panel-action tv-nav-focusable" data-action="launch"&gt;Launch Game&lt;/button&gt;
-      &lt;button class="panel-action tv-nav-focusable" data-action="achievements"&gt;View Achievements&lt;/button&gt;
-      &lt;button class="panel-action tv-nav-focusable" data-action="manage"&gt;Manage Game&lt;/button&gt;
-      &lt;button class="panel-action tv-nav-focusable" data-action="share"&gt;Share&lt;/button&gt;
-      &lt;button class="panel-action tv-nav-focusable" data-action="uninstall"&gt;Uninstall&lt;/button&gt;
+      &lt;button class="panel-action tenfoot-focusable" data-action="launch"&gt;Launch Game&lt;/button&gt;
+      &lt;button class="panel-action tenfoot-focusable" data-action="achievements"&gt;View Achievements&lt;/button&gt;
+      &lt;button class="panel-action tenfoot-focusable" data-action="manage"&gt;Manage Game&lt;/button&gt;
+      &lt;button class="panel-action tenfoot-focusable" data-action="share"&gt;Share&lt;/button&gt;
+      &lt;button class="panel-action tenfoot-focusable" data-action="uninstall"&gt;Uninstall&lt;/button&gt;
     `;
 
     // Add event listeners to panel actions
@@ -1163,7 +1163,7 @@ class GamingDashboard {
       // Focus first panel action
       const firstAction = panel.querySelector('.panel-action');
       if (firstAction) {
-        tvNav.setFocus(firstAction);
+        tenFoot.setFocus(firstAction);
       }
     } else {
       panel.classList.remove('active');
@@ -1242,7 +1242,7 @@ class GamingDashboard {
 }
 
 // Initialize Gaming Dashboard
-document.addEventListener('tv-nav-ready', () => {
+document.addEventListener('tenfoot-ready', () => {
   const gamingDashboard = new GamingDashboard();
   window.gamingDashboard = gamingDashboard;
 });</code></pre>
@@ -1256,7 +1256,7 @@ document.addEventListener('tv-nav-ready', () => {
         </div>
 
         <pre><code>// 10foot UI Performance Monitor
-class TVNavPerformanceMonitor {
+class TenFootUIPerformanceMonitor {
   constructor(framework) {
     this.framework = framework;
     this.metrics = {
@@ -1279,12 +1279,12 @@ class TVNavPerformanceMonitor {
 
   setupEventListeners() {
     // Monitor navigation performance
-    document.addEventListener('tv-nav-navigate', (e) => {
+    document.addEventListener('tenfoot-navigate', (e) => {
       this.recordNavigationLatency(e.detail);
     });
 
     // Monitor focus updates
-    document.addEventListener('tv-nav-focus', () => {
+    document.addEventListener('tenfoot-focus', () => {
       this.metrics.focusUpdates++;
     });
 
@@ -1339,12 +1339,12 @@ class TVNavPerformanceMonitor {
 
   createPerformanceDashboard() {
     const dashboard = document.createElement('div');
-    dashboard.id = 'tv-nav-perf-dashboard';
-    dashboard.className = 'tv-nav-perf-dashboard';
+    dashboard.id = 'tenfoot-perf-dashboard';
+    dashboard.className = 'tenfoot-perf-dashboard';
     dashboard.innerHTML = `
       &lt;div class="perf-header"&gt;
         &lt;h3&gt;📊 Performance Monitor&lt;/h3&gt;
-        &lt;button class="perf-toggle" onclick="tvNavPerf.toggle()"&gt;Hide&lt;/button&gt;
+        &lt;button class="perf-toggle" onclick="tenFootPerf.toggle()"&gt;Hide&lt;/button&gt;
       &lt;/div&gt;
       &lt;div class="perf-metrics"&gt;
         &lt;div class="metric"&gt;
@@ -1561,7 +1561,7 @@ class TVNavPerformanceMonitor {
   }
 
   toggle() {
-    const dashboard = document.getElementById('tv-nav-perf-dashboard');
+    const dashboard = document.getElementById('tenfoot-perf-dashboard');
     if (dashboard) {
       dashboard.style.display = dashboard.style.display === 'none' ? 'block' : 'none';
     }
@@ -1618,16 +1618,16 @@ class TVNavPerformanceMonitor {
 }
 
 // Auto-initialize performance monitor in debug mode
-if (localStorage.getItem('tv-nav-debug') === 'true') {
-  document.addEventListener('tv-nav-ready', () => {
-    window.tvNavPerf = new TVNavPerformanceMonitor(window.tvNav);
+if (localStorage.getItem('tenfoot-debug') === 'true') {
+  document.addEventListener('tenfoot-ready', () => {
+    window.tenFootPerf = new TenFootUIPerformanceMonitor(window.tenFoot);
   });
 }</code></pre>
 
         <div class="note">
             <strong>💡 Performance Tips:</strong>
             <ul>
-                <li>Enable performance monitoring in development: <code>localStorage.setItem('tv-nav-debug', 'true')</code></li>
+                <li>Enable performance monitoring in development: <code>localStorage.setItem('tenfoot-debug', 'true')</code></li>
                 <li>Use the benchmark utility to test custom navigation logic</li>
                 <li>Monitor memory usage during long sessions</li>
                 <li>Keep navigation latency under 200ms for smooth experience</li>

@@ -14,109 +14,109 @@
          */
         
         :root {
-          --tv-nav-primary: #007bff;
-          --tv-nav-secondary: #6c757d;
-          --tv-nav-success: #28a745;
-          --tv-nav-danger: #dc3545;
-          --tv-nav-warning: #ffc107;
-          --tv-nav-info: #17a2b8;
-          --tv-nav-light: #f8f9fa;
-          --tv-nav-dark: #343a40;
+          --tenfoot-primary: #007bff;
+          --tenfoot-secondary: #6c757d;
+          --tenfoot-success: #28a745;
+          --tenfoot-danger: #dc3545;
+          --tenfoot-warning: #ffc107;
+          --tenfoot-info: #17a2b8;
+          --tenfoot-light: #f8f9fa;
+          --tenfoot-dark: #343a40;
           
-          --tv-nav-focus-color: var(--tv-nav-primary);
-          --tv-nav-focus-glow: 0 0 0 3px rgba(0, 123, 255, 0.5);
-          --tv-nav-focus-scale: 1.05;
-          --tv-nav-border-radius: 8px;
-          --tv-nav-transition: all 0.2s ease-in-out;
+          --tenfoot-focus-color: var(--tenfoot-primary);
+          --tenfoot-focus-glow: 0 0 0 3px rgba(0, 123, 255, 0.5);
+          --tenfoot-focus-scale: 1.05;
+          --tenfoot-border-radius: 8px;
+          --tenfoot-transition: all 0.2s ease-in-out;
         }
 
         /* Dark theme variables */
         [data-bs-theme="dark"] {
-          --tv-nav-primary: #0d6efd;
-          --tv-nav-focus-color: #0d6efd;
-          --tv-nav-focus-glow: 0 0 0 3px rgba(13, 110, 253, 0.5);
+          --tenfoot-primary: #0d6efd;
+          --tenfoot-focus-color: #0d6efd;
+          --tenfoot-focus-glow: 0 0 0 3px rgba(13, 110, 253, 0.5);
         }
 
         /* TV-friendly base styles */
-        body.tv-nav-enabled {
+        body.tenfoot-enabled {
           font-size: 1.2rem;
           line-height: 1.6;
           overflow-x: hidden;
         }
 
         /* Focusable elements core styling */
-        .tv-nav-focusable {
+        .tenfoot-focusable {
           position: relative;
           border: 2px solid transparent !important;
-          border-radius: var(--tv-nav-border-radius);
-          transition: var(--tv-nav-transition);
+          border-radius: var(--tenfoot-border-radius);
+          transition: var(--tenfoot-transition);
           cursor: pointer;
           outline: none !important;
         }
 
-        .tv-nav-focusable:focus,
-        .tv-nav-focused {
-          border-color: var(--tv-nav-focus-color) !important;
-          box-shadow: var(--tv-nav-focus-glow) !important;
-          transform: scale(var(--tv-nav-focus-scale));
+        .tenfoot-focusable:focus,
+        .tenfoot-focused {
+          border-color: var(--tenfoot-focus-color) !important;
+          box-shadow: var(--tenfoot-focus-glow) !important;
+          transform: scale(var(--tenfoot-focus-scale));
           z-index: 10;
           outline: none !important;
         }
 
         /* Button enhancements */
-        .btn.tv-nav-focusable {
+        .btn.tenfoot-focusable {
           min-height: 48px;
           padding: 12px 24px;
           font-weight: 600;
         }
 
         /* Card enhancements */
-        .card.tv-nav-focusable {
-          transition: var(--tv-nav-transition);
+        .card.tenfoot-focusable {
+          transition: var(--tenfoot-transition);
           cursor: pointer;
         }
 
-        .card.tv-nav-focusable:focus,
-        .card.tv-nav-focused {
+        .card.tenfoot-focusable:focus,
+        .card.tenfoot-focused {
           transform: scale(1.02);
         }
 
         /* Form control enhancements */
-        .form-control.tv-nav-focusable,
-        .form-select.tv-nav-focusable {
+        .form-control.tenfoot-focusable,
+        .form-select.tenfoot-focusable {
           min-height: 48px;
           font-size: 1.1rem;
         }
 
         /* Status indicator */
-        .tv-nav-status {
+        .tenfoot-status {
           position: fixed;
           top: 20px;
           right: 20px;
-          background: var(--tv-nav-success);
+          background: var(--tenfoot-success);
           color: white;
           padding: 8px 16px;
-          border-radius: var(--tv-nav-border-radius);
+          border-radius: var(--tenfoot-border-radius);
           font-size: 0.8rem;
           z-index: 1000;
-          transition: var(--tv-nav-transition);
+          transition: var(--tenfoot-transition);
         }
 
-        .tv-nav-status.error {
-          background: var(--tv-nav-danger);
+        .tenfoot-status.error {
+          background: var(--tenfoot-danger);
         }
 
-        .tv-nav-status.warning {
-          background: var(--tv-nav-warning);
+        .tenfoot-status.warning {
+          background: var(--tenfoot-warning);
           color: black;
         }
 
-        .tv-nav-status.info {
-          background: var(--tv-nav-info);
+        .tenfoot-status.info {
+          background: var(--tenfoot-info);
         }
 
         /* Toast notifications */
-        .tv-nav-toast {
+        .tenfoot-toast {
           position: fixed;
           top: 50%;
           left: 50%;
@@ -124,51 +124,51 @@
           background: rgba(0, 0, 0, 0.9);
           color: white;
           padding: 20px 30px;
-          border-radius: var(--tv-nav-border-radius);
+          border-radius: var(--tenfoot-border-radius);
           z-index: 4000;
           opacity: 0;
           visibility: hidden;
-          transition: var(--tv-nav-transition);
+          transition: var(--tenfoot-transition);
           backdrop-filter: blur(10px);
         }
 
-        .tv-nav-toast.active {
+        .tenfoot-toast.active {
           opacity: 1;
           visibility: visible;
         }
 
         /* Animations */
-        @keyframes tv-nav-shake {
+        @keyframes tenfoot-shake {
           0%, 100% { transform: translateX(0); }
           25% { transform: translateX(-5px); }
           75% { transform: translateX(5px); }
         }
 
-        .tv-nav-shake {
-          animation: tv-nav-shake 0.5s ease-in-out;
+        .tenfoot-shake {
+          animation: tenfoot-shake 0.5s ease-in-out;
         }
 
         /* Focus indicators for different element types */
-        a.tv-nav-focusable:focus,
-        a.tv-nav-focused {
+        a.tenfoot-focusable:focus,
+        a.tenfoot-focused {
           text-decoration: none;
         }
 
-        .list-group-item.tv-nav-focusable:focus,
-        .list-group-item.tv-nav-focused {
-          background-color: var(--tv-nav-primary);
+        .list-group-item.tenfoot-focusable:focus,
+        .list-group-item.tenfoot-focused {
+          background-color: var(--tenfoot-primary);
           color: white;
         }
 
-        .nav-link.tv-nav-focusable:focus,
-        .nav-link.tv-nav-focused {
+        .nav-link.tenfoot-focusable:focus,
+        .nav-link.tenfoot-focused {
           background-color: rgba(255, 255, 255, 0.1);
         }
 
         /* Dropdown menu support */
-        .dropdown-menu .tv-nav-focusable:focus,
-        .dropdown-menu .tv-nav-focused {
-          background-color: var(--tv-nav-primary) !important;
+        .dropdown-menu .tenfoot-focusable:focus,
+        .dropdown-menu .tenfoot-focused {
+          background-color: var(--tenfoot-primary) !important;
           color: white !important;
         }
 
@@ -221,10 +221,10 @@
         }
     </style>
 </head>
-<body class="tv-nav-enabled">
+<body class="tenfoot-enabled">
 
     <!-- Status Indicator -->
-    <div class="tv-nav-status" id="status">Loading...</div>
+    <div class="tenfoot-status" id="status">Loading...</div>
     
     <!-- Debug Info -->
     <div class="debug-info" id="debugInfo">
@@ -242,17 +242,17 @@
             <p class="lead">Use arrow keys to navigate, Enter to select, Escape to go back</p>
             <div class="row">
                 <div class="col-md-4">
-                    <button class="btn btn-primary btn-lg tv-nav-focusable w-100" onclick="testToast('success')">
+                    <button class="btn btn-primary btn-lg tenfoot-focusable w-100" onclick="testToast('success')">
                         Test Success
                     </button>
                 </div>
                 <div class="col-md-4">
-                    <button class="btn btn-warning btn-lg tv-nav-focusable w-100" onclick="testToast('warning')">
+                    <button class="btn btn-warning btn-lg tenfoot-focusable w-100" onclick="testToast('warning')">
                         Test Warning
                     </button>
                 </div>
                 <div class="col-md-4">
-                    <button class="btn btn-danger btn-lg tv-nav-focusable w-100" onclick="testToast('error')">
+                    <button class="btn btn-danger btn-lg tenfoot-focusable w-100" onclick="testToast('error')">
                         Test Error
                     </button>
                 </div>
@@ -265,13 +265,13 @@
             <p>Navigate between these buttons using arrow keys:</p>
             <div class="control-grid">
                 <div></div>
-                <button class="btn btn-outline-primary tv-nav-focusable" onclick="showMessage('Up button clicked')">↑ Up</button>
+                <button class="btn btn-outline-primary tenfoot-focusable" onclick="showMessage('Up button clicked')">↑ Up</button>
                 <div></div>
-                <button class="btn btn-outline-primary tv-nav-focusable" onclick="showMessage('Left button clicked')">← Left</button>
-                <button class="btn btn-primary tv-nav-focusable" onclick="showMessage('Center button clicked')">⚪ Center</button>
-                <button class="btn btn-outline-primary tv-nav-focusable" onclick="showMessage('Right button clicked')">Right →</button>
+                <button class="btn btn-outline-primary tenfoot-focusable" onclick="showMessage('Left button clicked')">← Left</button>
+                <button class="btn btn-primary tenfoot-focusable" onclick="showMessage('Center button clicked')">⚪ Center</button>
+                <button class="btn btn-outline-primary tenfoot-focusable" onclick="showMessage('Right button clicked')">Right →</button>
                 <div></div>
-                <button class="btn btn-outline-primary tv-nav-focusable" onclick="showMessage('Down button clicked')">↓ Down</button>
+                <button class="btn btn-outline-primary tenfoot-focusable" onclick="showMessage('Down button clicked')">↓ Down</button>
                 <div></div>
             </div>
         </section>
@@ -281,7 +281,7 @@
             <h2>Card Navigation Test</h2>
             <div class="row">
                 <div class="col-md-4">
-                    <div class="card tv-nav-focusable h-100" onclick="showMessage('Card 1 selected')">
+                    <div class="card tenfoot-focusable h-100" onclick="showMessage('Card 1 selected')">
                         <div class="card-body text-center">
                             <h5 class="card-title">Card 1</h5>
                             <p class="card-text">This is the first test card</p>
@@ -289,7 +289,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card tv-nav-focusable h-100" onclick="showMessage('Card 2 selected')">
+                    <div class="card tenfoot-focusable h-100" onclick="showMessage('Card 2 selected')">
                         <div class="card-body text-center">
                             <h5 class="card-title">Card 2</h5>
                             <p class="card-text">This is the second test card</p>
@@ -297,7 +297,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card tv-nav-focusable h-100" onclick="showMessage('Card 3 selected')">
+                    <div class="card tenfoot-focusable h-100" onclick="showMessage('Card 3 selected')">
                         <div class="card-body text-center">
                             <h5 class="card-title">Card 3</h5>
                             <p class="card-text">This is the third test card</p>
@@ -315,11 +315,11 @@
                     <form>
                         <div class="mb-3">
                             <label for="testInput1" class="form-label">Test Input 1</label>
-                            <input type="text" class="form-control tv-nav-focusable" id="testInput1" placeholder="Type here...">
+                            <input type="text" class="form-control tenfoot-focusable" id="testInput1" placeholder="Type here...">
                         </div>
                         <div class="mb-3">
                             <label for="testSelect" class="form-label">Test Select</label>
-                            <select class="form-select tv-nav-focusable" id="testSelect">
+                            <select class="form-select tenfoot-focusable" id="testSelect">
                                 <option>Option 1</option>
                                 <option>Option 2</option>
                                 <option>Option 3</option>
@@ -327,28 +327,28 @@
                         </div>
                         <div class="mb-3">
                             <label for="testTextarea" class="form-label">Test Textarea</label>
-                            <textarea class="form-control tv-nav-focusable" id="testTextarea" rows="3" placeholder="Type here..."></textarea>
+                            <textarea class="form-control tenfoot-focusable" id="testTextarea" rows="3" placeholder="Type here..."></textarea>
                         </div>
                     </form>
                 </div>
                 <div class="col-md-6">
                     <div class="form-check mb-2">
-                        <input class="form-check-input tv-nav-focusable" type="checkbox" id="check1">
+                        <input class="form-check-input tenfoot-focusable" type="checkbox" id="check1">
                         <label class="form-check-label" for="check1">Checkbox 1</label>
                     </div>
                     <div class="form-check mb-2">
-                        <input class="form-check-input tv-nav-focusable" type="checkbox" id="check2">
+                        <input class="form-check-input tenfoot-focusable" type="checkbox" id="check2">
                         <label class="form-check-label" for="check2">Checkbox 2</label>
                     </div>
                     <div class="form-check mb-3">
-                        <input class="form-check-input tv-nav-focusable" type="radio" name="radio" id="radio1">
+                        <input class="form-check-input tenfoot-focusable" type="radio" name="radio" id="radio1">
                         <label class="form-check-label" for="radio1">Radio 1</label>
                     </div>
                     <div class="form-check mb-3">
-                        <input class="form-check-input tv-nav-focusable" type="radio" name="radio" id="radio2">
+                        <input class="form-check-input tenfoot-focusable" type="radio" name="radio" id="radio2">
                         <label class="form-check-label" for="radio2">Radio 2</label>
                     </div>
-                    <button class="btn btn-success tv-nav-focusable" onclick="showMessage('Form submitted!')">Submit</button>
+                    <button class="btn btn-success tenfoot-focusable" onclick="showMessage('Form submitted!')">Submit</button>
                 </div>
             </div>
         </section>
@@ -357,22 +357,22 @@
         <section class="test-section">
             <h2>Media Grid Navigation</h2>
             <div class="media-grid">
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 1 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 1 selected')">
                     <div class="media-item">Media 1</div>
                 </div>
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 2 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 2 selected')">
                     <div class="media-item">Media 2</div>
                 </div>
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 3 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 3 selected')">
                     <div class="media-item">Media 3</div>
                 </div>
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 4 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 4 selected')">
                     <div class="media-item">Media 4</div>
                 </div>
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 5 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 5 selected')">
                     <div class="media-item">Media 5</div>
                 </div>
-                <div class="card tv-nav-focusable" onclick="showMessage('Media 6 selected')">
+                <div class="card tenfoot-focusable" onclick="showMessage('Media 6 selected')">
                     <div class="media-item">Media 6</div>
                 </div>
             </div>
@@ -384,18 +384,18 @@
             <div class="row">
                 <div class="col-md-6">
                     <ul class="list-group">
-                        <li class="list-group-item tv-nav-focusable" onclick="showMessage('List item 1')">List Item 1</li>
-                        <li class="list-group-item tv-nav-focusable" onclick="showMessage('List item 2')">List Item 2</li>
-                        <li class="list-group-item tv-nav-focusable" onclick="showMessage('List item 3')">List Item 3</li>
-                        <li class="list-group-item tv-nav-focusable" onclick="showMessage('List item 4')">List Item 4</li>
+                        <li class="list-group-item tenfoot-focusable" onclick="showMessage('List item 1')">List Item 1</li>
+                        <li class="list-group-item tenfoot-focusable" onclick="showMessage('List item 2')">List Item 2</li>
+                        <li class="list-group-item tenfoot-focusable" onclick="showMessage('List item 3')">List Item 3</li>
+                        <li class="list-group-item tenfoot-focusable" onclick="showMessage('List item 4')">List Item 4</li>
                     </ul>
                 </div>
                 <div class="col-md-6">
                     <div class="btn-group-vertical w-100" role="group">
-                        <button class="btn btn-outline-secondary tv-nav-focusable" onclick="showMessage('Button 1')">Button 1</button>
-                        <button class="btn btn-outline-secondary tv-nav-focusable" onclick="showMessage('Button 2')">Button 2</button>
-                        <button class="btn btn-outline-secondary tv-nav-focusable" onclick="showMessage('Button 3')">Button 3</button>
-                        <button class="btn btn-outline-secondary tv-nav-focusable" onclick="showMessage('Button 4')">Button 4</button>
+                        <button class="btn btn-outline-secondary tenfoot-focusable" onclick="showMessage('Button 1')">Button 1</button>
+                        <button class="btn btn-outline-secondary tenfoot-focusable" onclick="showMessage('Button 2')">Button 2</button>
+                        <button class="btn btn-outline-secondary tenfoot-focusable" onclick="showMessage('Button 3')">Button 3</button>
+                        <button class="btn btn-outline-secondary tenfoot-focusable" onclick="showMessage('Button 4')">Button 4</button>
                     </div>
                 </div>
             </div>
@@ -406,16 +406,16 @@
             <h2>Framework Controls</h2>
             <div class="row">
                 <div class="col-md-3">
-                    <button class="btn btn-info w-100 tv-nav-focusable" onclick="focusFirst()">Focus First</button>
+                    <button class="btn btn-info w-100 tenfoot-focusable" onclick="focusFirst()">Focus First</button>
                 </div>
                 <div class="col-md-3">
-                    <button class="btn btn-secondary w-100 tv-nav-focusable" onclick="showDebugInfo()">Debug Info</button>
+                    <button class="btn btn-secondary w-100 tenfoot-focusable" onclick="showDebugInfo()">Debug Info</button>
                 </div>
                 <div class="col-md-3">
-                    <button class="btn btn-warning w-100 tv-nav-focusable" onclick="resetNavigation()">Reset Nav</button>
+                    <button class="btn btn-warning w-100 tenfoot-focusable" onclick="resetNavigation()">Reset Nav</button>
                 </div>
                 <div class="col-md-3">
-                    <button class="btn btn-outline-primary w-100 tv-nav-focusable" onclick="toggleTheme()">Toggle Theme</button>
+                    <button class="btn btn-outline-primary w-100 tenfoot-focusable" onclick="toggleTheme()">Toggle Theme</button>
                 </div>
             </div>
         </section>
@@ -426,7 +426,7 @@
     
     <script>
         // Simple 10foot UI Implementation for Testing
-        class SimpleTVNavigation {
+        class SimpleTenFootUI {
             constructor() {
                 this.currentFocus = null;
                 this.focusableElements = [];
@@ -456,7 +456,7 @@
             }
             
             updateFocusableElements() {
-                this.focusableElements = Array.from(document.querySelectorAll('.tv-nav-focusable'))
+                this.focusableElements = Array.from(document.querySelectorAll('.tenfoot-focusable'))
                     .filter(el => this.isVisible(el));
                 this.updateDebugInfo();
             }
@@ -602,13 +602,13 @@
                 
                 // Remove focus from current element
                 if (this.currentFocus) {
-                    this.currentFocus.classList.remove('tv-nav-focused');
+                    this.currentFocus.classList.remove('tenfoot-focused');
                     this.currentFocus.blur();
                 }
                 
                 // Set new focus
                 this.currentFocus = element;
-                element.classList.add('tv-nav-focused');
+                element.classList.add('tenfoot-focused');
                 element.focus();
                 
                 // Scroll into view
@@ -662,7 +662,7 @@
             goBack() {
                 // Simple implementation - just unfocus current element
                 if (this.currentFocus) {
-                    this.currentFocus.classList.remove('tv-nav-focused');
+                    this.currentFocus.classList.remove('tenfoot-focused');
                     this.currentFocus.blur();
                     this.currentFocus = null;
                     this.updateDebugInfo();
@@ -676,15 +676,15 @@
             
             shakeElement(element) {
                 if (!element) return;
-                element.classList.add('tv-nav-shake');
+                element.classList.add('tenfoot-shake');
                 setTimeout(() => {
-                    element.classList.remove('tv-nav-shake');
+                    element.classList.remove('tenfoot-shake');
                 }, 500);
             }
             
             showToast(message, type = 'info', duration = 3000) {
                 const toast = document.createElement('div');
-                toast.className = `tv-nav-toast active ${type}`;
+                toast.className = `tenfoot-toast active ${type}`;
                 toast.textContent = message;
                 
                 // Color based on type
@@ -719,7 +719,7 @@
                 const status = document.getElementById('status');
                 if (status) {
                     status.textContent = message;
-                    status.className = `tv-nav-status ${type}`;
+                    status.className = `tenfoot-status ${type}`;
                 }
             }
             
@@ -745,15 +745,15 @@
         }
         
         // Initialize navigation when DOM is loaded
-        let tvNav;
+        let tenFoot;
         
         document.addEventListener('DOMContentLoaded', function() {
             console.log('DOM loaded, initializing navigation...');
-            tvNav = new SimpleTVNavigation();
+            tenFoot = new SimpleTenFootUI();
             
             // Show welcome message
             setTimeout(() => {
-                tvNav.showToast('10foot UI Test Ready! Use arrow keys to navigate.', 'success', 4000);
+                tenFoot.showToast('10foot UI Test Ready! Use arrow keys to navigate.', 'success', 4000);
             }, 500);
         });
         
@@ -766,35 +766,35 @@
                 info: 'This is an info message!'
             };
             
-            tvNav.showToast(messages[type] || messages.info, type);
+            tenFoot.showToast(messages[type] || messages.info, type);
         }
         
         function showMessage(message) {
-            tvNav.showToast(message, 'info');
+            tenFoot.showToast(message, 'info');
             console.log('Action:', message);
         }
         
         function focusFirst() {
-            tvNav.setInitialFocus();
-            tvNav.showToast('Focused first element', 'info');
+            tenFoot.setInitialFocus();
+            tenFoot.showToast('Focused first element', 'info');
         }
         
         function showDebugInfo() {
             const info = {
-                'Current Focus': tvNav.currentFocus ? tvNav.currentFocus.tagName : 'None',
-                'Focusable Elements': tvNav.focusableElements.length,
-                'Initialized': tvNav.initialized,
-                'Active Toasts': tvNav.toasts.length
+                'Current Focus': tenFoot.currentFocus ? tenFoot.currentFocus.tagName : 'None',
+                'Focusable Elements': tenFoot.focusableElements.length,
+                'Initialized': tenFoot.initialized,
+                'Active Toasts': tenFoot.toasts.length
             };
             
             console.table(info);
-            tvNav.showToast('Debug info logged to console', 'info');
+            tenFoot.showToast('Debug info logged to console', 'info');
         }
         
         function resetNavigation() {
-            tvNav.updateFocusableElements();
-            tvNav.setInitialFocus();
-            tvNav.showToast('Navigation reset', 'success');
+            tenFoot.updateFocusableElements();
+            tenFoot.setInitialFocus();
+            tenFoot.showToast('Navigation reset', 'success');
         }
         
         function toggleTheme() {
@@ -802,7 +802,7 @@
             const currentTheme = body.getAttribute('data-bs-theme');
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             body.setAttribute('data-bs-theme', newTheme);
-            tvNav.showToast(`Theme: ${newTheme}`, 'info');
+            tenFoot.showToast(`Theme: ${newTheme}`, 'info');
         }
         
         // Additional keyboard shortcuts
@@ -852,12 +852,12 @@
         // Test gamepad connection (if available)
         window.addEventListener('gamepadconnected', function(e) {
             console.log('Gamepad connected:', e.gamepad.id);
-            tvNav.showToast(`Gamepad connected: ${e.gamepad.id}`, 'success');
+            tenFoot.showToast(`Gamepad connected: ${e.gamepad.id}`, 'success');
         });
         
         window.addEventListener('gamepaddisconnected', function(e) {
             console.log('Gamepad disconnected');
-            tvNav.showToast('Gamepad disconnected', 'warning');
+            tenFoot.showToast('Gamepad disconnected', 'warning');
         });
         
         // Performance monitoring
@@ -878,7 +878,7 @@
         
         // Export for testing
         window.testNav = {
-            tvNav: () => tvNav,
+            tenFoot: () => tenFoot,
             focusFirst,
             showDebugInfo,
             resetNavigation,
@@ -891,11 +891,11 @@
         function addVisualIndicators() {
             const style = document.createElement('style');
             style.textContent = `
-                .tv-nav-focusable {
+                .tenfoot-focusable {
                     position: relative;
                 }
                 
-                .tv-nav-focusable::before {
+                .tenfoot-focusable::before {
                     content: '';
                     position: absolute;
                     top: -2px;
@@ -908,13 +908,13 @@
                     z-index: -1;
                 }
                 
-                .tv-nav-focusable:hover::before {
+                .tenfoot-focusable:hover::before {
                     border-color: rgba(0, 123, 255, 0.3);
                 }
                 
-                .tv-nav-focused::before {
-                    border-color: var(--tv-nav-focus-color) !important;
-                    box-shadow: var(--tv-nav-focus-glow) !important;
+                .tenfoot-focused::before {
+                    border-color: var(--tenfoot-focus-color) !important;
+                    box-shadow: var(--tenfoot-focus-glow) !important;
                 }
             `;
             document.head.appendChild(style);

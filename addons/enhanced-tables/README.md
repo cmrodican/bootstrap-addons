@@ -63,7 +63,7 @@ Add a `data-column` to each header, and a `data-type` for type-aware sorting, th
   </tbody>
 </table>
 <script>
-  new BootstrapTableEnhancer().enhance('example-table');
+  new EnhancedTables().enhance('example-table');
 </script>
 ```
 
@@ -80,10 +80,10 @@ Add a `data-column` to each header, and a `data-type` for type-aware sorting, th
 
 ### Enhancing without JavaScript
 
-Add `data-enhanced` to a table and the add-on enhances it when the page loads, with no script of your own. A table without an `id` is given one. This applies to tables already on the page when it loads; for tables you add later, call `enhance()`.
+Add `data-enhanced-tables` to a table and the add-on enhances it when the page loads, with no script of your own. A table without an `id` is given one. This applies to tables already on the page when it loads; for tables you add later, call `enhance()`.
 
 ```html
-<table class="table" id="employees" data-enhanced>…</table>
+<table class="table" id="employees" data-enhanced-tables>…</table>
 ```
 
 ### Enhancing from the page head
@@ -93,8 +93,8 @@ A script placed after the table, as above, can enhance it straight away. If your
 ```html
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  const tableEnhancer = new BootstrapTableEnhancer();
-  tableEnhancer.enhance('my-table');
+  const enhancedTables = new EnhancedTables();
+  enhancedTables.enhance('my-table');
 });
 </script>
 ```
@@ -169,14 +169,14 @@ The enhanced table supports 10 different data types with automatic sorting and f
 | `table` | Required Bootstrap table class |
 | `table-striped` | Adds zebra striping to table rows |
 | `table-hover` | Enables hover effect on table rows |
-| `resizable-table` | Enables column resizing functionality |
+| `enhanced-tables-resizable` | Enables column resizing functionality |
 
 ### Table attributes
 
 | Attribute | Description |
 |-----------|-------------|
 | `data-resizable` | Alternative way to enable column resizing |
-| `data-enhanced` | Enhance the table automatically when the page loads |
+| `data-enhanced-tables` | Enhance the table automatically when the page loads |
 | `data-row-count` | CSS selector of an element that shows the visible row count |
 
 ## JavaScript API
@@ -185,20 +185,20 @@ The enhanced table supports 10 different data types with automatic sorting and f
 
 ```js
 // Initialize table enhancer
-const tableEnhancer = new BootstrapTableEnhancer();
+const enhancedTables = new EnhancedTables();
 
 // Enhance a specific table
-tableEnhancer.enhance('table-id');
+enhancedTables.enhance('table-id');
 ```
 
 ### Clear filters
 
 ```js
 // Clear all filters and sorting for a table
-tableEnhancer.clearAllFilters('table-id');
+enhancedTables.clearAllFilters('table-id');
 
 // Clear the filter on one column
-tableEnhancer.clearColumnFilter('table-id', 'column-name');
+enhancedTables.clearColumnFilter('table-id', 'column-name');
 ```
 
 ## JSON data population
@@ -227,13 +227,13 @@ const employees = [
 ];
 
 // Populate table with JSON data
-tableDataPopulator.populateTable('my-table', employees);
+enhancedTablesData.populateTable('my-table', employees);
 ```
 
 ### Advanced configuration
 
 ```js
-tableDataPopulator.populateTable('my-table', employees, {
+enhancedTablesData.populateTable('my-table', employees, {
   clearExistingData: true,
   autoCreateColumns: true,
   badgeColumn: 'status',
@@ -266,7 +266,7 @@ tableDataPopulator.populateTable('my-table', employees, {
 
 ```js
 // Load data from API endpoint
-await tableDataPopulator.loadFromUrl('my-table', '/api/employees', {
+await enhancedTablesData.loadFromUrl('my-table', '/api/employees', {
   badgeColumn: 'status',
   badgeMapping: {
     'Active': 'bg-success',
@@ -279,11 +279,11 @@ await tableDataPopulator.loadFromUrl('my-table', '/api/employees', {
 
 ```js
 // Update specific row
-tableDataPopulator.updateRow('my-table', 0, { salary: 80000 });
+enhancedTablesData.updateRow('my-table', 0, { salary: 80000 });
 
 // Add new rows
 const newEmployees = [{ name: "Bob Johnson", email: "bob@example.com" }];
-tableDataPopulator.addRows('my-table', newEmployees);
+enhancedTablesData.addRows('my-table', newEmployees);
 ```
 
 ## Styling and customization
@@ -292,10 +292,10 @@ The add-on works with all of Bootstrap's table classes.
 
 ### Dark header and striped rows
 
-Bootstrap's table-styling classes may still be used in combination with this addon's custom classes and attributes.  In the example below, the `.table-striped` and `.table-hover` bootstrap classes and the `.resizable-table` addon class are added to the `<table>` element, and the `.table-dark` bootstrap class has been added to the `<thead>` element.
+Bootstrap's table-styling classes may still be used in combination with this addon's custom classes and attributes.  In the example below, the `.table-striped` and `.table-hover` bootstrap classes and the `.enhanced-tables-resizable` addon class are added to the `<table>` element, and the `.table-dark` bootstrap class has been added to the `<thead>` element.
 
 ```html example
-<table class="table table-striped table-hover resizable-table" id="quick-start-table">
+<table class="table table-striped table-hover enhanced-tables-resizable" id="quick-start-table">
   <thead class="table-dark">
     <tr>
       <th scope="col" data-column="name" data-type="text">Name</th>
@@ -313,7 +313,7 @@ Bootstrap's table-styling classes may still be used in combination with this add
   </tbody>
 </table>
 <script>
-  new BootstrapTableEnhancer().enhance('quick-start-table');
+  new EnhancedTables().enhance('quick-start-table');
 </script>
 ```
 
@@ -355,7 +355,7 @@ Table cell backgrounds are opaque by default. When a table is placed inside a pa
 </table>
 </div>
 <script>
-  new BootstrapTableEnhancer().enhance('rounded-table');
+  new EnhancedTables().enhance('rounded-table');
 </script>
 ```
 
@@ -365,7 +365,7 @@ Override the add-on's classes after loading `enhanced-tables.css`. Scope menu ru
 
 ```css
 /* Filter count badge in a column header */
-.filter-badge {
+.enhanced-tables-filter-badge {
   font-size: 0.75em;
   margin-left: 5px;
 }
@@ -376,13 +376,13 @@ Override the add-on's classes after loading `enhanced-tables.css`. Scope menu ru
 }
 
 /* Resize handle */
-.resizable-table th .resize-handle:hover {
+.enhanced-tables-resizable th .enhanced-tables-resize-handle:hover {
   border-right-color: var(--bs-primary) !important;
 }
 ```
 
 ## Files
 
-- [enhanced-tables.css](enhanced-tables.css) — table, menu and resize-handle styles
-- [enhanced-tables.js](enhanced-tables.js) — filtering, sorting and column resizing (`BootstrapTableEnhancer`)
-- [enhanced-tables-json.js](enhanced-tables-json.js) — optional JSON data populator (`tableDataPopulator`)
+- [enhanced-tables.css](enhanced-tables.css) — table, menu and enhanced-tables-resize-handle styles
+- [enhanced-tables.js](enhanced-tables.js) — filtering, sorting and column resizing (`EnhancedTables`)
+- [enhanced-tables-json.js](enhanced-tables-json.js) — optional JSON data populator (`enhancedTablesData`)

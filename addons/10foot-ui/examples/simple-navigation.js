@@ -1,6 +1,6 @@
 
         // Simple 10foot UI Implementation for Testing
-        class SimpleTVNavigation {
+        class SimpleTenFootUI {
             constructor() {
                 this.currentFocus = null;
                 this.focusableElements = [];
@@ -30,7 +30,7 @@
             }
             
             updateFocusableElements() {
-                this.focusableElements = Array.from(document.querySelectorAll('.tv-nav-focusable'))
+                this.focusableElements = Array.from(document.querySelectorAll('.tenfoot-focusable'))
                     .filter(el => this.isVisible(el));
                 this.updateDebugInfo();
             }
@@ -176,13 +176,13 @@
                 
                 // Remove focus from current element
                 if (this.currentFocus) {
-                    this.currentFocus.classList.remove('tv-nav-focused');
+                    this.currentFocus.classList.remove('tenfoot-focused');
                     this.currentFocus.blur();
                 }
                 
                 // Set new focus
                 this.currentFocus = element;
-                element.classList.add('tv-nav-focused');
+                element.classList.add('tenfoot-focused');
                 element.focus();
                 
                 // Scroll into view
@@ -236,7 +236,7 @@
             goBack() {
                 // Simple implementation - just unfocus current element
                 if (this.currentFocus) {
-                    this.currentFocus.classList.remove('tv-nav-focused');
+                    this.currentFocus.classList.remove('tenfoot-focused');
                     this.currentFocus.blur();
                     this.currentFocus = null;
                     this.updateDebugInfo();
@@ -250,15 +250,15 @@
             
             shakeElement(element) {
                 if (!element) return;
-                element.classList.add('tv-nav-shake');
+                element.classList.add('tenfoot-shake');
                 setTimeout(() => {
-                    element.classList.remove('tv-nav-shake');
+                    element.classList.remove('tenfoot-shake');
                 }, 500);
             }
             
             showToast(message, type = 'info', duration = 3000) {
                 const toast = document.createElement('div');
-                toast.className = `tv-nav-toast active ${type}`;
+                toast.className = `tenfoot-toast active ${type}`;
                 toast.textContent = message;
                 
                 // Color based on type
@@ -293,7 +293,7 @@
                 const status = document.getElementById('status');
                 if (status) {
                     status.textContent = message;
-                    status.className = `tv-nav-status ${type}`;
+                    status.className = `tenfoot-status ${type}`;
                 }
             }
             
@@ -319,15 +319,15 @@
         }
         
         // Initialize navigation when DOM is loaded
-        let tvNav;
+        let tenFoot;
         
         document.addEventListener('DOMContentLoaded', function() {
             console.log('DOM loaded, initializing navigation...');
-            tvNav = new SimpleTVNavigation();
+            tenFoot = new SimpleTenFootUI();
             
             // Show welcome message
             setTimeout(() => {
-                tvNav.showToast('10foot UI Test Ready! Use arrow keys to navigate.', 'success', 4000);
+                tenFoot.showToast('10foot UI Test Ready! Use arrow keys to navigate.', 'success', 4000);
             }, 500);
         });
         
@@ -340,35 +340,35 @@
                 info: 'This is an info message!'
             };
             
-            tvNav.showToast(messages[type] || messages.info, type);
+            tenFoot.showToast(messages[type] || messages.info, type);
         }
         
         function showMessage(message) {
-            tvNav.showToast(message, 'info');
+            tenFoot.showToast(message, 'info');
             console.log('Action:', message);
         }
         
         function focusFirst() {
-            tvNav.setInitialFocus();
-            tvNav.showToast('Focused first element', 'info');
+            tenFoot.setInitialFocus();
+            tenFoot.showToast('Focused first element', 'info');
         }
         
         function showDebugInfo() {
             const info = {
-                'Current Focus': tvNav.currentFocus ? tvNav.currentFocus.tagName : 'None',
-                'Focusable Elements': tvNav.focusableElements.length,
-                'Initialized': tvNav.initialized,
-                'Active Toasts': tvNav.toasts.length
+                'Current Focus': tenFoot.currentFocus ? tenFoot.currentFocus.tagName : 'None',
+                'Focusable Elements': tenFoot.focusableElements.length,
+                'Initialized': tenFoot.initialized,
+                'Active Toasts': tenFoot.toasts.length
             };
             
             console.table(info);
-            tvNav.showToast('Debug info logged to console', 'info');
+            tenFoot.showToast('Debug info logged to console', 'info');
         }
         
         function resetNavigation() {
-            tvNav.updateFocusableElements();
-            tvNav.setInitialFocus();
-            tvNav.showToast('Navigation reset', 'success');
+            tenFoot.updateFocusableElements();
+            tenFoot.setInitialFocus();
+            tenFoot.showToast('Navigation reset', 'success');
         }
         
         function toggleTheme() {
@@ -376,7 +376,7 @@
             const currentTheme = body.getAttribute('data-bs-theme');
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             body.setAttribute('data-bs-theme', newTheme);
-            tvNav.showToast(`Theme: ${newTheme}`, 'info');
+            tenFoot.showToast(`Theme: ${newTheme}`, 'info');
         }
         
         // Additional keyboard shortcuts
@@ -426,12 +426,12 @@
         // Test gamepad connection (if available)
         window.addEventListener('gamepadconnected', function(e) {
             console.log('Gamepad connected:', e.gamepad.id);
-            tvNav.showToast(`Gamepad connected: ${e.gamepad.id}`, 'success');
+            tenFoot.showToast(`Gamepad connected: ${e.gamepad.id}`, 'success');
         });
         
         window.addEventListener('gamepaddisconnected', function(e) {
             console.log('Gamepad disconnected');
-            tvNav.showToast('Gamepad disconnected', 'warning');
+            tenFoot.showToast('Gamepad disconnected', 'warning');
         });
         
         // Performance monitoring
@@ -452,7 +452,7 @@
         
         // Export for testing
         window.testNav = {
-            tvNav: () => tvNav,
+            tenFoot: () => tenFoot,
             focusFirst,
             showDebugInfo,
             resetNavigation,
@@ -465,11 +465,11 @@
         function addVisualIndicators() {
             const style = document.createElement('style');
             style.textContent = `
-                .tv-nav-focusable {
+                .tenfoot-focusable {
                     position: relative;
                 }
                 
-                .tv-nav-focusable::before {
+                .tenfoot-focusable::before {
                     content: '';
                     position: absolute;
                     top: -2px;
@@ -482,13 +482,13 @@
                     z-index: -1;
                 }
                 
-                .tv-nav-focusable:hover::before {
+                .tenfoot-focusable:hover::before {
                     border-color: rgba(0, 123, 255, 0.3);
                 }
                 
-                .tv-nav-focused::before {
-                    border-color: var(--tv-nav-focus-color) !important;
-                    box-shadow: var(--tv-nav-focus-glow) !important;
+                .tenfoot-focused::before {
+                    border-color: var(--tenfoot-focus-color) !important;
+                    box-shadow: var(--tenfoot-focus-glow) !important;
                 }
             `;
             document.head.appendChild(style);

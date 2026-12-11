@@ -15,7 +15,7 @@
     define([], factory);
   } else {
     // Browser globals
-    global.TVNavigationFramework = factory();
+    global.TenFootUI = factory();
   }
 })(typeof window !== 'undefined' ? window : this, function() {
   'use strict';
@@ -32,8 +32,8 @@
     enableBreadcrumbs: true,
     enableHelp: true,
     enableToasts: true,
-    focusableSelector: '.tv-nav-focusable, button:not(.tv-nav-skip), a:not(.tv-nav-skip), input:not(.tv-nav-skip), select:not(.tv-nav-skip), textarea:not(.tv-nav-skip), [tabindex]:not([tabindex="-1"]):not(.tv-nav-skip)',
-    skipSelector: '.tv-nav-skip, [disabled], [aria-hidden="true"]',
+    focusableSelector: '.tenfoot-focusable, button:not(.tenfoot-skip), a:not(.tenfoot-skip), input:not(.tenfoot-skip), select:not(.tenfoot-skip), textarea:not(.tenfoot-skip), [tabindex]:not([tabindex="-1"]):not(.tenfoot-skip)',
+    skipSelector: '.tenfoot-skip, [disabled], [aria-hidden="true"]',
     audioVolume: 0.3,
     gamepadDeadzone: 0.3,
     navigationDelay: 200,
@@ -45,15 +45,15 @@
 
   // Event names
   const EVENTS = {
-    FOCUS: 'tv-nav-focus',
-    ACTIVATE: 'tv-nav-activate',
-    BACK: 'tv-nav-back',
-    HOME: 'tv-nav-home',
-    NAVIGATE: 'tv-nav-navigate',
-    KEYBOARD_SHOW: 'tv-nav-keyboard-show',
-    KEYBOARD_HIDE: 'tv-nav-keyboard-hide',
-    AUDIO_TOGGLE: 'tv-nav-audio-toggle',
-    READY: 'tv-nav-ready'
+    FOCUS: 'tenfoot-focus',
+    ACTIVATE: 'tenfoot-activate',
+    BACK: 'tenfoot-back',
+    HOME: 'tenfoot-home',
+    NAVIGATE: 'tenfoot-navigate',
+    KEYBOARD_SHOW: 'tenfoot-keyboard-show',
+    KEYBOARD_HIDE: 'tenfoot-keyboard-hide',
+    AUDIO_TOGGLE: 'tenfoot-audio-toggle',
+    READY: 'tenfoot-ready'
   };
 
   // Utility functions
@@ -393,7 +393,7 @@
     }
 
     createContainer() {
-      this.container = Utils.createElement('div', 'tv-nav-toast-container');
+      this.container = Utils.createElement('div', 'tenfoot-toast-container');
       this.container.style.cssText = `
         position: fixed;
         top: 50%;
@@ -406,7 +406,7 @@
     }
 
     show(message, type = 'info', duration = 3000) {
-      const toast = Utils.createElement('div', `tv-nav-toast ${type}`);
+      const toast = Utils.createElement('div', `tenfoot-toast ${type}`);
       toast.textContent = message;
       toast.style.cssText = `
         background: ${this.getBackgroundColor(type)};
@@ -481,7 +481,7 @@
   }
 
   // Main TV Navigation Framework Class
-  class TVNavigationFramework {
+  class TenFootUI {
     constructor(options = {}) {
       this.options = { ...DEFAULT_OPTIONS, ...options };
       this.version = VERSION;
@@ -549,24 +549,24 @@
     }
 
     createUI() {
-      document.body.classList.add('tv-nav-enabled');
+      document.body.classList.add('tenfoot-enabled');
 
       // Create breadcrumb
       if (this.options.enableBreadcrumbs) {
-        this.breadcrumbElement = Utils.createElement('div', 'tv-nav-breadcrumb', 'Home');
-        this.breadcrumbElement.id = 'tv-nav-breadcrumb';
+        this.breadcrumbElement = Utils.createElement('div', 'tenfoot-breadcrumb', 'Home');
+        this.breadcrumbElement.id = 'tenfoot-breadcrumb';
         document.body.appendChild(this.breadcrumbElement);
       }
 
       // Create status indicator
-      this.statusElement = Utils.createElement('div', 'tv-nav-status', 'Initializing...');
-      this.statusElement.id = 'tv-nav-status';
+      this.statusElement = Utils.createElement('div', 'tenfoot-status', 'Initializing...');
+      this.statusElement.id = 'tenfoot-status';
       document.body.appendChild(this.statusElement);
 
       // Create loading overlay
-      this.loadingElement = Utils.createElement('div', 'tv-nav-loading');
-      this.loadingElement.id = 'tv-nav-loading';
-      this.loadingElement.innerHTML = '<div class="tv-nav-spinner"></div>';
+      this.loadingElement = Utils.createElement('div', 'tenfoot-loading');
+      this.loadingElement.id = 'tenfoot-loading';
+      this.loadingElement.innerHTML = '<div class="tenfoot-spinner"></div>';
       document.body.appendChild(this.loadingElement);
 
       // Create on-screen keyboard
@@ -581,8 +581,8 @@
     }
 
     createKeyboard() {
-      this.keyboardElement = Utils.createElement('div', 'tv-nav-keyboard');
-      this.keyboardElement.id = 'tv-nav-keyboard';
+      this.keyboardElement = Utils.createElement('div', 'tenfoot-keyboard');
+      this.keyboardElement.id = 'tenfoot-keyboard';
 
       const qwertyLayout = [
         ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
@@ -593,14 +593,14 @@
       ];
 
       this.keyboardElement.innerHTML = `
-        <div class="tv-nav-keyboard-header">
+        <div class="tenfoot-keyboard-header">
           <h3>On-Screen Keyboard</h3>
-          <button class="btn btn-danger btn-sm" onclick="tvNav.hideKeyboard()">×</button>
+          <button class="btn btn-danger btn-sm" onclick="tenFoot.hideKeyboard()">×</button>
         </div>
-        <input type="text" class="tv-nav-keyboard-input" id="tv-nav-keyboard-input" placeholder="Type here...">
-        <div class="tv-nav-keyboard-layout">
+        <input type="text" class="tenfoot-keyboard-input" id="tenfoot-keyboard-input" placeholder="Type here...">
+        <div class="tenfoot-keyboard-layout">
           ${qwertyLayout.map(row => `
-            <div class="tv-nav-keyboard-row">
+            <div class="tenfoot-keyboard-row">
               ${row.map(key => this.createKeyButton(key)).join('')}
             </div>
           `).join('')}
@@ -614,7 +614,7 @@
     }
 
     createKeyButton(key) {
-      let className = 'tv-nav-key tv-nav-focusable';
+      let className = 'tenfoot-key tenfoot-focusable';
       let content = key;
       let span = '';
       
@@ -639,35 +639,35 @@
     }
 
     createHelp() {
-      this.helpElement = Utils.createElement('div', 'tv-nav-help');
-      this.helpElement.id = 'tv-nav-help';
+      this.helpElement = Utils.createElement('div', 'tenfoot-help');
+      this.helpElement.id = 'tenfoot-help';
 
       this.helpElement.innerHTML = `
-        <div class="tv-nav-help-content">
-          <div class="tv-nav-help-title">TV Navigation Controls</div>
+        <div class="tenfoot-help-content">
+          <div class="tenfoot-help-title">TV Navigation Controls</div>
           
-          <div class="tv-nav-help-section">
+          <div class="tenfoot-help-section">
             <h4>Basic Navigation</h4>
-            <p><span class="tv-nav-help-key">↑↓←→</span> Navigate between elements</p>
-            <p><span class="tv-nav-help-key">Enter</span> <span class="tv-nav-help-key">A</span> Select/Activate</p>
-            <p><span class="tv-nav-help-key">Esc</span> <span class="tv-nav-help-key">B</span> Go Back/Cancel</p>
+            <p><span class="tenfoot-help-key">↑↓←→</span> Navigate between elements</p>
+            <p><span class="tenfoot-help-key">Enter</span> <span class="tenfoot-help-key">A</span> Select/Activate</p>
+            <p><span class="tenfoot-help-key">Esc</span> <span class="tenfoot-help-key">B</span> Go Back/Cancel</p>
           </div>
 
-          <div class="tv-nav-help-section">
+          <div class="tenfoot-help-section">
             <h4>Advanced Controls</h4>
-            <p><span class="tv-nav-help-key">Home</span> <span class="tv-nav-help-key">X/Y</span> Home/Main Menu</p>
-            <p><span class="tv-nav-help-key">F10</span> <span class="tv-nav-help-key">Menu</span> On-Screen Keyboard</p>
-            <p><span class="tv-nav-help-key">PgUp/PgDn</span> <span class="tv-nav-help-key">L1/R1</span> Navigate Sections</p>
+            <p><span class="tenfoot-help-key">Home</span> <span class="tenfoot-help-key">X/Y</span> Home/Main Menu</p>
+            <p><span class="tenfoot-help-key">F10</span> <span class="tenfoot-help-key">Menu</span> On-Screen Keyboard</p>
+            <p><span class="tenfoot-help-key">PgUp/PgDn</span> <span class="tenfoot-help-key">L1/R1</span> Navigate Sections</p>
           </div>
 
-          <div class="tv-nav-help-section">
+          <div class="tenfoot-help-section">
             <h4>Special Features</h4>
-            <p><span class="tv-nav-help-key">F1</span> Show/Hide this help</p>
-            <p><span class="tv-nav-help-key">Alt+M</span> Toggle audio feedback</p>
-            <p><span class="tv-nav-help-key">Alt+T</span> Toggle theme</p>
+            <p><span class="tenfoot-help-key">F1</span> Show/Hide this help</p>
+            <p><span class="tenfoot-help-key">Alt+M</span> Toggle audio feedback</p>
+            <p><span class="tenfoot-help-key">Alt+T</span> Toggle theme</p>
           </div>
 
-          <button class="btn btn-primary mt-3 tv-nav-focusable" onclick="tvNav.hideHelp()">Close Help</button>
+          <button class="btn btn-primary mt-3 tenfoot-focusable" onclick="tenFoot.hideHelp()">Close Help</button>
         </div>
       `;
 
@@ -702,7 +702,7 @@
 
     handleKeyDown(event) {
       // Don't interfere with keyboard input
-      if (this.keyboardVisible && event.target === document.getElementById('tv-nav-keyboard-input')) {
+      if (this.keyboardVisible && event.target === document.getElementById('tenfoot-keyboard-input')) {
         return;
       }
 
@@ -913,13 +913,13 @@
 
       // Remove focus from current element
       if (this.currentFocus) {
-        this.currentFocus.classList.remove('tv-nav-focused');
+        this.currentFocus.classList.remove('tenfoot-focused');
         this.currentFocus.blur();
       }
 
       // Set new focus
       this.currentFocus = element;
-      element.classList.add('tv-nav-focused');
+      element.classList.add('tenfoot-focused');
       element.focus();
 
       // Scroll into view
@@ -1037,7 +1037,7 @@
 
       this.keyboardVisible = true;
       this.keyboardInput = targetInput;
-      const input = document.getElementById('tv-nav-keyboard-input');
+      const input = document.getElementById('tenfoot-keyboard-input');
       
       this.keyboardElement.classList.add('active');
       
@@ -1046,7 +1046,7 @@
       }
       
       // Focus first key
-      const firstKey = this.keyboardElement.querySelector('.tv-nav-key');
+      const firstKey = this.keyboardElement.querySelector('.tenfoot-key');
       if (firstKey) {
         this.setFocus(firstKey, false);
       }
@@ -1058,7 +1058,7 @@
     hideKeyboard() {
       if (!this.keyboardVisible) return;
 
-      const input = document.getElementById('tv-nav-keyboard-input');
+      const input = document.getElementById('tenfoot-keyboard-input');
       
       // Transfer value back to original input
       if (this.keyboardInput && input.value !== this.keyboardInput.value) {
@@ -1084,13 +1084,13 @@
     }
 
     handleKeyboardClick(event) {
-      if (event.target.classList.contains('tv-nav-key')) {
+      if (event.target.classList.contains('tenfoot-key')) {
         this.handleKeyboardKey(event.target.dataset.key);
       }
     }
 
     handleKeyboardKey(key) {
-      const input = document.getElementById('tv-nav-keyboard-input');
+      const input = document.getElementById('tenfoot-keyboard-input');
       
       switch (key) {
         case 'space':
@@ -1130,7 +1130,7 @@
     }
 
     updateKeyboardKeys() {
-      const keys = this.keyboardElement.querySelectorAll('.tv-nav-key[data-key]');
+      const keys = this.keyboardElement.querySelectorAll('.tenfoot-key[data-key]');
       keys.forEach(key => {
         const keyValue = key.dataset.key;
         if (keyValue.length === 1 && /[a-zA-Z]/.test(keyValue)) {
@@ -1143,8 +1143,8 @@
       });
 
       // Update modifier key states
-      const shiftKey = this.keyboardElement.querySelector('.tv-nav-key[data-key="shift"]');
-      const capsKey = this.keyboardElement.querySelector('.tv-nav-key[data-key="caps"]');
+      const shiftKey = this.keyboardElement.querySelector('.tenfoot-key[data-key="shift"]');
+      const capsKey = this.keyboardElement.querySelector('.tenfoot-key[data-key="caps"]');
       
       if (shiftKey) {
         shiftKey.classList.toggle('active', this.isShiftPressed);
@@ -1176,7 +1176,7 @@
       }
 
       // Try to find a back button or close button
-      const backButton = document.querySelector('[data-tv-nav="back"], .btn-back, .close, .modal-close');
+      const backButton = document.querySelector('[data-tenfoot="back"], .btn-back, .close, .modal-close');
       if (backButton && Utils.isVisible(backButton)) {
         backButton.click();
         this.audioManager?.play('select');
@@ -1189,7 +1189,7 @@
 
     goHome() {
       // Try to find a home button or navigate to first focusable element
-      const homeButton = document.querySelector('[data-tv-nav="home"], .btn-home, .navbar-brand');
+      const homeButton = document.querySelector('[data-tenfoot="home"], .btn-home, .navbar-brand');
       if (homeButton && Utils.isVisible(homeButton)) {
         this.setFocus(homeButton);
         this.audioManager?.play('select');
@@ -1280,21 +1280,21 @@
 
     shakeElement(element) {
       if (!element) return;
-      element.classList.add('tv-nav-shake');
+      element.classList.add('tenfoot-shake');
       setTimeout(() => {
-        element.classList.remove('tv-nav-shake');
+        element.classList.remove('tenfoot-shake');
       }, 500);
     }
 
     handleFocusIn(event) {
-      if (event.target.classList.contains('tv-nav-focusable')) {
+      if (event.target.classList.contains('tenfoot-focusable')) {
         this.setFocus(event.target, false);
       }
     }
 
     handleFocusOut(event) {
-      if (event.target.classList.contains('tv-nav-focused')) {
-        event.target.classList.remove('tv-nav-focused');
+      if (event.target.classList.contains('tenfoot-focused')) {
+        event.target.classList.remove('tenfoot-focused');
       }
     }
 
@@ -1309,15 +1309,15 @@
     }
 
     addFocusableElement(element) {
-      if (element && !element.classList.contains('tv-nav-focusable')) {
-        element.classList.add('tv-nav-focusable');
+      if (element && !element.classList.contains('tenfoot-focusable')) {
+        element.classList.add('tenfoot-focusable');
         this.updateFocusableElements();
       }
     }
 
     removeFocusableElement(element) {
       if (element) {
-        element.classList.remove('tv-nav-focusable', 'tv-nav-focused');
+        element.classList.remove('tenfoot-focusable', 'tenfoot-focused');
         this.updateFocusableElements();
       }
     }
@@ -1366,9 +1366,9 @@
       });
       
       // Clean up classes
-      document.body.classList.remove('tv-nav-enabled');
-      document.querySelectorAll('.tv-nav-focused').forEach(el => {
-        el.classList.remove('tv-nav-focused');
+      document.body.classList.remove('tenfoot-enabled');
+      document.querySelectorAll('.tenfoot-focused').forEach(el => {
+        el.classList.remove('tenfoot-focused');
       });
       
       // Clear references
@@ -1388,14 +1388,14 @@
   }
 
   // Export the class
-  return TVNavigationFramework;
+  return TenFootUI;
 });
 
 // Auto-initialize if DOM is ready and running in browser
 if (typeof window !== 'undefined') {
   function autoInit() {
-    if (!window.tvNav) {
-      window.tvNav = new window.TVNavigationFramework();
+    if (!window.tenFoot) {
+      window.tenFoot = new window.TenFootUI();
     }
   }
 

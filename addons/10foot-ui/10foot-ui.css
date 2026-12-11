@@ -2,25 +2,25 @@
 /* Improvements: Better modal support, focus trapping, visual feedback */
 
 :root {
-  --tv-nav-primary: #007bff;
-  --tv-nav-secondary: #6c757d;
-  --tv-nav-success: #28a745;
-  --tv-nav-danger: #dc3545;
-  --tv-nav-warning: #ffc107;
-  --tv-nav-info: #17a2b8;
-  --tv-nav-light: #f8f9fa;
-  --tv-nav-dark: #343a40;
+  --tenfoot-primary: #007bff;
+  --tenfoot-secondary: #6c757d;
+  --tenfoot-success: #28a745;
+  --tenfoot-danger: #dc3545;
+  --tenfoot-warning: #ffc107;
+  --tenfoot-info: #17a2b8;
+  --tenfoot-light: #f8f9fa;
+  --tenfoot-dark: #343a40;
   
-  --tv-nav-focus-color: var(--tv-nav-primary);
-  --tv-nav-focus-glow: 0 0 0 3px rgba(0, 123, 255, 0.5);
-  --tv-nav-focus-scale: 1.05;
-  --tv-nav-border-radius: 8px;
-  --tv-nav-transition: all 0.2s ease-in-out;
+  --tenfoot-focus-color: var(--tenfoot-primary);
+  --tenfoot-focus-glow: 0 0 0 3px rgba(0, 123, 255, 0.5);
+  --tenfoot-focus-scale: 1.05;
+  --tenfoot-border-radius: 8px;
+  --tenfoot-transition: all 0.2s ease-in-out;
   
   /* NEW: Enhanced focus styles */
-  --tv-nav-focus-ring: 0 0 0 4px rgba(0, 123, 255, 0.4);
-  --tv-nav-focus-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
-  --tv-nav-modal-overlay: rgba(0, 0, 0, 0.7);
+  --tenfoot-focus-ring: 0 0 0 4px rgba(0, 123, 255, 0.4);
+  --tenfoot-focus-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  --tenfoot-modal-overlay: rgba(0, 0, 0, 0.7);
 }
 
 /* Enhanced TV-friendly base styles */
@@ -28,44 +28,44 @@
   box-sizing: border-box;
 }
 
-body.tv-nav-enabled {
+body.tenfoot-enabled {
   font-size: 1.2rem;
   line-height: 1.6;
   overflow-x: hidden;
 }
 
 /* Enhanced focusable elements with better visual hierarchy */
-.tv-nav-focusable {
+.tenfoot-focusable {
   position: relative;
   border: 2px solid transparent;
-  border-radius: var(--tv-nav-border-radius);
-  transition: var(--tv-nav-transition);
+  border-radius: var(--tenfoot-border-radius);
+  transition: var(--tenfoot-transition);
   cursor: pointer;
   outline: none;
 }
 
 /* Enhanced focus states with better visibility */
-.tv-nav-focusable:focus,
-.tv-nav-focused {
-  border-color: var(--tv-nav-focus-color) !important;
-  box-shadow: var(--tv-nav-focus-ring), var(--tv-nav-focus-shadow) !important;
-  transform: scale(var(--tv-nav-focus-scale));
+.tenfoot-focusable:focus,
+.tenfoot-focused {
+  border-color: var(--tenfoot-focus-color) !important;
+  box-shadow: var(--tenfoot-focus-ring), var(--tenfoot-focus-shadow) !important;
+  transform: scale(var(--tenfoot-focus-scale));
   z-index: 10;
   outline: none;
 }
 
 /* Special focus state for elements inside modals */
-.modal .tv-nav-focusable:focus,
-.modal .tv-nav-focused {
-  border-color: var(--tv-nav-focus-color) !important;
-  box-shadow: var(--tv-nav-focus-ring), 
-              var(--tv-nav-focus-shadow),
+.modal .tenfoot-focusable:focus,
+.modal .tenfoot-focused {
+  border-color: var(--tenfoot-focus-color) !important;
+  box-shadow: var(--tenfoot-focus-ring), 
+              var(--tenfoot-focus-shadow),
               inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important;
   z-index: 1060; /* Above modal backdrop */
 }
 
 /* Enhanced button styles */
-.btn.tv-nav-focusable {
+.btn.tenfoot-focusable {
   min-height: 48px;
   padding: 12px 24px;
   font-weight: 600;
@@ -75,61 +75,61 @@ body.tv-nav-enabled {
 }
 
 /* Pulse animation for important buttons */
-.btn.tv-nav-focusable.btn-primary:focus,
-.btn.tv-nav-focusable.btn-primary.tv-nav-focused {
-  animation: tv-nav-pulse-primary 2s ease-in-out infinite;
+.btn.tenfoot-focusable.btn-primary:focus,
+.btn.tenfoot-focusable.btn-primary.tenfoot-focused {
+  animation: tenfoot-pulse-primary 2s ease-in-out infinite;
 }
 
-@keyframes tv-nav-pulse-primary {
+@keyframes tenfoot-pulse-primary {
   0%, 100% { 
-    box-shadow: var(--tv-nav-focus-ring), var(--tv-nav-focus-shadow);
+    box-shadow: var(--tenfoot-focus-ring), var(--tenfoot-focus-shadow);
   }
   50% { 
-    box-shadow: var(--tv-nav-focus-ring), 
+    box-shadow: var(--tenfoot-focus-ring), 
                 0 4px 20px rgba(0, 123, 255, 0.5),
                 0 0 0 6px rgba(0, 123, 255, 0.2);
   }
 }
 
 /* Enhanced card styles with better 10-foot interaction */
-.card.tv-nav-focusable {
-  transition: var(--tv-nav-transition);
+.card.tenfoot-focusable {
+  transition: var(--tenfoot-transition);
   border-width: 2px;
 }
 
-.card.tv-nav-focusable:focus,
-.card.tv-nav-focused {
+.card.tenfoot-focusable:focus,
+.card.tenfoot-focused {
   transform: scale(1.03);
-  border-color: var(--tv-nav-focus-color) !important;
-  box-shadow: var(--tv-nav-focus-ring), 
+  border-color: var(--tenfoot-focus-color) !important;
+  box-shadow: var(--tenfoot-focus-ring), 
               0 8px 25px rgba(0, 123, 255, 0.2) !important;
 }
 
 /* Enhanced input styles for TV interaction */
-.form-control.tv-nav-focusable,
-.form-select.tv-nav-focusable {
+.form-control.tenfoot-focusable,
+.form-select.tenfoot-focusable {
   min-height: 48px;
   font-size: 1.1rem;
   border-width: 2px;
 }
 
-.form-control.tv-nav-focusable:focus,
-.form-control.tv-nav-focused,
-.form-select.tv-nav-focusable:focus,
-.form-select.tv-nav-focused {
-  border-color: var(--tv-nav-focus-color) !important;
-  box-shadow: var(--tv-nav-focus-ring) !important;
+.form-control.tenfoot-focusable:focus,
+.form-control.tenfoot-focused,
+.form-select.tenfoot-focusable:focus,
+.form-select.tenfoot-focused {
+  border-color: var(--tenfoot-focus-color) !important;
+  box-shadow: var(--tenfoot-focus-ring) !important;
   transform: scale(1.02);
 }
 
 /* NEW: Focus trap overlay for modals */
-.tv-nav-focus-trap-overlay {
+.tenfoot-focus-trap-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: var(--tv-nav-modal-overlay);
+  background: var(--tenfoot-modal-overlay);
   z-index: 1040; /* Below Bootstrap modal but above other content */
   pointer-events: none;
 }
@@ -145,7 +145,7 @@ body.tv-nav-enabled {
 }
 
 .modal-content {
-  border: 3px solid var(--tv-nav-primary);
+  border: 3px solid var(--tenfoot-primary);
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
@@ -156,73 +156,73 @@ body.tv-nav-enabled {
 }
 
 /* NEW: Visual indicator when focus is trapped */
-.tv-nav-focus-trapped {
+.tenfoot-focus-trapped {
   position: relative;
 }
 
-.tv-nav-focus-trapped::before {
+.tenfoot-focus-trapped::before {
   content: '';
   position: absolute;
   top: -4px;
   left: -4px;
   right: -4px;
   bottom: -4px;
-  border: 2px dashed var(--tv-nav-primary);
-  border-radius: calc(var(--tv-nav-border-radius) + 2px);
+  border: 2px dashed var(--tenfoot-primary);
+  border-radius: calc(var(--tenfoot-border-radius) + 2px);
   z-index: -1;
-  animation: tv-nav-trap-indicator 3s ease-in-out infinite;
+  animation: tenfoot-trap-indicator 3s ease-in-out infinite;
 }
 
-@keyframes tv-nav-trap-indicator {
+@keyframes tenfoot-trap-indicator {
   0%, 100% { opacity: 0.3; }
   50% { opacity: 0.8; }
 }
 
 /* Enhanced navigation breadcrumb with better visibility */
-.tv-nav-breadcrumb {
+.tenfoot-breadcrumb {
   position: fixed;
   top: 20px;
   left: 20px;
   background: rgba(0, 0, 0, 0.9);
   color: white;
   padding: 12px 20px;
-  border-radius: var(--tv-nav-border-radius);
+  border-radius: var(--tenfoot-border-radius);
   font-size: 0.9rem;
   font-weight: 600;
   z-index: 1070; /* Above modals */
-  transition: var(--tv-nav-transition);
-  border: 2px solid var(--tv-nav-primary);
+  transition: var(--tenfoot-transition);
+  border: 2px solid var(--tenfoot-primary);
   backdrop-filter: blur(10px);
 }
 
 /* Enhanced status indicator */
-.tv-nav-status {
+.tenfoot-status {
   position: fixed;
   top: 20px;
   right: 20px;
-  background: var(--tv-nav-success);
+  background: var(--tenfoot-success);
   color: white;
   padding: 10px 18px;
-  border-radius: var(--tv-nav-border-radius);
+  border-radius: var(--tenfoot-border-radius);
   font-size: 0.8rem;
   font-weight: 600;
   z-index: 1070; /* Above modals */
   border: 2px solid rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(10px);
-  transition: var(--tv-nav-transition);
+  transition: var(--tenfoot-transition);
 }
 
-.tv-nav-status.error {
-  background: var(--tv-nav-danger);
+.tenfoot-status.error {
+  background: var(--tenfoot-danger);
 }
 
-.tv-nav-status.warning {
-  background: var(--tv-nav-warning);
-  color: var(--tv-nav-dark);
+.tenfoot-status.warning {
+  background: var(--tenfoot-warning);
+  color: var(--tenfoot-dark);
 }
 
 /* Enhanced keyboard with better modal integration */
-.tv-nav-keyboard {
+.tenfoot-keyboard {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -232,25 +232,25 @@ body.tv-nav-enabled {
   transform: translateY(100%);
   transition: transform 0.3s ease-in-out;
   z-index: 1080; /* Above everything */
-  border-top: 4px solid var(--tv-nav-primary);
+  border-top: 4px solid var(--tenfoot-primary);
   backdrop-filter: blur(15px);
 }
 
-.tv-nav-keyboard.active {
+.tenfoot-keyboard.active {
   transform: translateY(0);
 }
 
 /* Enhanced keyboard keys with better 10-foot interaction */
-.tv-nav-key {
+.tenfoot-key {
   background: #444;
   color: white;
   border: 2px solid transparent;
-  border-radius: var(--tv-nav-border-radius);
+  border-radius: var(--tenfoot-border-radius);
   padding: 14px 10px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--tv-nav-transition);
+  transition: var(--tenfoot-transition);
   min-height: 52px;
   display: flex;
   align-items: center;
@@ -258,10 +258,10 @@ body.tv-nav-enabled {
   position: relative;
 }
 
-.tv-nav-key:hover,
-.tv-nav-key:focus,
-.tv-nav-key.tv-nav-focused {
-  background: var(--tv-nav-primary);
+.tenfoot-key:hover,
+.tenfoot-key:focus,
+.tenfoot-key.tenfoot-focused {
+  background: var(--tenfoot-primary);
   border-color: rgba(255, 255, 255, 0.5);
   transform: scale(1.1);
   outline: none;
@@ -269,11 +269,11 @@ body.tv-nav-enabled {
 }
 
 /* NEW: Skip link for accessibility */
-.tv-nav-skip-link {
+.tenfoot-skip-link {
   position: absolute;
   top: -40px;
   left: 6px;
-  background: var(--tv-nav-primary);
+  background: var(--tenfoot-primary);
   color: white;
   padding: 8px;
   text-decoration: none;
@@ -282,23 +282,23 @@ body.tv-nav-enabled {
   transition: top 0.3s;
 }
 
-.tv-nav-skip-link:focus {
+.tenfoot-skip-link:focus {
   top: 6px;
   color: white;
   text-decoration: none;
 }
 
 /* NEW: Debug mode styles */
-.tv-nav-debug .tv-nav-focusable {
+.tenfoot-debug .tenfoot-focusable {
   position: relative;
 }
 
-.tv-nav-debug .tv-nav-focusable::after {
-  content: attr(data-tv-nav-index);
+.tenfoot-debug .tenfoot-focusable::after {
+  content: attr(data-tenfoot-index);
   position: absolute;
   top: -8px;
   right: -8px;
-  background: var(--tv-nav-danger);
+  background: var(--tenfoot-danger);
   color: white;
   font-size: 10px;
   padding: 2px 6px;
@@ -308,24 +308,24 @@ body.tv-nav-enabled {
 }
 
 /* NEW: Focus history visualization */
-.tv-nav-debug .tv-nav-focusable.tv-nav-history {
+.tenfoot-debug .tenfoot-focusable.tenfoot-history {
   box-shadow: inset 0 0 0 1px rgba(255, 193, 7, 0.5) !important;
 }
 
 /* Enhanced animations with reduced motion support */
-@keyframes tv-nav-shake {
+@keyframes tenfoot-shake {
   0%, 100% { transform: translateX(0); }
   10%, 30%, 50%, 70%, 90% { transform: translateX(-3px); }
   20%, 40%, 60%, 80% { transform: translateX(3px); }
 }
 
-.tv-nav-shake {
-  animation: tv-nav-shake 0.6s ease-in-out;
+.tenfoot-shake {
+  animation: tenfoot-shake 0.6s ease-in-out;
 }
 
-@keyframes tv-nav-glow {
+@keyframes tenfoot-glow {
   0%, 100% { 
-    box-shadow: var(--tv-nav-focus-ring), var(--tv-nav-focus-shadow);
+    box-shadow: var(--tenfoot-focus-ring), var(--tenfoot-focus-shadow);
   }
   50% { 
     box-shadow: 0 0 0 6px rgba(0, 123, 255, 0.6),
@@ -333,12 +333,12 @@ body.tv-nav-enabled {
   }
 }
 
-.tv-nav-glow {
-  animation: tv-nav-glow 1s ease-in-out infinite;
+.tenfoot-glow {
+  animation: tenfoot-glow 1s ease-in-out infinite;
 }
 
 /* NEW: Connection status indicator */
-.tv-nav-controller-status {
+.tenfoot-controller-status {
   position: fixed;
   bottom: 20px;
   right: 20px;
@@ -351,26 +351,26 @@ body.tv-nav-enabled {
   display: flex;
   align-items: center;
   gap: 6px;
-  transition: var(--tv-nav-transition);
+  transition: var(--tenfoot-transition);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.tv-nav-controller-status.connected {
+.tenfoot-controller-status.connected {
   background: rgba(40, 167, 69, 0.8);
 }
 
-.tv-nav-controller-status::before {
+.tenfoot-controller-status::before {
   content: '🎮';
   font-size: 12px;
 }
 
-.tv-nav-controller-status.connected::before {
+.tenfoot-controller-status.connected::before {
   content: '🎮';
-  animation: tv-nav-pulse 2s ease-in-out infinite;
+  animation: tenfoot-pulse 2s ease-in-out infinite;
 }
 
 /* Enhanced loading overlay with better UX */
-.tv-nav-loading {
+.tenfoot-loading {
   position: fixed;
   top: 0;
   left: 0;
@@ -384,38 +384,38 @@ body.tv-nav-enabled {
   z-index: 9999;
   opacity: 0;
   visibility: hidden;
-  transition: var(--tv-nav-transition);
+  transition: var(--tenfoot-transition);
   backdrop-filter: blur(5px);
 }
 
-.tv-nav-loading.active {
+.tenfoot-loading.active {
   opacity: 1;
   visibility: visible;
 }
 
-.tv-nav-spinner {
+.tenfoot-spinner {
   width: 60px;
   height: 60px;
   border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top: 4px solid var(--tv-nav-primary);
+  border-top: 4px solid var(--tenfoot-primary);
   border-radius: 50%;
-  animation: tv-nav-spin 1s linear infinite;
+  animation: tenfoot-spin 1s linear infinite;
   margin-bottom: 20px;
 }
 
-.tv-nav-loading-text {
+.tenfoot-loading-text {
   color: white;
   font-size: 1.1rem;
   font-weight: 500;
 }
 
-@keyframes tv-nav-spin {
+@keyframes tenfoot-spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
 
 /* Enhanced help overlay with better readability */
-.tv-nav-help {
+.tenfoot-help {
   position: fixed;
   top: 0;
   left: 0;
@@ -428,16 +428,16 @@ body.tv-nav-enabled {
   z-index: 3000;
   opacity: 0;
   visibility: hidden;
-  transition: var(--tv-nav-transition);
+  transition: var(--tenfoot-transition);
   backdrop-filter: blur(10px);
 }
 
-.tv-nav-help.active {
+.tenfoot-help.active {
   opacity: 1;
   visibility: visible;
 }
 
-.tv-nav-help-content {
+.tenfoot-help-content {
   background: white;
   padding: 40px;
   border-radius: 12px;
@@ -445,35 +445,35 @@ body.tv-nav-enabled {
   width: 90%;
   max-height: 80vh;
   overflow-y: auto;
-  border: 3px solid var(--tv-nav-primary);
+  border: 3px solid var(--tenfoot-primary);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
-.tv-nav-help-title {
+.tenfoot-help-title {
   font-size: 1.8rem;
   font-weight: bold;
   margin-bottom: 24px;
-  color: var(--tv-nav-primary);
+  color: var(--tenfoot-primary);
   text-align: center;
 }
 
-.tv-nav-help-section {
+.tenfoot-help-section {
   margin-bottom: 24px;
   padding: 16px;
   background: rgba(0, 123, 255, 0.05);
   border-radius: 8px;
-  border-left: 4px solid var(--tv-nav-primary);
+  border-left: 4px solid var(--tenfoot-primary);
 }
 
-.tv-nav-help-section h4 {
-  color: var(--tv-nav-primary);
+.tenfoot-help-section h4 {
+  color: var(--tenfoot-primary);
   margin-bottom: 12px;
   font-weight: 600;
 }
 
-.tv-nav-help-key {
+.tenfoot-help-key {
   display: inline-block;
-  background: var(--tv-nav-dark);
+  background: var(--tenfoot-dark);
   color: white;
   padding: 6px 12px;
   border-radius: 6px;
@@ -487,21 +487,21 @@ body.tv-nav-enabled {
 
 /* Enhanced responsive adjustments for different screen sizes */
 @media (max-width: 768px) {
-  .tv-nav-keyboard-grid {
+  .tenfoot-keyboard-grid {
     grid-template-columns: repeat(8, 1fr);
   }
   
-  .tv-nav-key.space {
+  .tenfoot-key.space {
     grid-column: span 3;
   }
   
-  .tv-nav-help-content {
+  .tenfoot-help-content {
     padding: 24px;
     max-width: 95%;
   }
   
-  .tv-nav-breadcrumb,
-  .tv-nav-status {
+  .tenfoot-breadcrumb,
+  .tenfoot-status {
     font-size: 0.8rem;
     padding: 8px 12px;
   }
@@ -509,41 +509,41 @@ body.tv-nav-enabled {
 
 @media (min-width: 1200px) {
   /* Enhanced styles for larger TV screens */
-  body.tv-nav-enabled {
+  body.tenfoot-enabled {
     font-size: 1.4rem;
   }
   
-  .btn.tv-nav-focusable {
+  .btn.tenfoot-focusable {
     min-height: 56px;
     padding: 16px 32px;
     font-size: 1.1rem;
   }
   
-  .tv-nav-key {
+  .tenfoot-key {
     min-height: 60px;
     font-size: 1.1rem;
   }
 }
 
 /* Theme compatibility enhancements */
-.navbar .tv-nav-focusable:focus,
-.navbar .tv-nav-focused {
+.navbar .tenfoot-focusable:focus,
+.navbar .tenfoot-focused {
   background-color: rgba(255, 255, 255, 0.15) !important;
-  border-radius: var(--tv-nav-border-radius) !important;
+  border-radius: var(--tenfoot-border-radius) !important;
 }
 
-.dropdown-menu .tv-nav-focusable:focus,
-.dropdown-menu .tv-nav-focused {
-  background-color: var(--tv-nav-primary) !important;
+.dropdown-menu .tenfoot-focusable:focus,
+.dropdown-menu .tenfoot-focused {
+  background-color: var(--tenfoot-primary) !important;
   color: white !important;
   border-radius: 4px !important;
 }
 
-.list-group-item.tv-nav-focusable:focus,
-.list-group-item.tv-nav-focused {
-  background-color: var(--tv-nav-primary) !important;
+.list-group-item.tenfoot-focusable:focus,
+.list-group-item.tenfoot-focused {
+  background-color: var(--tenfoot-primary) !important;
   color: white !important;
-  border-color: var(--tv-nav-primary) !important;
+  border-color: var(--tenfoot-primary) !important;
 }
 
 /* Accessibility improvements */
@@ -561,8 +561,8 @@ body.tv-nav-enabled {
 
 /* High contrast mode support */
 @media (prefers-contrast: high) {
-  .tv-nav-focusable:focus,
-  .tv-nav-focused {
+  .tenfoot-focusable:focus,
+  .tenfoot-focused {
     border-width: 4px !important;
     border-color: HighlightText !important;
     background-color: Highlight !important;
@@ -570,8 +570,8 @@ body.tv-nav-enabled {
     box-shadow: none !important;
   }
   
-  .tv-nav-key:focus,
-  .tv-nav-key.tv-nav-focused {
+  .tenfoot-key:focus,
+  .tenfoot-key.tenfoot-focused {
     border-color: HighlightText !important;
     background-color: Highlight !important;
     color: HighlightText !important;
@@ -586,29 +586,29 @@ body.tv-nav-enabled {
     transition-duration: 0.01ms !important;
   }
   
-  .tv-nav-focusable:focus,
-  .tv-nav-focused {
+  .tenfoot-focusable:focus,
+  .tenfoot-focused {
     transform: none !important;
   }
   
-  .tv-nav-keyboard {
+  .tenfoot-keyboard {
     transition: none !important;
   }
 }
 
 /* Print styles */
 @media print {
-  .tv-nav-breadcrumb,
-  .tv-nav-status,
-  .tv-nav-loading,
-  .tv-nav-keyboard,
-  .tv-nav-help,
-  .tv-nav-controller-status {
+  .tenfoot-breadcrumb,
+  .tenfoot-status,
+  .tenfoot-loading,
+  .tenfoot-keyboard,
+  .tenfoot-help,
+  .tenfoot-controller-status {
     display: none !important;
   }
   
-  .tv-nav-focusable:focus,
-  .tv-nav-focused {
+  .tenfoot-focusable:focus,
+  .tenfoot-focused {
     border: 2px solid black !important;
     box-shadow: none !important;
     transform: none !important;

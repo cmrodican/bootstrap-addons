@@ -4,7 +4,7 @@
  * Licensed under GNU GPL 2.0 License
  * Compatible with Bootstrap 5.3+ and Bootswatch themes
  */
-        class BootstrapTableEnhancer {
+        class EnhancedTables {
             constructor() {
                 this.tables = new Map();
                 this.dropdowns = new Map();
@@ -20,11 +20,11 @@
                     console.error(`Table with ID '${tableId}' not found`);
                     return;
                 }
-                if (table.hasAttribute('data-enhancer-ready')) {
+                if (table.hasAttribute('data-enhanced-tables-ready')) {
                     console.warn(`Table '${tableId}' is already enhanced`);
                     return this;
                 }
-                table.setAttribute('data-enhancer-ready', '');
+                table.setAttribute('data-enhanced-tables-ready', '');
 
                 const config = {
                     table: table,
@@ -51,7 +51,7 @@
                 const columns = headerRow ? Array.from(headerRow.cells).reduce((n, cell) => n + cell.colSpan, 0) : 1;
 
                 const row = document.createElement('tr');
-                row.className = 'table-empty-row';
+                row.className = 'enhanced-tables-empty-row';
                 row.innerHTML = `
                     <td colspan="${columns}" class="text-center text-body-secondary py-4">
                         No matching rows.
@@ -87,23 +87,23 @@
                     const typeIcon = this.getDataTypeIcon(dataType);
 
                     header.innerHTML = `
-                        <div class="table-header-content">
-                            <button type="button" class="table-sort-btn">
-                                <span class="table-header-text"></span>
-                                <i class="bi bi-chevron-expand sort-indicator" aria-hidden="true"></i>
+                        <div class="enhanced-tables-header-content">
+                            <button type="button" class="enhanced-tables-sort-btn">
+                                <span class="enhanced-tables-header-text"></span>
+                                <i class="bi bi-chevron-expand enhanced-tables-sort-indicator" aria-hidden="true"></i>
                             </button>
-                            <div class="table-header-icons">
-                                ${typeIcon ? `<i class="bi ${typeIcon} table-type-icon" aria-hidden="true"></i>` : ''}
-                                <button type="button" class="table-header-menu-btn">
+                            <div class="enhanced-tables-header-icons">
+                                ${typeIcon ? `<i class="bi ${typeIcon} enhanced-tables-type-icon" aria-hidden="true"></i>` : ''}
+                                <button type="button" class="enhanced-tables-menu-btn">
                                     <i class="bi bi-arrow-down-short" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
                     `;
 
-                    const sortBtn = header.querySelector('.table-sort-btn');
-                    const menuBtn = header.querySelector('.table-header-menu-btn');
-                    header.querySelector('.table-header-text').textContent = title;
+                    const sortBtn = header.querySelector('.enhanced-tables-sort-btn');
+                    const menuBtn = header.querySelector('.enhanced-tables-menu-btn');
+                    header.querySelector('.enhanced-tables-header-text').textContent = title;
                     sortBtn.title = `Sort by ${title}`;
                     menuBtn.setAttribute('aria-label', `${title} options`);
 
@@ -123,7 +123,7 @@
                 const table = config.table;
 
                 // Check if resizing is enabled
-                if (!table.classList.contains('resizable-table') && !table.hasAttribute('data-resizable')) {
+                if (!table.classList.contains('enhanced-tables-resizable') && !table.hasAttribute('data-resizable')) {
                     return;
                 }
 
@@ -132,7 +132,7 @@
                     if (index === config.headers.length - 1) return;
 
                     const resizeHandle = document.createElement('div');
-                    resizeHandle.className = 'resize-handle';
+                    resizeHandle.className = 'enhanced-tables-resize-handle';
                     header.appendChild(resizeHandle);
 
                     let startX = 0;
@@ -143,7 +143,7 @@
                         startX = e.clientX;
                         startWidth = header.offsetWidth;
                         resizeHandle.setPointerCapture(e.pointerId);
-                        resizeHandle.classList.add('resizing');
+                        resizeHandle.classList.add('enhanced-tables-resizing');
                         e.preventDefault();
                     });
 
@@ -156,7 +156,7 @@
                     });
 
                     resizeHandle.addEventListener('lostpointercapture', () => {
-                        resizeHandle.classList.remove('resizing');
+                        resizeHandle.classList.remove('enhanced-tables-resizing');
                     });
                 });
             }
@@ -183,7 +183,7 @@
                 const sortConfig = this.getSortConfig(dataType);
 
                 const dropdownDiv = document.createElement('div');
-                dropdownDiv.className = 'dropdown table-column-menu';
+                dropdownDiv.className = 'dropdown enhanced-tables-column-menu';
 
                 const dropdownMenu = document.createElement('div');
                 dropdownMenu.className = 'dropdown-menu shadow';
@@ -192,7 +192,7 @@
                         <h6 class="dropdown-header px-0 mb-3"></h6>
 
                         <!-- Sort Section: applies immediately -->
-                        <div class="dropdown-section">
+                        <div class="enhanced-tables-menu-section">
                             <div class="d-grid gap-2">
                                 <button type="button" class="btn btn-outline-primary btn-sm" data-action="sort" data-direction="asc">
                                     <i class="bi ${sortConfig.ascIcon}"></i> ${sortConfig.ascLabel}
@@ -204,15 +204,15 @@
                         </div>
 
                         <!-- Search Section -->
-                        <div class="dropdown-section">
+                        <div class="enhanced-tables-menu-section">
                             <label class="form-label small fw-semibold mb-2">Search</label>
                             <input type="text" class="form-control form-control-sm" data-action="search">
                         </div>
 
                         <!-- Filter Section -->
-                        <div class="dropdown-section">
+                        <div class="enhanced-tables-menu-section">
                             <label class="form-label small fw-semibold mb-2">Filter</label>
-                            <div class="checkbox-filters"></div>
+                            <div class="enhanced-tables-filters"></div>
                         </div>
 
                         <!-- Action Buttons: OK applies search and filter -->
@@ -315,14 +315,14 @@
 
             // The value checkboxes in a menu, excluding "Select All"
             filterCheckboxes(dropdown) {
-                return Array.from(dropdown.querySelectorAll('.checkbox-filters input:not([data-select-all])'));
+                return Array.from(dropdown.querySelectorAll('.enhanced-tables-filters input:not([data-select-all])'));
             }
 
             // Populate filter checkboxes
             populateFilterOptions(tableId, column, customFilters) {
                 const config = this.tables.get(tableId);
                 const dropdown = this.dropdowns.get(tableId)[column];
-                const container = dropdown.querySelector('.checkbox-filters');
+                const container = dropdown.querySelector('.enhanced-tables-filters');
                 const columnIndex = this.getHeader(config, column).cellIndex;
 
                 let values;
@@ -335,7 +335,7 @@
 
                 const addCheckbox = (value, id) => {
                     const item = document.createElement('div');
-                    item.className = 'form-check checkbox-filter-item';
+                    item.className = 'form-check enhanced-tables-filter-item';
                     const input = document.createElement('input');
                     input.className = 'form-check-input';
                     input.type = 'checkbox';
@@ -481,7 +481,7 @@
 
                         // If focus was inside the menu, hand it back to the menu's header button
                         if (dropdown.contains(document.activeElement)) {
-                            dropdown.closest('th').querySelector('.table-header-menu-btn').focus();
+                            dropdown.closest('th').querySelector('.enhanced-tables-menu-btn').focus();
                         }
                         dropdown.classList.remove('show');
                     });
@@ -618,14 +618,14 @@
                 const { headers, sortConfig } = this.tables.get(tableId);
 
                 headers.forEach(header => {
-                    const indicator = header.querySelector('.sort-indicator');
+                    const indicator = header.querySelector('.enhanced-tables-sort-indicator');
                     const direction = header.getAttribute('data-column') === sortConfig.column ? sortConfig.direction : null;
 
                     if (direction) {
-                        indicator.className = `bi sort-indicator active ${direction === 'asc' ? 'bi-chevron-up' : 'bi-chevron-down'}`;
+                        indicator.className = `bi enhanced-tables-sort-indicator active ${direction === 'asc' ? 'bi-chevron-up' : 'bi-chevron-down'}`;
                         header.setAttribute('aria-sort', direction === 'asc' ? 'ascending' : 'descending');
                     } else {
-                        indicator.className = 'bi bi-chevron-expand sort-indicator';
+                        indicator.className = 'bi bi-chevron-expand enhanced-tables-sort-indicator';
                         header.removeAttribute('aria-sort');
                     }
                 });
@@ -637,7 +637,7 @@
                 const header = this.getHeader(config, column);
 
                 // Remove existing badge
-                const existingBadge = header.querySelector('.filter-badge');
+                const existingBadge = header.querySelector('.enhanced-tables-filter-badge');
                 if (existingBadge) {
                     existingBadge.remove();
                 }
@@ -645,10 +645,10 @@
                 // Add new badge if there are filters
                 if (hasFilters) {
                     const badge = document.createElement('span');
-                    badge.className = 'badge bg-primary filter-badge';
+                    badge.className = 'badge bg-primary enhanced-tables-filter-badge';
                     badge.textContent = '●';
                     badge.title = 'Filtered';
-                    const headerIcons = header.querySelector('.table-header-icons');
+                    const headerIcons = header.querySelector('.enhanced-tables-header-icons');
                     headerIcons.insertBefore(badge, headerIcons.firstChild);
                 }
             }
@@ -682,18 +682,18 @@
             }
         }
 
-        // Shared instance for tables marked with data-enhanced
-        const tableEnhancer = new BootstrapTableEnhancer();
+        // Shared instance for tables marked with data-enhanced-tables
+        const enhancedTables = new EnhancedTables();
 
-        // Enhance every <table data-enhanced> on the page (tables without an id get one)
+        // Enhance every <table data-enhanced-tables> on the page (tables without an id get one)
         const enhanceMarkedTables = () => {
             let n = 1;
-            document.querySelectorAll('table[data-enhanced]:not([data-enhancer-ready])').forEach(table => {
+            document.querySelectorAll('table[data-enhanced-tables]:not([data-enhanced-tables-ready])').forEach(table => {
                 while (!table.id) {
-                    if (!document.getElementById(`enhanced-table-${n}`)) table.id = `enhanced-table-${n}`;
+                    if (!document.getElementById(`enhanced-tables-${n}`)) table.id = `enhanced-tables-${n}`;
                     n++;
                 }
-                tableEnhancer.enhance(table.id);
+                enhancedTables.enhance(table.id);
             });
         };
 

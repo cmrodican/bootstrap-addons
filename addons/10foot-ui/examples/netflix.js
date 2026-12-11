@@ -27,7 +27,7 @@ class NetflixInterface {
 
   setupNavigation() {
     // Enhanced navigation for media grid
-    document.addEventListener('tv-nav-navigate', (e) => {
+    document.addEventListener('tenfoot-navigate', (e) => {
       const { direction, from, to } = e.detail;
       
       if (direction === 'right' && this.isLastItemInRow(from)) {
@@ -54,7 +54,7 @@ class NetflixInterface {
 
   setupMediaHandlers() {
     // Handle media selection
-    document.addEventListener('tv-nav-activate', (e) => {
+    document.addEventListener('tenfoot-activate', (e) => {
       const element = e.detail.element;
       
       if (element.classList.contains('media-item')) {
@@ -113,9 +113,9 @@ class NetflixInterface {
     const nextSection = this.getNextSection(currentSection);
     
     if (nextSection) {
-      const firstItem = nextSection.querySelector('.media-item.tv-nav-focusable');
+      const firstItem = nextSection.querySelector('.media-item.tenfoot-focusable');
       if (firstItem) {
-        tvNav.setFocus(firstItem);
+        tenFoot.setFocus(firstItem);
         this.updateBreadcrumb(nextSection.dataset.section);
       }
     }
@@ -126,9 +126,9 @@ class NetflixInterface {
     const prevSection = this.getPreviousSection(currentSection);
     
     if (prevSection) {
-      const firstItem = prevSection.querySelector('.media-item.tv-nav-focusable');
+      const firstItem = prevSection.querySelector('.media-item.tenfoot-focusable');
       if (firstItem) {
-        tvNav.setFocus(firstItem);
+        tenFoot.setFocus(firstItem);
         this.updateBreadcrumb(prevSection.dataset.section);
       }
     }
@@ -171,13 +171,13 @@ class NetflixInterface {
       container.appendChild(mediaElement);
       
       // Make it focusable
-      tvNav.addFocusableElement(mediaElement);
+      tenFoot.addFocusableElement(mediaElement);
     });
   }
 
   createMediaItem(itemData) {
     const mediaItem = document.createElement('div');
-    mediaItem.className = 'media-item tv-nav-focusable';
+    mediaItem.className = 'media-item tenfoot-focusable';
     mediaItem.dataset.movieId = itemData.id;
     
     mediaItem.innerHTML = `
@@ -222,7 +222,7 @@ class NetflixInterface {
   }
 
   getCurrentSection() {
-    return tvNav.currentFocus?.closest('.content-row');
+    return tenFoot.currentFocus?.closest('.content-row');
   }
 
   getNextSection(currentSection) {
@@ -234,12 +234,12 @@ class NetflixInterface {
   }
 
   updateBreadcrumb(sectionName) {
-    tvNav.updateBreadcrumb(`${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}`);
+    tenFoot.updateBreadcrumb(`${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}`);
   }
 }
 
 // Initialize Netflix Interface
-document.addEventListener('tv-nav-ready', () => {
+document.addEventListener('tenfoot-ready', () => {
   const netflixInterface = new NetflixInterface();
   window.netflixInterface = netflixInterface;
 });

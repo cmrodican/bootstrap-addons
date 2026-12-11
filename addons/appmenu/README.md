@@ -9,7 +9,7 @@ A desktop-style application menu bar built on Bootstrap 5.3, providing a traditi
 - **Hover to switch:** once a menu is open, hovering over a neighboring top-level item (for example from **File** to **Edit**) closes the current menu and opens the new one.
 - **Dynamic configuration:** the whole menu is generated from one JavaScript array (`menuData`).
 - **Bootstrap integration:** uses standard Bootstrap dropdowns, modals and utilities.
-- **Action routing:** every item is routed through one `handleMenuAction(action, label)` function.
+- **Action routing:** every item is routed through one `appmenu.handleMenuAction(action, label)` function.
 - **Edit actions:** Cut, Copy, Paste and Select All work on text fields, editable areas and page text, from the mouse or the keyboard.
 - **Find:** a floating Find bar (**Edit > Find** or <kbd>Ctrl</kbd>+<kbd>F</kbd>) highlights and counts matches and steps through them.
 - **Simulated actions:** includes sample handlers for Zoom In / Out and Full Screen.
@@ -31,9 +31,9 @@ Download [appmenu.css](appmenu.css) and [appmenu.js](appmenu.js), then link them
 <!-- Appmenu -->
 <link rel="stylesheet" href="appmenu.css" />
 
-<div id="menubar-container"></div>
-<div id="app-status" class="alert alert-info">Action Status: Ready</div>
-<div id="modal-container"></div>
+<div id="appmenu"></div>
+<div id="appmenu-status" class="alert alert-info">Action Status: Ready</div>
+<div id="appmenu-modal-container"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
 <script src="appmenu.js"></script>
@@ -58,7 +58,7 @@ const menuData = [
     label: "Help",
     items: [
       // Open a Bootstrap modal by its ID
-      { label: "About", modal: "aboutModal" }
+      { label: "About", modal: "appmenu-about-modal" }
     ]
   }
 ];
@@ -69,7 +69,7 @@ Each top-level entry has a `label` and an `items` array. Each item can use these
 | Property | Effect |
 | --- | --- |
 | `label` | Text shown in the menu |
-| `action` | Name of a global function to call, routed through `handleMenuAction()` |
+| `action` | Name of a function in `appmenu.actions` to call, routed through `appmenu.handleMenuAction()` |
 | `modal` | ID of a Bootstrap modal to open, without the `#` |
 | `separator` | `true` draws a divider instead of an item |
 | `shortcut` | Keyboard shortcut, shown next to the label and handled from the keyboard. Write it with or without spaces, for example `Ctrl + N` or `Ctrl+N`. `Cmd` on a Mac counts as `Ctrl`. |
@@ -78,11 +78,11 @@ Each top-level entry has a `label` and an `items` array. Each item can use these
 
 ## Settings
 
-To change a setting, define `window.appMenuSettings` before `appmenu.js` loads. Settings you leave out keep their defaults.
+To change a setting, define `window.appmenuSettings` before `appmenu.js` loads. Settings you leave out keep their defaults.
 
 ```html
 <script>
-  window.appMenuSettings = { findShortcut: false, searchArea: '#content' };
+  window.appmenuSettings = { findShortcut: false, searchArea: '#content' };
 </script>
 <script src="appmenu.js"></script>
 ```
@@ -94,22 +94,22 @@ To change a setting, define `window.appMenuSettings` before `appmenu.js` loads. 
 
 ## Implement actions
 
-Each item's `action` names a global JavaScript function. The function receives the action name and the item's label, so one function can serve several items.
+Each item's `action` names a function in `appmenu.actions`. `appmenu.js` keeps all its other code to itself, so `window.appmenu` is the only global it adds. The function receives the action name and the item's label, so one function can serve several items. Add or replace actions in a script after `appmenu.js`:
 
 ```js
 // Referenced in menuData as { label: "New", action: "logAction" }
-// Called as logAction('logAction', 'New')
-window.logAction = function (action, label) {
-  logStatus(`Menu Action: ${label || action}`);
+// Called as appmenu.actions.logAction('logAction', 'New')
+appmenu.actions.logAction = function (action, label) {
+  appmenu.logStatus(`Menu Action: ${label || action}`);
 };
 
 // Referenced in menuData as { label: "Close", action: "closeApplication" }
-window.closeApplication = function () {
-  logStatus('Application Closed (Simulated)');
+appmenu.actions.closeApplication = function () {
+  appmenu.logStatus('Application Closed (Simulated)');
 };
 ```
 
-`logStatus()` writes to the `#app-status` element. The sample editing and zoom actions also look for `#editor` and `#zoom-level` elements, as in the [demo page](examples/index.html).
+`appmenu.logStatus()` writes to the `#appmenu-status` element. The sample zoom actions also look for an `#appmenu-zoom-level` element, as in the [demo page](examples/index.html). `appmenu.settings` holds the settings in effect.
 
 ## Keyboard navigation
 
@@ -141,11 +141,11 @@ Shortcuts set in `menuData` work from anywhere on the page, with some exceptions
 | <kbd>Shift</kbd>+<kbd>Enter</kbd> | Previous match |
 | <kbd>Esc</kbd> | Close the bar, remove the highlights and return focus to where it was |
 
-Search text is matched literally, so characters such as `(` or `.` have no special meaning. Matches are wrapped in `<mark class="app-find-match">`, and the current one also has the class `current`.
+Search text is matched literally, so characters such as `(` or `.` have no special meaning. Matches are wrapped in `<mark class="appmenu-find-match">`, and the current one also has the class `current`.
 
 ## Startup
 
-`appmenu.js` starts itself when the page has loaded, so you don't call anything. On `DOMContentLoaded` it checks that Bootstrap's JavaScript is present, builds the menu bar, creates the sample About modal and the Find bar, and turns on hover switching, keyboard navigation and shortcuts. If something fails, the error is shown in `#app-status`.
+`appmenu.js` starts itself when the page has loaded, so you don't call anything. On `DOMContentLoaded` it checks that Bootstrap's JavaScript is present, builds the menu bar, creates the sample About modal and the Find bar, and turns on hover switching, keyboard navigation and shortcuts. If something fails, the error is shown in `#appmenu-status`.
 
 ## Files
 

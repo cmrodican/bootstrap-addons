@@ -6,7 +6,7 @@
  * Comprehensive testing tools for TV navigation interfaces
  */
 
-class TVNavigationTester {
+class TenFootUITester {
   constructor(framework) {
     this.framework = framework;
     this.testResults = [];
@@ -28,16 +28,16 @@ class TVNavigationTester {
   
   createDebugConsole() {
     const debugConsole = document.createElement('div');
-    debugConsole.id = 'tv-nav-debug-console';
+    debugConsole.id = 'tenfoot-debug-console';
     debugConsole.innerHTML = `
       <div class="debug-header">
         <h3>🔧 10foot UI Debug Console</h3>
         <div class="debug-controls">
-          <button class="debug-btn" onclick="tvNavTester.toggleElementInspector()">🔍 Inspector</button>
-          <button class="debug-btn" onclick="tvNavTester.runAllTests()">🧪 Run Tests</button>
-          <button class="debug-btn" onclick="tvNavTester.toggleDebugMode()">🐛 Debug Mode</button>
-          <button class="debug-btn" onclick="tvNavTester.exportReport()">📊 Export</button>
-          <button class="debug-btn" onclick="tvNavTester.toggle()">✕</button>
+          <button class="debug-btn" onclick="tenFootTester.toggleElementInspector()">🔍 Inspector</button>
+          <button class="debug-btn" onclick="tenFootTester.runAllTests()">🧪 Run Tests</button>
+          <button class="debug-btn" onclick="tenFootTester.toggleDebugMode()">🐛 Debug Mode</button>
+          <button class="debug-btn" onclick="tenFootTester.exportReport()">📊 Export</button>
+          <button class="debug-btn" onclick="tenFootTester.toggle()">✕</button>
         </div>
       </div>
       <div class="debug-content">
@@ -62,10 +62,10 @@ class TVNavigationTester {
           </div>
           <div class="debug-panel" id="debug-tests-panel">
             <div class="test-controls">
-              <button onclick="tvNavTester.runNavigationTests()">Navigation Tests</button>
-              <button onclick="tvNavTester.runAccessibilityTests()">Accessibility Tests</button>
-              <button onclick="tvNavTester.runPerformanceTests()">Performance Tests</button>
-              <button onclick="tvNavTester.runGamepadTests()">Gamepad Tests</button>
+              <button onclick="tenFootTester.runNavigationTests()">Navigation Tests</button>
+              <button onclick="tenFootTester.runAccessibilityTests()">Accessibility Tests</button>
+              <button onclick="tenFootTester.runPerformanceTests()">Performance Tests</button>
+              <button onclick="tenFootTester.runGamepadTests()">Gamepad Tests</button>
             </div>
             <div class="test-results" id="test-results"></div>
           </div>
@@ -272,7 +272,7 @@ class TVNavigationTester {
       tagName: element.tagName.toLowerCase(),
       id: element.id,
       className: element.className,
-      isFocusable: element.classList.contains('tv-nav-focusable'),
+      isFocusable: element.classList.contains('tenfoot-focusable'),
       tabIndex: element.tabIndex,
       role: element.getAttribute('role'),
       ariaLabel: element.getAttribute('aria-label'),
@@ -411,7 +411,7 @@ You can also execute JavaScript directly.
   }
 
   toggle() {
-    const console = document.getElementById('tv-nav-debug-console');
+    const console = document.getElementById('tenfoot-debug-console');
     if (!console) return;
     
     const isVisible = console.style.bottom === '0px';
@@ -432,7 +432,7 @@ You can also execute JavaScript directly.
 
   enableDebugMode() {
     // Add visual indicators to focusable elements
-    document.querySelectorAll('.tv-nav-focusable').forEach((element, index) => {
+    document.querySelectorAll('.tenfoot-focusable').forEach((element, index) => {
       const indicator = document.createElement('div');
       indicator.className = 'debug-focus-indicator';
       indicator.textContent = index + 1;
@@ -514,7 +514,7 @@ You can also execute JavaScript directly.
     
     const a = document.createElement('a');
     a.href = url;
-    a.download = `tv-nav-debug-report-${Date.now()}.json`;
+    a.download = `tenfoot-debug-report-${Date.now()}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -657,7 +657,7 @@ class NavigationTestSuite {
 
   async testFocusManagement() {
     // Test focus setting and management
-    const testElement = document.querySelector('.tv-nav-focusable');
+    const testElement = document.querySelector('.tenfoot-focusable');
     if (!testElement) {
       return {
         name: 'Focus Management',
@@ -697,7 +697,7 @@ class AccessibilityTestSuite {
   }
 
   testAriaLabels() {
-    const elements = document.querySelectorAll('.tv-nav-focusable');
+    const elements = document.querySelectorAll('.tenfoot-focusable');
     let passed = 0;
     
     elements.forEach(element => {
@@ -734,7 +734,7 @@ class AccessibilityTestSuite {
       };
     }
 
-    const hasVisibleFocus = focusedElement.classList.contains('tv-nav-focused') ||
+    const hasVisibleFocus = focusedElement.classList.contains('tenfoot-focused') ||
                            window.getComputedStyle(focusedElement).outline !== 'none';
 
     return {
@@ -854,7 +854,7 @@ class PerformanceTestSuite {
   }
 
   testElementUpdates() {
-    const elementCount = document.querySelectorAll('.tv-nav-focusable').length;
+    const elementCount = document.querySelectorAll('.tenfoot-focusable').length;
     const passed = elementCount > 0 && elementCount < 1000;
 
     return {
@@ -938,8 +938,8 @@ class GamepadTestSuite {
 }
 
 // Auto-initialize tester if debug mode is enabled
-if (localStorage.getItem('tv-nav-debug') === 'true') {
-  document.addEventListener('tv-nav-ready', () => {
-    window.tvNavTester = new TVNavigationTester(window.tvNav);
+if (localStorage.getItem('tenfoot-debug') === 'true') {
+  document.addEventListener('tenfoot-ready', () => {
+    window.tenFootTester = new TenFootUITester(window.tenFoot);
   });
 }

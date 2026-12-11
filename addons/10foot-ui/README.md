@@ -32,13 +32,13 @@ Download [10foot-ui.css](10foot-ui.css) and [10foot-ui.js](10foot-ui.js) and lin
 <!-- 10foot UI -->
 <link rel="stylesheet" href="10foot-ui.css" />
 
-<button class="tv-nav-focusable">Play</button>
-<a class="tv-nav-focusable" href="/browse">Browse</a>
+<button class="tenfoot-focusable">Play</button>
+<a class="tenfoot-focusable" href="/browse">Browse</a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
 <script src="10foot-ui.js"></script>
 <script>
-  const tvNavigation = new TVNavigationFramework({
+  const tenFootUI = new TenFootUI({
     enableAudio: false
   });
 </script>
@@ -55,9 +55,9 @@ The framework starts automatically in its constructor; do not call `init()` agai
 Pass options to the constructor. Anything you leave out keeps its default.
 
 ```js
-const tvNavigation = new TVNavigationFramework({
+const tenFootUI = new TenFootUI({
   enableAudio: false,
-  focusableSelector: '.tv-nav-focusable, button, a'
+  focusableSelector: '.tenfoot-focusable, button, a'
 });
 ```
 
@@ -66,8 +66,8 @@ const tvNavigation = new TVNavigationFramework({
 | `enableAudio` | `true` | Sets up optional audio feedback |
 | `enableGamepad` | `true` | Listens for gamepad input |
 | `enableFocusTrapping` | `true` | Keeps focus inside an open modal |
-| `focusableSelector` | `'.tv-nav-focusable, button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])'` | Elements that can receive focus |
-| `skipSelector` | `'.tv-nav-skip'` | Elements to leave out of navigation |
+| `focusableSelector` | `'.tenfoot-focusable, button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])'` | Elements that can receive focus |
+| `skipSelector` | `'.tenfoot-skip'` | Elements to leave out of navigation |
 | `modalSelector` | `'.modal, .offcanvas, [role="dialog"], [role="alertdialog"]'` | Elements treated as modals for focus trapping |
 | `debugMode` | `false` | Logs navigation details to the console |
 
@@ -87,4 +87,4 @@ const tvNavigation = new TVNavigationFramework({
 - [examples/test-page.html](examples/test-page.html) — interactive keyboard navigation test page
 - [examples/netflix-demo.html](examples/netflix-demo.html) — larger-screen media layout with themes
 - [examples/index.html](examples/index.html) — demonstration hub
-- [examples/simple-navigation.html](examples/simple-navigation.html) — a simplified test implementation (`SimpleTVNavigation`) with its own CSS and JavaScript, separate from the framework
+- [examples/simple-navigation.html](examples/simple-navigation.html) — a simplified test implementation (`SimpleTenFootUI`) with its own CSS and JavaScript, separate from the framework

@@ -35,7 +35,7 @@
   transition: all 0.3s ease;
 }
 
-.nav-link.tv-nav-focused {
+.nav-link.tenfoot-focused {
   background: rgba(229, 9, 20, 0.8);
   color: white;
 }
@@ -80,7 +80,7 @@
   transition: all 0.3s ease;
 }
 
-.btn-play.tv-nav-focused {
+.btn-play.tenfoot-focused {
   background: #e5e5e5;
   transform: scale(1.05);
 }
@@ -129,7 +129,7 @@
   object-fit: cover;
 }
 
-.media-item.tv-nav-focused {
+.media-item.tenfoot-focused {
   transform: scale(1.08) translateZ(0);
   z-index: 10;
   box-shadow: 0 20px 40px rgba(0,0,0,0.8);
@@ -146,7 +146,7 @@
   transition: transform 0.3s ease;
 }
 
-.media-item.tv-nav-focused .media-overlay {
+.media-item.tenfoot-focused .media-overlay {
   transform: translateY(0);
 }
 
