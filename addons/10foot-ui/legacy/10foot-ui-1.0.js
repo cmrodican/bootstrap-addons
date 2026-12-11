@@ -1,6 +1,6 @@
 /*!
  * TV Navigation Framework CSS v1.0.0
- * https://github.com/cmrodican/bootstrap-addons/tree/main/addons/tv-navigation
+ * https://github.com/cmrodican/bootstrap-addons/tree/main/addons/10foot-ui
  * Licensed under GNU GPL 2.0 License
  * Compatible with Bootstrap 5.3+ and Bootswatch themes
  */

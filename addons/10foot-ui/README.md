@@ -23,20 +23,20 @@ A lightweight navigation layer for Bootstrap-based interfaces designed for remot
 
 ## Quick start
 
-Download [tv-navigation.css](tv-navigation.css) and [tv-navigation.js](tv-navigation.js) and link them after Bootstrap. Creating an instance initializes the navigation behavior.
+Download [10foot-ui.css](10foot-ui.css) and [10foot-ui.js](10foot-ui.js) and link them after Bootstrap. Creating an instance initializes the navigation behavior.
 
 ```html
 <!-- Bootstrap 5.3 -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
 
 <!-- 10foot UI -->
-<link rel="stylesheet" href="tv-navigation.css" />
+<link rel="stylesheet" href="10foot-ui.css" />
 
 <button class="tv-nav-focusable">Play</button>
 <a class="tv-nav-focusable" href="/browse">Browse</a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
-<script src="tv-navigation.js"></script>
+<script src="10foot-ui.js"></script>
 <script>
   const tvNavigation = new TVNavigationFramework({
     enableAudio: false
@@ -79,10 +79,10 @@ const tvNavigation = new TVNavigationFramework({
 
 ## Files
 
-- [tv-navigation.js](tv-navigation.js) — main framework
-- [tv-navigation.css](tv-navigation.css) — focus and interface styles
-- [tv-navigation-themes.css](tv-navigation-themes.css) — optional themes
-- [tv-navigation-utils.js](tv-navigation-utils.js) — helpers for testing and debugging
+- [10foot-ui.js](10foot-ui.js) — main framework
+- [10foot-ui.css](10foot-ui.css) — focus and interface styles
+- [10foot-ui-themes.css](10foot-ui-themes.css) — optional themes
+- [10foot-ui-utils.js](10foot-ui-utils.js) — helpers for testing and debugging
 - `legacy/` — the earlier v1.0 build; no page in this repository uses it, and it is kept for reference only
 - [examples/test-page.html](examples/test-page.html) — interactive keyboard navigation test page
 - [examples/netflix-demo.html](examples/netflix-demo.html) — larger-screen media layout with themes

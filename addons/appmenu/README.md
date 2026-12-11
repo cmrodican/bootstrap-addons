@@ -21,7 +21,7 @@ A desktop-style application menu bar built on Bootstrap 5.3, providing a traditi
 
 ## Quick start
 
-Download [app-menu.css](app-menu.css) and [app-menu.js](app-menu.js), then link them after Bootstrap and add the containers the menu fills. The [demo page](examples/index.html) is a complete working setup.
+Download [appmenu.css](appmenu.css) and [appmenu.js](appmenu.js), then link them after Bootstrap and add the containers the menu fills. The [demo page](examples/index.html) is a complete working setup.
 
 ```html
 <!-- Bootstrap 5.3 and Bootstrap Icons -->
@@ -29,19 +29,19 @@ Download [app-menu.css](app-menu.css) and [app-menu.js](app-menu.js), then link 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
 
 <!-- Appmenu -->
-<link rel="stylesheet" href="app-menu.css" />
+<link rel="stylesheet" href="appmenu.css" />
 
 <div id="menubar-container"></div>
 <div id="app-status" class="alert alert-info">Action Status: Ready</div>
 <div id="modal-container"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
-<script src="app-menu.js"></script>
+<script src="appmenu.js"></script>
 ```
 
 ## Configure the menu
 
-The menu is defined by the `menuData` array near the top of `app-menu.js`. While the add-on is in progress there is no separate configuration file, so you edit `app-menu.js` itself.
+The menu is defined by the `menuData` array near the top of `appmenu.js`. While the add-on is in progress there is no separate configuration file, so you edit `appmenu.js` itself.
 
 ```js
 const menuData = [
@@ -78,13 +78,13 @@ Each top-level entry has a `label` and an `items` array. Each item can use these
 
 ## Settings
 
-To change a setting, define `window.appMenuSettings` before `app-menu.js` loads. Settings you leave out keep their defaults.
+To change a setting, define `window.appMenuSettings` before `appmenu.js` loads. Settings you leave out keep their defaults.
 
 ```html
 <script>
   window.appMenuSettings = { findShortcut: false, searchArea: '#content' };
 </script>
-<script src="app-menu.js"></script>
+<script src="appmenu.js"></script>
 ```
 
 | Setting | Default | Effect |
@@ -145,10 +145,10 @@ Search text is matched literally, so characters such as `(` or `.` have no speci
 
 ## Startup
 
-`app-menu.js` starts itself when the page has loaded, so you don't call anything. On `DOMContentLoaded` it checks that Bootstrap's JavaScript is present, builds the menu bar, creates the sample About modal and the Find bar, and turns on hover switching, keyboard navigation and shortcuts. If something fails, the error is shown in `#app-status`.
+`appmenu.js` starts itself when the page has loaded, so you don't call anything. On `DOMContentLoaded` it checks that Bootstrap's JavaScript is present, builds the menu bar, creates the sample About modal and the Find bar, and turns on hover switching, keyboard navigation and shortcuts. If something fails, the error is shown in `#app-status`.
 
 ## Files
 
-- [app-menu.js](app-menu.js) — settings, menu configuration, actions, menu generation, keyboard handling and Find
-- [app-menu.css](app-menu.css) — menu and Find bar presentation
+- [appmenu.js](appmenu.js) — settings, menu configuration, actions, menu generation, keyboard handling and Find
+- [appmenu.css](appmenu.css) — menu and Find bar presentation
 - [examples/index.html](examples/index.html) — working demo of the menu, Edit actions and Find

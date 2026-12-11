@@ -14,20 +14,20 @@
   // links: [text, path in addons/<name>/] shown as buttons; "Browse source" is always added.
   const ADDONS = [
     {
-      name: 'app-menu',
+      name: 'appmenu',
       label: 'Appmenu',
       description: 'A configurable desktop-style menu bar for Bootstrap web applications.',
       links: [['Open the demo', 'examples/index.html']]
     },
     {
-      name: 'enhanced-bootstrap-table',
+      name: 'enhanced-tables',
       label: 'Enhanced Tables',
       description: 'Add filtering, sorting, and column resizing to Bootstrap tables.',
-      css: ['enhanced-bootstrap-table.css'],
-      js: ['enhanced-bootstrap-table.js', 'enhanced-bootstrap-table-json.js']
+      css: ['enhanced-tables.css'],
+      js: ['enhanced-tables.js', 'enhanced-tables-json.js']
     },
     {
-      name: 'tv-navigation',
+      name: '10foot-ui',
       label: '10foot UI',
       description: 'Keyboard, gamepad, and remote-control navigation for TV and kiosk web interfaces.',
       links: [['Try the test page', 'examples/test-page.html'], ['View the Netflix-style demo', 'examples/netflix-demo.html']]

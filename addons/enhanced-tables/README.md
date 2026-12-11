@@ -21,9 +21,9 @@ A powerful, feature-rich enhancement for Bootstrap 5.3 tables that adds advanced
 
 Download these files:
 
-- [enhanced-bootstrap-table.css](enhanced-bootstrap-table.css)
-- [enhanced-bootstrap-table.js](enhanced-bootstrap-table.js)
-- [enhanced-bootstrap-table-json.js](enhanced-bootstrap-table-json.js) (optional, for JSON data population)
+- [enhanced-tables.css](enhanced-tables.css)
+- [enhanced-tables.js](enhanced-tables.js)
+- [enhanced-tables-json.js](enhanced-tables-json.js) (optional, for JSON data population)
 
 Link them after Bootstrap and Bootstrap Icons, adjusting the paths to where you saved them:
 
@@ -33,11 +33,11 @@ Link them after Bootstrap and Bootstrap Icons, adjusting the paths to where you 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
 
 <!-- Enhanced Tables -->
-<link rel="stylesheet" href="enhanced-bootstrap-table.css" />
-<script src="enhanced-bootstrap-table.js"></script>
+<link rel="stylesheet" href="enhanced-tables.css" />
+<script src="enhanced-tables.js"></script>
 
 <!-- JSON Data Populator (optional) -->
-<script src="enhanced-bootstrap-table-json.js"></script>
+<script src="enhanced-tables-json.js"></script>
 ```
 
 ### Enhance a table
@@ -361,7 +361,7 @@ Table cell backgrounds are opaque by default. When a table is placed inside a pa
 
 ### Custom CSS classes
 
-Override the add-on's classes after loading `enhanced-bootstrap-table.css`. Scope menu rules to table headers so other dropdowns on the page are unaffected:
+Override the add-on's classes after loading `enhanced-tables.css`. Scope menu rules to table headers so other dropdowns on the page are unaffected:
 
 ```css
 /* Filter count badge in a column header */
@@ -383,6 +383,6 @@ Override the add-on's classes after loading `enhanced-bootstrap-table.css`. Scop
 
 ## Files
 
-- [enhanced-bootstrap-table.css](enhanced-bootstrap-table.css) — table, menu and resize-handle styles
-- [enhanced-bootstrap-table.js](enhanced-bootstrap-table.js) — filtering, sorting and column resizing (`BootstrapTableEnhancer`)
-- [enhanced-bootstrap-table-json.js](enhanced-bootstrap-table-json.js) — optional JSON data populator (`tableDataPopulator`)
+- [enhanced-tables.css](enhanced-tables.css) — table, menu and resize-handle styles
+- [enhanced-tables.js](enhanced-tables.js) — filtering, sorting and column resizing (`BootstrapTableEnhancer`)
+- [enhanced-tables-json.js](enhanced-tables-json.js) — optional JSON data populator (`tableDataPopulator`)

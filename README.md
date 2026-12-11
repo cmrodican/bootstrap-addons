@@ -22,22 +22,22 @@ index.html     # project website: home page
 
 | Add-on | Description |
 | --- | --- |
-| [Appmenu](./addons/app-menu) | Desktop-style application menu bar with dynamic actions and modal support. |
-| [Enhanced Tables](./addons/enhanced-bootstrap-table) | Table enhancement with filtering, sorting, resizing, and JSON support. |
-| [10foot UI](./addons/tv-navigation) | Keyboard-driven navigation for TV, kiosk, and remote-control experiences.  Very much a work in progress and not yet ready for production as-is. |
+| [Appmenu](./addons/appmenu) | Desktop-style application menu bar with dynamic actions and modal support. |
+| [Enhanced Tables](./addons/enhanced-tables) | Table enhancement with filtering, sorting, resizing, and JSON support. |
+| [10foot UI](./addons/10foot-ui) | Keyboard-driven navigation for TV, kiosk, and remote-control experiences.  Very much a work in progress and not yet ready for production as-is. |
 | [Color Switcher](./addons/color-switcher) | Light, dark and auto color-mode toggle. |
 | [Documentation Pages](./addons/bootstrap-docs) | Bootstrap-docs-style layout, callouts and code blocks for your own documentation pages. |
 
 ## Featured modules
 
 ### Appmenu
-The [Appmenu](./addons/app-menu) module adds a desktop-style application menu bar with hover navigation, modal-driven actions, and JavaScript-based menu configuration.
+The [Appmenu](./addons/appmenu) module adds a desktop-style application menu bar with hover navigation, modal-driven actions, and JavaScript-based menu configuration.
 
 ### Enhanced Tables
-The [Enhanced Tables](./addons/enhanced-bootstrap-table) module turns a regular Bootstrap table into a richer data grid with sorting, filters, resizing, and JSON population support.
+The [Enhanced Tables](./addons/enhanced-tables) module turns a regular Bootstrap table into a richer data grid with sorting, filters, resizing, and JSON population support.
 
 ### 10foot UI
-The [10foot UI](./addons/tv-navigation) module provides keyboard navigation patterns for TVs, remote controls, and kiosk interfaces. It is designed to make static Bootstrap pages easier to navigate without a mouse.
+The [10foot UI](./addons/10foot-ui) module provides keyboard navigation patterns for TVs, remote controls, and kiosk interfaces. It is designed to make static Bootstrap pages easier to navigate without a mouse.
 
 ### Color Switcher
 The [Color Switcher](./addons/color-switcher) add-on adds a floating light, dark and auto color-mode toggle that remembers each visitor's choice.

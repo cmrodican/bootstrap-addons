@@ -14,7 +14,7 @@ addons/<name>/
   README.md         the add-on's documentation
 ```
 
-Name the main files after the folder. Put extra files next to them with the same prefix, for example `tv-navigation-themes.css`.
+Name the main files after the folder. Put extra files next to them with the same prefix, for example `10foot-ui-themes.css`.
 
 ## Documentation
 
