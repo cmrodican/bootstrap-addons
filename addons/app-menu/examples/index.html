@@ -3,27 +3,45 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App Menu demo</title>
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
-    <!-- Bootstrap Icons -->
+    <!-- Bootstrap Icons (About modal and Find bar) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
     <!-- Appmenu CSS -->
     <link rel="stylesheet" href="../app-menu.css" /> </head>
 
 <body>
-    <!-- Target container for the dynamic navigation bar -->
-    <div id="navbar-container"></div>
+    <!-- Target container for the dynamic menu bar -->
+    <div id="menubar-container"></div>
     <!-- Application Content Area -->
     <div class="container mt-4">
         <h1 class="mb-4">Static Web App Content</h1>
+
+        <!-- Status log for menu actions -->
+        <div id="app-status" class="alert alert-info"> Action Status: Ready </div>
+
+        <h2 class="fs-5 mt-4">Cut, Copy, Paste and Select All</h2>
+        <p>Select text in either field, or in the page text below, then use the <strong>Edit</strong> menu. The menu also works from the keyboard: press <kbd>Alt</kbd>, then use the arrow keys and <kbd>Enter</kbd>.</p>
         <!-- Text area to test Cut/Copy/Paste -->
-        <textarea id="editor" class="form-control mb-3" rows="5" placeholder="Type here to test Cut, Copy, and Paste actions...">Hello world!</textarea>
+        <textarea id="editor" class="form-control mb-3" rows="4" placeholder="Type here to test Cut, Copy, and Paste actions...">Hello world! Select some of this text and choose Edit > Cut.</textarea>
+        <!-- Editable area to test Cut/Copy/Paste outside a form field -->
+        <div class="form-control mb-3" contenteditable="true" aria-label="Editable area">This is an editable area. Selected text here can be cut, copied and pasted over too.</div>
+
+        <h2 class="fs-5 mt-4">Find</h2>
+        <p>Choose <strong>Edit &gt; Find</strong> or press <kbd>Ctrl</kbd>+<kbd>F</kbd>, then type at least two characters. <kbd>Enter</kbd> and <kbd>Shift</kbd>+<kbd>Enter</kbd> step through the matches, and <kbd>Esc</kbd> closes the bar. Try searching for <em>menu</em>, <em>(beta)</em> or <em>a.b</em>: special characters are matched literally.</p>
+        <div id="sample-text" class="border rounded p-3 mb-3">
+            <p>The menu bar gives a web application the File, Edit, View and Help menus people know from desktop software. Each menu is built from a single JavaScript array, so adding a menu item is one line of configuration.</p>
+            <p>Release notes (beta): the Find bar highlights every match on the page, counts them, and scrolls to each one in turn. Text like a.b or 1+1 is searched literally, not as a pattern.</p>
+            <p>Once a menu is open, moving the pointer across the menu bar opens each menu in turn, just as it does in a desktop application. Closing the menu, or clicking elsewhere on the page, ends that mode.</p>
+            <p>Keyboard users can reach every menu: <kbd>Alt</kbd> moves focus to the menu bar, the arrow keys move between menus and items, and <kbd>Enter</kbd> chooses an item.</p>
+        </div>
+
+        <h2 class="fs-5 mt-4">View and Help</h2>
         <!-- Button to launch the About Modal -->
         <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#aboutModal"> Open About Modal (Check Help Menu too!) </button>
         <p class="mt-4"> Current Zoom Level: <span id="zoom-level">100%</span> </p>
-        <!-- Status log for menu actions -->
-        <div id="app-status" class="alert alert-info"> Action Status: Ready </div>
     </div>
     <!-- Target container for the dynamic About Modal -->
     <div id="modal-container"></div>

@@ -15,13 +15,15 @@ A desktop-style application menu bar built on Bootstrap 5.3, providing a traditi
 - **Hover to switch:** once a menu is open, hovering over a neighboring top-level item (for example from **File** to **Edit**) closes the current menu and opens the new one.
 - **Dynamic configuration:** the whole menu is generated from one JavaScript array (`menuData`).
 - **Bootstrap integration:** uses standard Bootstrap dropdowns, modals and utilities.
-- **Action routing:** every item is routed through one `handleMenuAction(action)` function.
-- **Simulated actions:** includes handlers for Cut / Copy / Paste, Zoom In / Out and Full Screen.
+- **Action routing:** every item is routed through one `handleMenuAction(action, label)` function.
+- **Edit actions:** Cut, Copy, Paste and Select All work on text fields, editable areas and page text, from the mouse or the keyboard.
+- **Find:** a floating Find bar (**Edit > Find** or <kbd>Ctrl</kbd>+<kbd>F</kbd>) highlights and counts matches and steps through them.
+- **Simulated actions:** includes sample handlers for Zoom In / Out and Full Screen.
 
 ## Requirements
 
 - Bootstrap 5.3 CSS and JavaScript, loaded before the App Menu files. The menu builds on Bootstrap's dropdowns and modals and won't start without Bootstrap's JavaScript.
-- Bootstrap Icons, for the sample About modal.
+- Bootstrap Icons, for the sample About modal and the Find bar's Previous and Next buttons.
 
 ## Quick start
 
@@ -35,7 +37,7 @@ Download [app-menu.css](app-menu.css) and [app-menu.js](app-menu.js), then link 
 <!-- App Menu -->
 <link rel="stylesheet" href="app-menu.css" />
 
-<div id="navbar-container"></div>
+<div id="menubar-container"></div>
 <div id="app-status" class="alert alert-info">Action Status: Ready</div>
 <div id="modal-container"></div>
 
@@ -76,23 +78,35 @@ Each top-level entry has a `label` and an `items` array. Each item can use these
 | `action` | Name of a global function to call, routed through `handleMenuAction()` |
 | `modal` | ID of a Bootstrap modal to open, without the `#` |
 | `separator` | `true` draws a divider instead of an item |
-| `shortcut` | Keyboard shortcut, shown next to the label and handled from the keyboard |
+| `shortcut` | Keyboard shortcut, shown next to the label and handled from the keyboard. Write it with or without spaces, for example `Ctrl + N` or `Ctrl+N`. `Cmd` on a Mac counts as `Ctrl`. |
+| `nativeShortcut` | `true` shows the shortcut in the menu but leaves the key to the browser. The sample menu uses it for Cut, Copy, Paste and Select All. |
 | `id` | ID for the generated menu item, so you can target it from your own code |
 
-<div class="bd-callout bd-callout-warning">
+## Settings
 
-**Write shortcuts without spaces**, for example `Ctrl+N`. The keyboard handler matches shortcuts in the form `ctrl+n`, so a shortcut written as `Ctrl + N` is displayed but never triggers. The sample `menuData` in `app-menu.js` currently uses the spaced form.
+To change a setting, define `window.appMenuSettings` before `app-menu.js` loads. Settings you leave out keep their defaults.
 
-</div>
+```html
+<script>
+  window.appMenuSettings = { findShortcut: false, searchArea: '#content' };
+</script>
+<script src="app-menu.js"></script>
+```
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `findShortcut` | `true` | `true`: <kbd>Ctrl</kbd>+<kbd>F</kbd> opens the App Menu Find bar. `false`: <kbd>Ctrl</kbd>+<kbd>F</kbd> stays with the browser's own Find, and **Edit > Find** still opens the Find bar. |
+| `searchArea` | `null` | CSS selector for the element the Find bar searches. `null` searches the whole page. The menu bar, the Find bar, modals and form fields are never searched. |
 
 ## Implement actions
 
-Each item's `action` names a global JavaScript function.
+Each item's `action` names a global JavaScript function. The function receives the action name and the item's label, so one function can serve several items.
 
 ```js
 // Referenced in menuData as { label: "New", action: "logAction" }
-window.logAction = function (action) {
-  logStatus(`Menu Action: ${action} clicked.`);
+// Called as logAction('logAction', 'New')
+window.logAction = function (action, label) {
+  logStatus(`Menu Action: ${label || action}`);
 };
 
 // Referenced in menuData as { label: "Close", action: "closeApplication" }
@@ -114,16 +128,33 @@ window.closeApplication = function () {
 | <kbd>Enter</kbd> or <kbd>Space</kbd> | Open the focused menu, or activate the focused item |
 | <kbd>Esc</kbd> | Close the menu |
 
+## Keyboard shortcuts
+
+Shortcuts set in `menuData` work from anywhere on the page, with some exceptions:
+
+- **Cut, Copy, Paste and Select All** (<kbd>Ctrl</kbd>+<kbd>X</kbd>, <kbd>C</kbd>, <kbd>V</kbd>, <kbd>A</kbd>) are left to the browser, which handles them without asking for clipboard permission. The menu items still run the App Menu versions.
+- **Some browsers keep certain shortcuts for themselves.** Firefox and GNOME Web never pass <kbd>Ctrl</kbd>+<kbd>W</kbd> or <kbd>Ctrl</kbd>+<kbd>N</kbd> to the page: they close the tab or open a new window instead. Chrome passes them to the menu once focus is inside the page. Don't rely on these shortcuts for actions users need; the **Close** and **New** menu items work in every browser.
+- **Focus must be in the page.** Shortcuts reach the menu only after the user has clicked in the page; while focus is in the browser's address bar or toolbar, the browser handles every key.
+
+## Find
+
+**Edit > Find** opens a floating bar below the menu bar. With `findShortcut` on (the default), <kbd>Ctrl</kbd>+<kbd>F</kbd> opens it too.
+
+| Key | Effect |
+| --- | --- |
+| Typing | Highlights every match of two or more characters, ignoring case, and scrolls to the first |
+| <kbd>Enter</kbd> | Next match, wrapping from the last to the first |
+| <kbd>Shift</kbd>+<kbd>Enter</kbd> | Previous match |
+| <kbd>Esc</kbd> | Close the bar, remove the highlights and return focus to where it was |
+
+Search text is matched literally, so characters such as `(` or `.` have no special meaning. Matches are wrapped in `<mark class="app-find-match">`, and the current one also has the class `current`.
+
 ## Startup
 
-`app-menu.js` starts itself when the page has loaded, so you don't call anything. On `DOMContentLoaded` it checks that Bootstrap's JavaScript is present, builds the menu bar, creates the sample About modal, and turns on hover switching, keyboard navigation and shortcuts. If something fails, the error is shown in `#app-status`.
+`app-menu.js` starts itself when the page has loaded, so you don't call anything. On `DOMContentLoaded` it checks that Bootstrap's JavaScript is present, builds the menu bar, creates the sample About modal and the Find bar, and turns on hover switching, keyboard navigation and shortcuts. If something fails, the error is shown in `#app-status`.
 
 ## Files
 
-- [app-menu.js](app-menu.js) — menu configuration, actions, and menu generation and hover logic
-- [app-menu.css](app-menu.css) — menu presentation
-- [examples/index.html](examples/index.html) — working demo
-- [examples/clipboard.html](examples/clipboard.html) — clipboard actions example
-- [examples/clipboard.js](examples/clipboard.js) — script for the clipboard example
-- [examples/find.html](examples/find.html) — find-in-page example
-- [examples/find.js](examples/find.js) — find-in-page script (not currently loaded by `find.html`, which has its own inline script)
+- [app-menu.js](app-menu.js) — settings, menu configuration, actions, menu generation, keyboard handling and Find
+- [app-menu.css](app-menu.css) — menu and Find bar presentation
+- [examples/index.html](examples/index.html) — working demo of the menu, Edit actions and Find

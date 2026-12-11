@@ -9,13 +9,14 @@
             -ms-user-select: none; /* IE/Edge */
         }
         .app-menubar {
-            height: 30px;
+            height: var(--app-menubar-height, 30px);
             padding: 0;
         }
-        .nav-link.text-dark {
+        /* Scoped to .menubar so other navs and dropdowns on the page are unaffected */
+        .menubar .nav-link.text-dark {
             padding: 0.25rem 0.5rem; /* Reduce padding for a tighter look */
         }
-        .dropdown-menu {
+        .menubar .dropdown-menu {
             margin-top: -5px !important;
             border-radius: 0;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -85,4 +86,25 @@
             font-size: 0.85em;
             color: #6c757d;
             font-family: 'Courier New', monospace;
+        }
+
+        /* --- Find bar (Edit > Find, Ctrl+F) --- */
+        .app-find-bar {
+            position: fixed;
+            top: calc(var(--app-menubar-height, 30px) + 0.5rem); /* just below the menu bar */
+            right: 1rem;
+            z-index: 1040; /* above the menu bar (1030), below modals and their backdrop (1050+) */
+            width: 300px;
+            max-width: calc(100vw - 2rem);
+        }
+
+        /* Matches use <mark>, so they follow Bootstrap's highlight colours, light and dark */
+        .app-find-match {
+            padding: 0; /* Bootstrap pads <mark>; padding here would shift the text */
+            border-radius: 2px;
+        }
+
+        .app-find-match.current {
+            background-color: var(--bs-primary);
+            color: var(--bs-white);
         }

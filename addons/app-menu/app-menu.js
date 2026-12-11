@@ -9,8 +9,8 @@
  * - Click-drag-release behavior
  * - Full keyboard navigation (Alt, Arrow keys, Enter, Escape)
  * - Keyboard shortcuts with visual display
- * - Enhanced clipboard operations (Cut, Copy, Paste, Select All)
- * - Floating Find/Search functionality (Ctrl+F)
+ * - Clipboard operations (Cut, Copy, Paste, Select All)
+ * - Floating Find bar (Edit > Find, Ctrl+F)
  * - Focus preservation for editable elements
  */
 
@@ -18,6 +18,20 @@
 // ===============================================
 // 1. APPLICATION DATA (The "JSON" configuration)
 // ===============================================
+
+/**
+ * Settings. Override any of these by defining window.appMenuSettings
+ * before this script loads, for example:
+ *   <script>window.appMenuSettings = { findShortcut: false };</script>
+ */
+const appMenuSettings = Object.assign({
+    // true: Ctrl+F opens the App Menu Find bar.
+    // false: Ctrl+F is left to the browser's own Find; Edit > Find still works.
+    findShortcut: true,
+    // CSS selector for the element Find searches. null searches the whole page.
+    // The menu bar, the Find bar and modals are never searched.
+    searchArea: null
+}, window.appMenuSettings || {});
 
 const menuData = [
     {
@@ -33,11 +47,14 @@ const menuData = [
     {
         label: "Edit",
         items: [
-            { label: "Cut", action: "performCut", shortcut: "Ctrl + X" },
-            { label: "Copy", action: "performCopy", shortcut: "Ctrl + C" },
-            { label: "Paste", action: "performPaste", shortcut: "Ctrl + V" },
+            // nativeShortcut: the shortcut is shown in the menu but left to the browser
+            { label: "Cut", action: "performCut", shortcut: "Ctrl + X", nativeShortcut: true },
+            { label: "Copy", action: "performCopy", shortcut: "Ctrl + C", nativeShortcut: true },
+            { label: "Paste", action: "performPaste", shortcut: "Ctrl + V", nativeShortcut: true },
             { label: "---", separator: true },
-            { label: "Select All", action: "selectAllGlobal", shortcut: "Ctrl + A" }
+            { label: "Select All", action: "selectAllGlobal", shortcut: "Ctrl + A", nativeShortcut: true },
+            { label: "---", separator: true },
+            { label: "Find", action: "openFind", shortcut: appMenuSettings.findShortcut ? "Ctrl + F" : undefined }
         ]
     },
     {
@@ -90,33 +107,106 @@ function isEditable(el) {
     return el.isContentEditable || tag === 'INPUT' || tag === 'TEXTAREA';
 }
 
-// Track last focused editable element
+// True for <input> and <textarea>, whose selected text lives in selectionStart/End
+function isTextField(el) {
+    return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA');
+}
+
+let lastEditableRange = null; // Last selection inside a contenteditable element
+let menuReturnTarget = null;  // Editable element that lost focus to the menu bar
+
+// Track last focused editable element (the Find bar's own input doesn't count)
 document.addEventListener('focusin', (e) => {
-    if (isEditable(e.target)) {
+    if (isEditable(e.target) && !e.target.closest('#app-find-bar')) {
         lastEditableFocus = e.target;
+    }
+    // Focus moved somewhere other than the menu bar: nothing to return to
+    if (!e.target.closest('#menubar-container')) menuReturnTarget = null;
+});
+
+// Opening a menu moves focus into the menu bar (Bootstrap focuses the menu's
+// heading, and keyboard navigation focuses menus and items). Remember the
+// editable element that lost focus that way, so Edit actions can return to it.
+document.addEventListener('focusout', (e) => {
+    if (!isEditable(e.target) || e.target.closest('#app-find-bar')) return;
+    const to = e.relatedTarget;
+    menuReturnTarget = to && to.closest('#menubar-container') ? e.target : null;
+});
+
+// Remember the selection inside a contenteditable element, so it can be
+// restored after keyboard menu navigation moves focus into the menu bar
+document.addEventListener('selectionchange', () => {
+    const sel = window.getSelection();
+    if (!sel.rangeCount || !lastEditableFocus || !lastEditableFocus.isContentEditable) return;
+    if (lastEditableFocus.contains(sel.anchorNode)) {
+        lastEditableRange = sel.getRangeAt(0).cloneRange();
     }
 });
 
 /**
- * Generic handler to route menu clicks to specific functions.
- * The function name is passed as a string from the menuData.
+ * Opening a menu moves focus into the menu bar. When an Edit action runs from
+ * there, put focus and selection back in the editable element the user was
+ * working in, if focus went straight from it to the menu bar. If the user had
+ * clicked elsewhere first (for example to select page text), nothing is restored.
  */
-window.handleMenuAction = function(action) {
+function restoreEditableFocus() {
+    const active = document.activeElement;
+    const target = menuReturnTarget;
+    if (!active || !active.closest('#menubar-container')) return;
+    if (!target || !target.isConnected) return;
+
+    target.focus(); // inputs and textareas keep their own selection
+    if (target.isContentEditable && lastEditableRange && target.contains(lastEditableRange.startContainer)) {
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(lastEditableRange);
+    }
+}
+
+/** Returns the selected text, reading inputs and textareas directly. */
+function getSelectedText() {
+    const el = document.activeElement;
+    if (isTextField(el)) {
+        try {
+            return el.value.slice(el.selectionStart, el.selectionEnd);
+        } catch {
+            return ''; // input types such as email and number have no selection API
+        }
+    }
+    return window.getSelection().toString();
+}
+
+/** Shortens text for display in the status line. */
+function preview(text) {
+    return text.length > 30 ? `${text.substring(0, 30)}...` : text;
+}
+
+/**
+ * Generic handler to route menu clicks to specific functions.
+ * The function name is passed as a string from the menuData. The function
+ * receives the action name and the menu item's label, for example
+ * ('logAction', 'New'), so one function can serve several items.
+ */
+window.handleMenuAction = function(action, label) {
     // This allows the function string to be called as a global function
     if (typeof window[action] === 'function') {
-        window[action](action);
+        window[action](action, label);
     } else {
         logStatus(`Action not implemented: ${action}`);
     }
 };
 
-/** Logs status messages to the UI. */
-function logStatus(message) {
+/**
+ * Logs status messages to the UI. The message is inserted as text, so copied
+ * or pasted content containing markup is shown, not rendered.
+ */
+function logStatus(message, label = `${new Date().toLocaleTimeString()}:`) {
     // We ensure statusLog is available before logging
     if (!statusLog) statusLog = document.getElementById('app-status');
     if (statusLog) {
-        const now = new Date().toLocaleTimeString();
-        statusLog.innerHTML = `<strong>${now}:</strong> ${message}`;
+        const strong = document.createElement('strong');
+        strong.textContent = label;
+        statusLog.replaceChildren(strong, ` ${message}`);
     }
 }
 
@@ -143,9 +233,10 @@ window.closeApplication = function() {
     // In a real application, this might close a window or navigate away.
 };
 
-/** Attempts to perform the cut command on the active element. */
+/** Cuts the selection: removes it from an editable element, or copies non-editable text. */
 window.performCut = async function() {
-    const selected = window.getSelection().toString();
+    restoreEditableFocus();
+    const selected = getSelectedText();
     if (!selected) {
         logStatus('Cut: no text selected');
         return;
@@ -153,16 +244,16 @@ window.performCut = async function() {
 
     const el = document.activeElement;
     if (isEditable(el)) {
-        // execCommand('cut') works well for editable fields
+        // execCommand('cut') removes the text and keeps the browser's undo history
         const ok = document.execCommand('cut');
         if (ok) {
-            logStatus(`Cut successful: "${selected.substring(0, 30)}${selected.length > 30 ? '...' : ''}"`);
+            logStatus(`Cut successful: "${preview(selected)}"`);
         } else {
             // Fallback: copy to clipboard
             try {
                 if (navigator.clipboard?.writeText) {
                     await navigator.clipboard.writeText(selected);
-                    logStatus(`Cut fallback â†’ Copied: "${selected.substring(0, 30)}${selected.length > 30 ? '...' : ''}"`);
+                    logStatus(`Cut fallback → Copied: "${preview(selected)}"`);
                 } else {
                     logStatus('Cut fallback failed');
                 }
@@ -177,10 +268,10 @@ window.performCut = async function() {
     try {
         if (navigator.clipboard?.writeText) {
             await navigator.clipboard.writeText(selected);
-            logStatus(`Cut not possible on non-editable â†’ Copied: "${selected.substring(0, 30)}${selected.length > 30 ? '...' : ''}"`);
+            logStatus(`Cut not possible on non-editable → Copied: "${preview(selected)}"`);
         } else {
             const ok = document.execCommand('copy');
-            logStatus(ok ? `Cut not possible â†’ Copied: "${selected.substring(0, 30)}${selected.length > 30 ? '...' : ''}"` : 'Cut failed');
+            logStatus(ok ? `Cut not possible → Copied: "${preview(selected)}"` : 'Cut failed');
         }
     } catch {
         logStatus('Cut failed. Please use Ctrl/Cmd+X.');
@@ -189,13 +280,14 @@ window.performCut = async function() {
 
 /** Selects all text in the active element or entire page. */
 window.selectAllGlobal = function() {
+    restoreEditableFocus();
     const el = document.activeElement;
 
     if (isEditable(el)) {
-        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        if (isTextField(el)) {
             el.select();
             logStatus('Select All: input/textarea selected');
-        } else if (el.isContentEditable) {
+        } else {
             const range = document.createRange();
             range.selectNodeContents(el);
             const sel = window.getSelection();
@@ -215,9 +307,10 @@ window.selectAllGlobal = function() {
     logStatus('Select All: entire page selected');
 };
 
-/** Attempts to perform the copy command on the active element. */
+/** Copies the selected text to the clipboard. */
 window.performCopy = async function() {
-    const selected = window.getSelection().toString();
+    restoreEditableFocus();
+    const selected = getSelectedText();
     if (!selected) {
         logStatus('Copy: no text selected');
         return;
@@ -226,27 +319,27 @@ window.performCopy = async function() {
     try {
         if (navigator.clipboard?.writeText) {
             await navigator.clipboard.writeText(selected);
-            logStatus(`Copy successful: "${selected.substring(0, 30)}${selected.length > 30 ? '...' : ''}"`);
+            logStatus(`Copy successful: "${preview(selected)}"`);
         } else {
             const ok = document.execCommand('copy');
-            logStatus(ok ? `Copy successful: "${selected.substring(0, 30)}${selected.length > 30 ? '...' : ''}"` : 'Copy failed');
+            logStatus(ok ? `Copy successful: "${preview(selected)}"` : 'Copy failed');
         }
     } catch {
         logStatus('Copy failed. Please use Ctrl/Cmd+C.');
     }
 };
 
-/** Attempts to perform the paste command on the active element. */
+/** Pastes clipboard text into the focused (or last focused) editable element. */
 window.performPaste = async function() {
+    restoreEditableFocus();
     // Prefer current active editable; otherwise fallback to lastEditableFocus
     let el = document.activeElement;
     if (!isEditable(el)) {
         el = lastEditableFocus;
     }
 
-    const isTargetEditable = isEditable(el);
-    if (!isTargetEditable) {
-        logStatus('Paste not allowed: focus an input/textarea first');
+    if (!isEditable(el) || !el.isConnected) {
+        logStatus('Paste not allowed: click in a text field or editable area first');
         return;
     }
 
@@ -254,15 +347,18 @@ window.performPaste = async function() {
         if (navigator.clipboard?.readText) {
             const text = await navigator.clipboard.readText();
 
-            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+            if (isTextField(el)) {
                 const start = el.selectionStart ?? el.value.length;
                 const end = el.selectionEnd ?? el.value.length;
                 el.setRangeText(text, start, end, 'end');
-            } else if (el.isContentEditable) {
+                // setRangeText doesn't fire input events; let frameworks and listeners know
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+            } else {
+                el.focus();
                 document.execCommand('insertText', false, text);
             }
 
-            logStatus(`Paste successful: "${text.substring(0, 30)}${text.length > 30 ? '...' : ''}"`);
+            logStatus(`Paste successful: "${preview(text)}"`);
         } else {
             logStatus('Paste failed: Clipboard API unavailable; use Ctrl+V');
         }
@@ -291,14 +387,19 @@ window.zoomOut = function() {
     logStatus(`Zoom Out: ${currentZoom}%`);
 };
 
-/** Logs a simple action name. */
-window.logAction = function(action) {
-    logStatus(`Menu Action: ${action} clicked.`);
+/** Logs the menu item that was chosen, by label (New, Open, Save...). */
+window.logAction = function(action, label) {
+    logStatus(`Menu Action: ${label || action}`);
 };
+
+/** Returns a menu item's label, without the shortcut shown beside it. */
+function getMenuItemLabel(item) {
+    return item.firstChild ? item.firstChild.textContent.trim() : '';
+}
 
 
 // ===============================================
-// 3. NAVBAR GENERATION LOGIC
+// 3. MENUBAR GENERATION LOGIC
 // ===============================================
 
 /** Helper function to generate <li> elements for a dropdown menu. */
@@ -308,8 +409,7 @@ const createDropdownItems = (items) => {
             return '<li><hr class="dropdown-divider"></li>';
         }
 
-        // Set the click handler for actions
-        const actionAttr = item.action ? `onclick="handleMenuAction('${item.action}')"` : '';
+        // Clicks are handled by one listener on the menu bar (see initializeMenuItemClicks)
 
         // Set Bootstrap attributes for modal links
         const dataToggleAttr = item.modal ? `data-bs-toggle="modal" data-bs-target="#${item.modal}"` : '';
@@ -322,22 +422,24 @@ const createDropdownItems = (items) => {
             ? `<span class="keyboard-shortcut">${item.shortcut}</span>` 
             : '';
 
-        // Store the action and shortcut as data attributes for keyboard handler
+        // Store the action and shortcut as data attributes for the click and keyboard handlers.
+        // Native shortcuts (Cut, Copy, Paste, Select All) are displayed but left to the browser.
         const dataAction = item.action ? `data-action="${item.action}"` : '';
-        const dataShortcut = item.shortcut ? `data-shortcut="${item.shortcut}"` : '';
+        const dataShortcut = item.shortcut && !item.nativeShortcut ? `data-shortcut="${item.shortcut}"` : '';
 
         // Generate the dropdown item HTML
-        return `<li><a class="dropdown-item" href="#" ${idAttr} ${dataToggleAttr} ${actionAttr} ${dataAction} ${dataShortcut}>${item.label}${shortcutHTML}</a></li>`;
+        return `<li><a class="dropdown-item" href="#" ${idAttr} ${dataToggleAttr} ${dataAction} ${dataShortcut}>${item.label}${shortcutHTML}</a></li>`;
     }).join('');
 };
 
-/** Generates the full Bootstrap navbar using the menuData configuration. */
-function generateMenuBar() {
-    const navbarContainer = document.getElementById('navbar-container');
+/** Generates a full Bootstrap menubar using the menuData configuration. */
 
-    if (!navbarContainer) {
-        console.error('navbar-container element not found!');
-        throw new Error('navbar-container element not found');
+function generateMenuBar() {
+    const menubarContainer = document.getElementById('menubar-container');
+
+    if (!menubarContainer) {
+        console.error('menubar-container element not found!');
+        throw new Error('menubar-container element not found');
     }
 
     // Generate the list of top-level menu items
@@ -356,21 +458,42 @@ function generateMenuBar() {
     }).join('');
 
 
-    // Wrap all menu items in the main navbar structure
+    // Wrap all menu items in the menu bar.
+    // navbar, navbar-expand and navbar-nav are Bootstrap's own classes and must keep
+    // these names: Bootstrap's layout and dropdown positioning depend on them.
+    // The menu bar's own styling hooks are app-menubar and menubar.
     const menuBarHTML = `
-        <nav class="navbar navbar-expand navbar-dark bg-white text-dark app-navbar menubar" aria-label="Top navigation bar">
+        <nav class="navbar navbar-expand bg-white text-dark app-menubar menubar" aria-label="Application menu">
             <div class="container-fluid shadow">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample02" aria-controls="navbarsExample02" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
-                <div class="collapse navbar-collapse" id="navbarsExample02">
-                    <ul class="navbar-nav me-auto">
-                        ${navItems}
-                    </ul>
-                </div>
+                <ul class="navbar-nav me-auto">
+                    ${navItems}
+                </ul>
             </div>
         </nav>
     `;
 
-    navbarContainer.innerHTML = menuBarHTML;
+    menubarContainer.innerHTML = menuBarHTML;
+}
+
+/**
+ * Handles clicks on menu items with one listener on the menu bar.
+ * - mousedown is cancelled so clicking an item doesn't take focus (or the text
+ *   selection) away from the field the user is editing.
+ * - click is cancelled so the href="#" links don't jump to the top of the page.
+ */
+function initializeMenuItemClicks() {
+    const menubar = document.getElementById('menubar-container');
+
+    menubar.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.dropdown-item')) e.preventDefault();
+    });
+
+    menubar.addEventListener('click', (e) => {
+        const item = e.target.closest('.dropdown-item');
+        if (!item) return;
+        e.preventDefault();
+        if (item.dataset.action) handleMenuAction(item.dataset.action, getMenuItemLabel(item));
+    });
 }
 
 
@@ -465,34 +588,40 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof bootstrap === 'undefined') {
             throw new Error('Bootstrap library not loaded! Make sure Bootstrap JS is included before this script.');
         }
-        console.log('âœ“ Bootstrap library detected');
+        console.log('✓ Bootstrap library detected');
 
         // Initialize global elements once the DOM is ready
         editor = document.getElementById('editor');
         zoomLevelSpan = document.getElementById('zoom-level');
         statusLog = document.getElementById('app-status');
-        console.log('âœ“ Global elements initialized');
+        console.log('✓ Global elements initialized');
 
         generateMenuBar();
-        console.log('âœ“ Menu bar generated');
+        console.log('✓ Menu bar generated');
 
         createAboutModal();
-        console.log('âœ“ About modal created');
+        console.log('✓ About modal created');
+
+        createFindBar();
+        console.log('✓ Find bar created');
+
+        initializeMenuItemClicks();
+        console.log('✓ Menu item clicks initialized');
 
         initializeDesktopMenuHover();
-        console.log('âœ“ Desktop menu hover initialized');
+        console.log('✓ Desktop menu hover initialized');
 
         initializeKeyboardNavigation();
-        console.log('âœ“ Keyboard navigation initialized');
+        console.log('✓ Keyboard navigation initialized');
 
         initializeKeyboardShortcuts();
-        console.log('âœ“ Keyboard shortcuts initialized');
+        console.log('✓ Keyboard shortcuts initialized');
 
-        console.log('âœ… All initialization complete!');
+        console.log('✅ All initialization complete!');
     } catch (error) {
-        console.error('âŒ Initialization error:', error);
+        console.error('❌ Initialization error:', error);
         if (statusLog) {
-            statusLog.innerHTML = `<strong>Error:</strong> ${error.message}`;
+            logStatus(error.message, 'Error:');
             statusLog.classList.remove('alert-info');
             statusLog.classList.add('alert-danger');
         }
@@ -508,11 +637,11 @@ document.addEventListener('DOMContentLoaded', () => {
  * and click-drag-release behavior.
  */
 function initializeDesktopMenuHover() {
-const navbar = document.querySelector('#navbar-container');
-const dropdownItems = document.querySelectorAll('#navbar-container .nav-item.dropdown');
+const menubar = document.querySelector('#menubar-container');
+const dropdownItems = document.querySelectorAll('#menubar-container .nav-item.dropdown');
 
-if (!navbar) {
-console.error('Navbar not found for hover initialization');
+if (!menubar) {
+console.error('Menubar not found for hover initialization');
 return;
 }
 
@@ -562,7 +691,7 @@ dropdownToggle.addEventListener('hidden.bs.dropdown', () => {
     dropdownToggle.classList.remove('menu-open');
     // Short delay to allow other menus to open
     setTimeout(() => {
-        const anyOpen = navbar.querySelector('.dropdown-menu.show');
+        const anyOpen = menubar.querySelector('.dropdown-menu.show');
         menuSystemActive = !!anyOpen;
     }, 50);
 });
@@ -585,9 +714,9 @@ item.addEventListener('mouseenter', () => {
 });
 });
 
-// Click anywhere outside navbar to close all menus
+// Click anywhere outside menubar to close all menus
 document.addEventListener('click', (e) => {
-if (!navbar.contains(e.target)) {
+if (!menubar.contains(e.target)) {
     menuSystemActive = false;
 }
 });
@@ -601,8 +730,8 @@ if (!navbar.contains(e.target)) {
  * Supports: Arrow keys, Enter, Escape, Tab, and Alt key activation
  */
 function initializeKeyboardNavigation() {
-const navbar = document.querySelector('#navbar-container');
-const topLevelItems = Array.from(document.querySelectorAll('#navbar-container .nav-item.dropdown'));
+const menubar = document.querySelector('#menubar-container');
+const topLevelItems = Array.from(document.querySelectorAll('#menubar-container .nav-item.dropdown'));
 
 let currentTopLevelIndex = -1;  // Which top-level menu is focused
 let currentDropdownIndex = -1;  // Which item within dropdown is focused
@@ -685,8 +814,13 @@ currentTopLevelIndex = -1;
 currentDropdownIndex = -1;
 }
 
-// Global keyboard handler
-document.addEventListener('keydown', (e) => {
+// Global keyboard handler.
+// Registered on window in the capture phase so it runs before Bootstrap's own
+// dropdown key handler, which also uses the capture phase and stops ArrowUp,
+// ArrowDown and Escape from reaching listeners on the document. While the menu
+// bar is in keyboard mode, this handler owns the navigation keys (see
+// stopPropagation below); menus opened with the mouse keep Bootstrap's behavior.
+window.addEventListener('keydown', (e) => {
 
 // Alt key activates menu bar
 if (e.key === 'Alt' && !menuBarActive) {
@@ -698,6 +832,10 @@ if (e.key === 'Alt' && !menuBarActive) {
 
 // Only handle these keys when menu bar is active
 if (!menuBarActive) return;
+
+if (['Escape', 'ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+    e.stopPropagation(); // keep Bootstrap from handling the same key a second time
+}
 
 const isDropdownOpen = topLevelItems.some(item => 
     item.querySelector('.dropdown-menu')?.classList.contains('show')
@@ -782,11 +920,11 @@ switch(e.key) {
         }
         break;
 }
-});
+}, true);
 
 // Deactivate menu bar when clicking outside
 document.addEventListener('click', (e) => {
-if (!navbar.contains(e.target)) {
+if (!menubar.contains(e.target)) {
     menuBarActive = false;
     currentTopLevelIndex = -1;
     currentDropdownIndex = -1;
@@ -799,81 +937,313 @@ if (!navbar.contains(e.target)) {
 // ===============================================
 
 /**
+ * Converts a shortcut to one canonical form, so that the labels in menuData
+ * ("Ctrl + X", "Ctrl+X", "Ctrl + +", "F11") and key presses compare equal.
+ * Modifiers come first in a fixed order: ctrl, alt, shift. Cmd/Meta counts as ctrl.
+ * The + and - keys are stored as = and -, the keys they share on most keyboards,
+ * and Shift is ignored for them so that Ctrl++ (Ctrl+Shift+=) matches "Ctrl + +".
+ */
+function normalizeShortcut(mods, key) {
+    if (key === '+') key = '=';
+    if (key === '_') key = '-';
+    const parts = ['ctrl', 'alt', 'shift'].filter(m => mods.has(m));
+    if (key === '=' || key === '-') {
+        const i = parts.indexOf('shift');
+        if (i !== -1) parts.splice(i, 1);
+    }
+    return [...parts, key].join('+');
+}
+
+/** Parses a menuData shortcut label such as "Ctrl + X" or "Ctrl + +". */
+function parseShortcutLabel(label) {
+    let s = label.toLowerCase().replace(/\s+/g, '');
+    let key;
+    if (s === '+' || s.endsWith('++')) {
+        key = '+';                      // the + key itself, e.g. "Ctrl + +"
+        s = s.slice(0, -1);
+    } else {
+        const i = s.lastIndexOf('+');
+        key = s.slice(i + 1);
+        s = s.slice(0, i + 1);
+    }
+    const mods = new Set(s.split('+').filter(Boolean).map(m =>
+        (m === 'cmd' || m === 'meta' || m === 'control') ? 'ctrl' : m));
+    return normalizeShortcut(mods, key);
+}
+
+/** Builds the canonical shortcut string for a keydown event. */
+function getShortcutString(e) {
+    const mods = new Set();
+    if (e.ctrlKey || e.metaKey) mods.add('ctrl');
+    if (e.altKey) mods.add('alt');
+    if (e.shiftKey) mods.add('shift');
+
+    if (!e.key) return '';              // some autofill events have no key
+    const key = e.key.toLowerCase();
+    if (['control', 'alt', 'shift', 'meta'].includes(key)) return '';
+    return normalizeShortcut(mods, key);
+}
+
+/**
  * Initializes global keyboard shortcuts for menu actions.
  * Detects Ctrl+Key, Alt+Key, and Function key combinations.
+ * Items marked nativeShortcut in menuData have no data-shortcut attribute,
+ * so their keys (Ctrl+X, Ctrl+C, Ctrl+V, Ctrl+A) stay with the browser.
  */
 function initializeKeyboardShortcuts() {
-// Build a map of shortcuts to actions
-const shortcutMap = new Map();
+    // Build a map of shortcuts to actions
+    const shortcutMap = new Map();
 
-// Parse all menu items and build the shortcut map
-const allMenuItems = document.querySelectorAll('.dropdown-item[data-shortcut]');
-allMenuItems.forEach(item => {
-const shortcut = item.getAttribute('data-shortcut');
-const action = item.getAttribute('data-action');
-const modal = item.getAttribute('data-bs-target');
+    document.querySelectorAll('#menubar-container .dropdown-item[data-shortcut]').forEach(item => {
+        const shortcut = item.getAttribute('data-shortcut');
+        const action = item.getAttribute('data-action');
+        const modal = item.getAttribute('data-bs-target');
+        shortcutMap.set(parseShortcutLabel(shortcut), { action, modal, element: item });
+    });
 
-if (shortcut) {
-    shortcutMap.set(shortcut.toLowerCase(), { action, modal, element: item });
-}
-});
+    // Global keydown handler
+    document.addEventListener('keydown', (e) => {
+        const shortcutData = shortcutMap.get(getShortcutString(e));
+        if (!shortcutData) return;
 
-// Normalize shortcut string from keyboard event
-function getShortcutString(e) {
-const parts = [];
+        // Prevent default browser behavior
+        e.preventDefault();
 
-if (e.ctrlKey || e.metaKey) parts.push('ctrl');
-if (e.altKey) parts.push('alt');
-if (e.shiftKey) parts.push('shift');
-
-// Handle special keys
-let key = e.key.toLowerCase();
-
-// Normalize some keys
-if (key === '=' || key === '+') key = '=';
-if (key === '-' || key === '_') key = '-';
-
-// For function keys, use the key as-is
-if (e.key.startsWith('F') && e.key.length <= 3) {
-    key = e.key.toLowerCase();
-}
-
-if (key && key !== 'control' && key !== 'alt' && key !== 'shift' && key !== 'meta') {
-    parts.push(key);
-}
-
-return parts.join('+');
-}
-
-// Global keydown handler
-document.addEventListener('keydown', (e) => {
-const shortcutString = getShortcutString(e);
-
-if (shortcutMap.has(shortcutString)) {
-    const shortcutData = shortcutMap.get(shortcutString);
-    
-    // Prevent default browser behavior
-    e.preventDefault();
-    
-    // Execute the action
-    if (shortcutData.action) {
-        handleMenuAction(shortcutData.action);
-    } else if (shortcutData.modal) {
-        // Trigger modal
-        const modalElement = document.querySelector(shortcutData.modal);
-        if (modalElement) {
-            const modal = new bootstrap.Modal(modalElement);
-            modal.show();
+        // Execute the action
+        if (shortcutData.action) {
+            handleMenuAction(shortcutData.action, getMenuItemLabel(shortcutData.element));
+        } else if (shortcutData.modal) {
+            const modalElement = document.querySelector(shortcutData.modal);
+            if (modalElement) {
+                // getOrCreateInstance: a new instance on every key press stacks backdrops
+                bootstrap.Modal.getOrCreateInstance(modalElement).show();
+            }
         }
-    }
-    
-    // Visual feedback - briefly highlight the menu item
-    if (shortcutData.element) {
+
+        // Visual feedback - briefly highlight the menu item
         shortcutData.element.classList.add('active');
         setTimeout(() => {
             shortcutData.element.classList.remove('active');
         }, 200);
+    });
+}
+
+
+// ===============================================
+// 9. FIND BAR
+// ===============================================
+
+const findState = {
+    matches: [],          // <mark> elements wrapping each match
+    currentIndex: -1,
+    returnFocus: null,    // element to refocus when the bar closes
+    searchTimer: null
+};
+
+/** Creates the floating Find bar and wires up its controls. */
+function createFindBar() {
+    const bar = document.createElement('div');
+    bar.id = 'app-find-bar';
+    bar.className = 'app-find-bar d-none bg-body p-2 rounded-3 shadow border';
+    bar.setAttribute('role', 'search');
+    bar.innerHTML = `
+        <div class="d-flex align-items-center mb-2">
+            <span id="app-find-counter" class="me-auto small text-body-secondary" aria-live="polite"></span>
+            <button type="button" class="btn-close" id="app-find-close" aria-label="Close Find"></button>
+        </div>
+        <div class="input-group input-group-sm">
+            <input type="text" id="app-find-input" class="form-control" placeholder="Find in page" aria-label="Find in page" autocomplete="off">
+            <button type="button" class="btn btn-outline-secondary" id="app-find-prev" aria-label="Previous match" title="Previous match (Shift+Enter)" disabled>
+                <i class="bi bi-chevron-up" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-outline-secondary" id="app-find-next" aria-label="Next match" title="Next match (Enter)" disabled>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+        </div>
+    `;
+    document.body.appendChild(bar);
+
+    const input = bar.querySelector('#app-find-input');
+
+    bar.querySelector('#app-find-close').addEventListener('click', closeFind);
+    bar.querySelector('#app-find-next').addEventListener('click', () => navigateFind(1));
+    bar.querySelector('#app-find-prev').addEventListener('click', () => navigateFind(-1));
+
+    // Search as the user types, after a short pause
+    input.addEventListener('input', () => {
+        clearTimeout(findState.searchTimer);
+        findState.searchTimer = setTimeout(performFind, 150);
+    });
+
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if (findState.searchTimer) {
+                performFind();              // run a pending search first
+            } else {
+                navigateFind(e.shiftKey ? -1 : 1);
+            }
+        }
+    });
+
+    // Esc closes the bar, unless a dialog or a menu is open and should get it
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || bar.classList.contains('d-none')) return;
+        if (document.querySelector('.modal.show, #menubar-container .dropdown-menu.show')) return;
+        e.preventDefault();
+        closeFind();
+    });
+}
+
+/** Opens the Find bar (Edit > Find, Ctrl+F), or refocuses it if already open. */
+window.openFind = function() {
+    const bar = document.getElementById('app-find-bar');
+    const input = document.getElementById('app-find-input');
+    if (!bar) return;
+
+    const active = document.activeElement;
+    if (bar.classList.contains('d-none')) {
+        // Remember where the user was, unless focus is in the menu bar
+        findState.returnFocus = active && !active.closest('#menubar-container')
+            ? active
+            : menuReturnTarget;
+        bar.classList.remove('d-none');
+    }
+    input.focus();
+    input.select();
+};
+
+/** Closes the Find bar, removes highlights and returns focus. */
+function closeFind() {
+    const bar = document.getElementById('app-find-bar');
+    clearTimeout(findState.searchTimer);
+    findState.searchTimer = null;
+    clearFindHighlights();
+    bar.classList.add('d-none');
+    document.getElementById('app-find-input').value = '';
+    updateFindUI('');
+
+    const target = findState.returnFocus;
+    findState.returnFocus = null;
+    if (target && target.isConnected && target !== document.body) target.focus();
+}
+
+/**
+ * Removes highlights by unwrapping each <mark> back into plain text, so the page
+ * keeps any edits and event listeners added since it loaded.
+ */
+function clearFindHighlights() {
+    const parents = new Set();
+    findState.matches.forEach(mark => {
+        if (!mark.isConnected) return;
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parents.add(parent);
+    });
+    parents.forEach(parent => parent.normalize()); // rejoin the split text nodes
+    findState.matches = [];
+    findState.currentIndex = -1;
+}
+
+/** Returns the element to search: appMenuSettings.searchArea, or the whole page. */
+function getSearchArea() {
+    const selector = appMenuSettings.searchArea;
+    return (selector && document.querySelector(selector)) || document.body;
+}
+
+/** Highlights every match of the Find input's text in the search area. */
+function performFind() {
+    clearTimeout(findState.searchTimer);
+    findState.searchTimer = null;
+    clearFindHighlights();
+
+    const term = document.getElementById('app-find-input').value.trim();
+    if (term.length < 2) {               // require at least 2 characters
+        updateFindUI(term);
+        return;
+    }
+
+    // Escape regex special characters so the term is matched literally
+    const safeTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(safeTerm, 'gi');
+
+    // Never search the menu bar, the Find bar, dialogs, or text that isn't page content
+    const excluded = '#menubar-container, #app-find-bar, .modal, script, style, noscript, template, textarea, select';
+
+    const walker = document.createTreeWalker(getSearchArea(), NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+            const parent = node.parentElement;
+            if (!parent || parent.closest(excluded)) return NodeFilter.FILTER_REJECT;
+            if (!parent.getClientRects().length) return NodeFilter.FILTER_REJECT; // hidden
+            return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+        }
+    });
+
+    // Collect text nodes first, so the DOM isn't changed while walking it
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    textNodes.forEach(node => {
+        const text = node.nodeValue;
+        regex.lastIndex = 0;
+        let match = regex.exec(text);
+        if (!match) return;
+
+        // Rebuild the text node as text + <mark> + text..., wrapping only the matches
+        const fragment = document.createDocumentFragment();
+        let lastIndex = 0;
+        while (match) {
+            if (match.index > lastIndex) {
+                fragment.appendChild(document.createTextNode(text.substring(lastIndex, match.index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'app-find-match';
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            findState.matches.push(mark);
+            lastIndex = regex.lastIndex;
+            match = regex.exec(text);
+        }
+        if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+        }
+        node.parentNode.replaceChild(fragment, node);
+    });
+
+    // Go to the first match
+    if (findState.matches.length) {
+        findState.currentIndex = -1;
+        navigateFind(1);
+    } else {
+        updateFindUI(term);
     }
 }
-});
+
+/** Moves to the next (1) or previous (-1) match, wrapping at either end. */
+function navigateFind(direction) {
+    const { matches } = findState;
+    if (!matches.length) return;
+
+    if (findState.currentIndex >= 0) matches[findState.currentIndex].classList.remove('current');
+    findState.currentIndex = (findState.currentIndex + direction + matches.length) % matches.length;
+
+    const current = matches[findState.currentIndex];
+    current.classList.add('current');
+    current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    updateFindUI(document.getElementById('app-find-input').value.trim());
+}
+
+/** Updates the match counter and the Previous / Next buttons. */
+function updateFindUI(term) {
+    const total = findState.matches.length;
+    const counter = document.getElementById('app-find-counter');
+    if (total) {
+        counter.textContent = `${findState.currentIndex + 1} of ${total}`;
+    } else if (term.length >= 2) {
+        counter.textContent = 'No matches';
+    } else {
+        counter.textContent = '';
+    }
+    document.getElementById('app-find-prev').disabled = !total;
+    document.getElementById('app-find-next').disabled = !total;
 }
