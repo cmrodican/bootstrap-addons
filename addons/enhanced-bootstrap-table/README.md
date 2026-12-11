@@ -40,11 +40,13 @@ Link them after Bootstrap and Bootstrap Icons, adjusting the paths to where you 
 <script src="enhanced-bootstrap-table-json.js"></script>
 ```
 
-Add a `data-column` to each header, and a `data-type` for type-aware sorting:
+### Enhance a table
 
-```html
-<table class="table table-striped table-hover resizable-table" id="my-table">
-  <thead class="table-dark">
+Add a `data-column` to each header, and a `data-type` for type-aware sorting, then call `enhance()` with the table's id. Try the column menus and drag the header edges:
+
+```html example
+<table class="table" id="example-table">
+  <thead class="table">
     <tr>
       <th scope="col" data-column="name" data-type="text">Name</th>
       <th scope="col" data-column="email" data-type="email-address">Email</th>
@@ -53,18 +55,19 @@ Add a `data-column` to each header, and a `data-type` for type-aware sorting:
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td>John Smith</td>
-      <td>john@example.com</td>
-      <td>$75,000</td>
-      <td>2022-01-15</td>
-    </tr>
-    <!-- More rows... -->
+    <tr><td><img src="https://i.pravatar.cc/150?img=59" alt="John Smith" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>John Smith</span></td><td>john@example.com</td><td>$75,000</td><td>2022-01-15</td></tr>
+    <tr><td><img src="https://i.pravatar.cc/150?img=41" alt="Jane Doe" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Jane Doe</span></td><td>jane@example.com</td><td>$65,000</td><td>2021-08-22</td></tr>
+    <tr><td><img src="https://i.pravatar.cc/150?img=5" alt="Alice Johnson" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Alice Johnson</span></td><td>alice@example.com</td><td>$85,000</td><td>2021-03-15</td></tr>
+    <tr><td><img src="https://i.pravatar.cc/150?img=52" alt="Bob Smith" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Bob Smith</span></td><td>bob@example.com</td><td>$68,000</td><td>2022-07-22</td></tr>
+    <tr><td><img src="https://i.pravatar.cc/150?img=41" alt="Carol Davis" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Carol Davis</span></td><td>carol@example.com</td><td>$72,000</td><td>2023-01-10</td></tr>
   </tbody>
 </table>
+<script>
+  new BootstrapTableEnhancer().enhance('example-table');
+</script>
 ```
 
-Then enhance the table once the page has loaded:
+A script placed after the table, as above, can enhance it straight away. If your script runs earlier, for example in the `<head>`, wait until the page has loaded:
 
 ```html
 <script>
@@ -75,32 +78,17 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 ```
 
-## Configuration
+## Column configuration
 
-### Table classes
+Each column is configured with attributes on its `<th>`.
 
-| Class | Description |
-|-------|-------------|
-| `table` | Required Bootstrap table class |
-| `table-striped` | Adds zebra striping to table rows |
-| `table-hover` | Enables hover effect on table rows |
-| `resizable-table` | Enables column resizing functionality |
-
-### Table attributes
-
-| Attribute | Description |
-|-----------|-------------|
-| `data-resizable` | Alternative way to enable column resizing |
-
-### Column configuration
-
-#### Required attributes
+### Required attributes
 
 | Attribute | Description | Example |
 |-----------|-------------|---------|
 | `data-column` | Unique identifier for the column | `data-column="firstName"` |
 
-#### Optional attributes
+### Optional attributes
 
 | Attribute | Description | Example |
 |-----------|-------------|---------|
@@ -150,6 +138,23 @@ The enhanced table supports 10 different data types with automatic sorting and f
 <!-- Custom filters -->
 <th data-column="department" data-type="text" data-custom-filters="Engineering,Marketing,Sales,HR">Department</th>
 ```
+
+## Table options
+
+### Table classes
+
+| Class | Description |
+|-------|-------------|
+| `table` | Required Bootstrap table class |
+| `table-striped` | Adds zebra striping to table rows |
+| `table-hover` | Enables hover effect on table rows |
+| `resizable-table` | Enables column resizing functionality |
+
+### Table attributes
+
+| Attribute | Description |
+|-----------|-------------|
+| `data-resizable` | Alternative way to enable column resizing |
 
 ## JavaScript API
 
@@ -256,6 +261,77 @@ tableDataPopulator.addRows('my-table', newEmployees);
 ```
 
 ## Styling and customization
+
+The add-on works with all of Bootstrap's table classes.
+
+### Dark header and striped rows
+
+Bootstrap's table-styling classes may still be used in combination with this addon's custom classes and attributes.  In the example below, the `.table-striped` and `.table-hover` bootstrap classes and the `.resizable-table` addon class are added to the `<table>` element, and the `.table-dark` bootstrap class has been added to the `<thead>` element.
+
+```html example
+<table class="table table-striped table-hover resizable-table" id="quick-start-table">
+  <thead class="table-dark">
+    <tr>
+      <th scope="col" data-column="name" data-type="text">Name</th>
+      <th scope="col" data-column="email" data-type="email-address">Email</th>
+      <th scope="col" data-column="salary" data-type="currency">Salary</th>
+      <th scope="col" data-column="joinDate" data-type="date">Join Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>John Smith</td><td>john@example.com</td><td>$75,000</td><td>2022-01-15</td></tr>
+    <tr><td>Jane Doe</td><td>jane@example.com</td><td>$65,000</td><td>2021-08-22</td></tr>
+    <tr><td>Alice Johnson</td><td>alice@example.com</td><td>$85,000</td><td>2021-03-15</td></tr>
+    <tr><td>Bob Smith</td><td>bob@example.com</td><td>$68,000</td><td>2022-07-22</td></tr>
+    <tr><td>Carol Davis</td><td>carol@example.com</td><td>$72,000</td><td>2023-01-10</td></tr>
+  </tbody>
+</table>
+<script>
+  new BootstrapTableEnhancer().enhance('quick-start-table');
+</script>
+```
+
+### Tables in rounded containers
+
+Table cell backgrounds are opaque by default. When a table is placed inside a parent with rounded corners, the cell backgrounds can cover the parent’s border radius. In the example below, we've added bootstrap's `.overflow-auto` utility class to the parent so its rounded corners clip the table. This also allows the table to scroll if it becomes wider than its container.
+
+```html example
+<div class="border rounded-3 overflow-auto">
+<table class="table mb-0" id="rounded-table">
+  <thead class="table-success">
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">First</th>
+      <th scope="col">Last</th>
+      <th scope="col">Handle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">1</th>
+      <td>Mark</td>
+      <td>Otto</td>
+      <td>@mdo</td>
+    </tr>
+    <tr class="text-danger">
+      <th scope="row">2</th>
+      <td>Jacob</td>
+      <td>Thornton</td>
+      <td>@fat</td>
+    </tr>
+    <tr>
+      <th scope="row">3</th>
+      <td>John</td>
+      <td>Doe</td>
+      <td>@social</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<script>
+  new BootstrapTableEnhancer().enhance('rounded-table');
+</script>
+```
 
 ### Custom CSS classes
 

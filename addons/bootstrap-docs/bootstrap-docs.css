@@ -1339,6 +1339,11 @@
     margin-bottom: 0
 }
 
+/* A live example may end in a <script>; the element before it is the last one shown. */
+.bd-example>:has(+ script:last-child) {
+    margin-bottom: 0
+}
+
 .bd-example>hr:last-child {
     margin-bottom: 1rem
 }
