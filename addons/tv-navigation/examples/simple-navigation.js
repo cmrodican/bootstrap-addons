@@ -1,5 +1,5 @@
 
-        // Simple TV Navigation Implementation for Testing
+        // Simple 10foot UI Implementation for Testing
         class SimpleTVNavigation {
             constructor() {
                 this.currentFocus = null;
@@ -11,7 +11,7 @@
             }
             
             init() {
-                console.log('Initializing Simple TV Navigation...');
+                console.log('Initializing Simple 10foot UI...');
                 
                 this.updateFocusableElements();
                 this.setupEventListeners();
@@ -21,7 +21,7 @@
                 this.updateStatus('Ready', 'success');
                 this.updateDebugInfo();
                 
-                console.log('Simple TV Navigation initialized with', this.focusableElements.length, 'elements');
+                console.log('Simple 10foot UI initialized with', this.focusableElements.length, 'elements');
             }
             
             setupEventListeners() {
@@ -327,7 +327,7 @@
             
             // Show welcome message
             setTimeout(() => {
-                tvNav.showToast('TV Navigation Test Ready! Use arrow keys to navigate.', 'success', 4000);
+                tvNav.showToast('10foot UI Test Ready! Use arrow keys to navigate.', 'success', 4000);
             }, 500);
         });
         

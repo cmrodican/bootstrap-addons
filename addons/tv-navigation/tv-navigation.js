@@ -1,5 +1,5 @@
 /**
- * Enhanced TV Navigation Framework JavaScript - v1.1
+ * 10foot UI JavaScript - v1.1
  * Improvements: Focus trapping, better modal support, dynamic content handling
  */
 
@@ -61,9 +61,9 @@ class TVNavigationFramework {
     
     this.updateFocusableElements();
     this.setInitialFocus();
-    this.showStatus('TV Navigation Ready');
+    this.showStatus('10foot UI Ready');
     
-    this.debug('TV Navigation Framework initialized');
+    this.debug('10foot UI initialized');
   }
 
   // NEW: Debug logging
@@ -545,7 +545,7 @@ class TVNavigationFramework {
       this.audioContext.close();
     }
     
-    this.debug('TV Navigation Framework destroyed');
+    this.debug('10foot UI destroyed');
   }
 
   // Keep all existing methods from original framework...

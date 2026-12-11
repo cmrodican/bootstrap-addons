@@ -1,5 +1,5 @@
 /*!
- * Enhanced Bootstrap Table Addon JS v1.0.0
+ * Enhanced Tables Addon JS v1.0.0
  * https://github.com/cmrodican/bootstrap-addons/tree/main/addons/enhanced-bootstrap-table
  * Licensed under GNU GPL 2.0 License
  * Compatible with Bootstrap 5.3+ and Bootswatch themes
@@ -390,6 +390,21 @@
                 dropdownMenu.addEventListener('click', (e) => {
                     e.stopPropagation();
                 });
+
+                // Keyboard: Escape cancels, Enter presses OK (a focused button keeps its own Enter),
+                // and typing a character anywhere in the menu goes to the search box
+                const searchInput = dropdownMenu.querySelector('[data-action="search"]');
+                dropdownMenu.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        e.preventDefault();
+                        this.closeAllDropdowns();
+                    } else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') {
+                        e.preventDefault();
+                        dropdownMenu.querySelector('[data-action="ok"]').click();
+                    } else if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey && e.target !== searchInput) {
+                        searchInput.focus(); // the keypress then lands in the search box
+                    }
+                });
             }
 
             // Read a column menu's search box and checkboxes into the table's filters
@@ -450,6 +465,11 @@
                 if (!wasOpen) {
                     this.syncDropdown(tableId, column);
                     dropdown.classList.add('show');
+
+                    // Focus the search box, caret at the end, so typing goes straight into it
+                    const searchInput = dropdown.querySelector('[data-action="search"]');
+                    searchInput.focus();
+                    searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
                 }
             }
 
@@ -457,6 +477,12 @@
             closeAllDropdowns() {
                 this.dropdowns.forEach(tableDropdowns => {
                     Object.values(tableDropdowns).forEach(dropdown => {
+                        if (!dropdown.classList.contains('show')) return;
+
+                        // If focus was inside the menu, hand it back to the menu's header button
+                        if (dropdown.contains(document.activeElement)) {
+                            dropdown.closest('th').querySelector('.table-header-menu-btn').focus();
+                        }
                         dropdown.classList.remove('show');
                     });
                 });

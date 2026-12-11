@@ -1,7 +1,7 @@
-<!-- title: Enhanced Bootstrap Table -->
+<!-- title: Enhanced Tables -->
 <!-- lead: Add useful data-table interactions to existing Bootstrap tables: filter values, sort by data type, and resize columns. -->
 
-# Enhanced Bootstrap Table
+# Enhanced Tables
 
 A powerful, feature-rich enhancement for Bootstrap 5.3 tables that adds advanced searching, filtering, sorting, and column resizing capabilities with a clean, intuitive interface.
 
@@ -32,7 +32,7 @@ Link them after Bootstrap and Bootstrap Icons, adjusting the paths to where you 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
 
-<!-- Enhanced Table -->
+<!-- Enhanced Tables -->
 <link rel="stylesheet" href="enhanced-bootstrap-table.css" />
 <script src="enhanced-bootstrap-table.js"></script>
 
@@ -70,7 +70,7 @@ Add a `data-column` to each header, and a `data-type` for type-aware sorting, th
 ### Sorting and filtering
 
 - **Sort:** click a column's title to sort ascending, again for descending, and a third time to return to the original order. The chevron shows the current sort, and the header gets `aria-sort` for screen readers. The sort buttons in the column menu apply straight away too.
-- **Filter:** open the column menu with the arrow button, type in **Search** or untick values under **Filter**, then click **OK**. **Cancel** discards your edits. A dot appears in the header while a column is filtered. If the filters hide every row, the table shows "No matching rows" with a **Clear filters** link, which clears the filters but keeps the sort.
+- **Filter:** open the column menu with the arrow button, type in **Search** or untick values under **Filter**, then click **OK**. **Cancel** discards your edits. From the keyboard: the search box is focused when the menu opens, so you can just start typing, **Enter** presses OK, and **Escape** cancels. Focus then returns to the menu button. A dot appears in the header while a column is filtered. If the filters hide every row, the table shows "No matching rows" with a **Clear filters** link, which clears the filters but keeps the sort.
 - **Row count (optional):** add `data-row-count` to the table, set to a CSS selector, and the matching element shows "40 rows", or "Showing 12 of 40 rows" while filtered:
 
 ```html

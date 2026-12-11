@@ -1,5 +1,5 @@
 /*!
- * JSON Plugin for Enhanced Bootstrap Table Addon JS v1.0.0
+ * JSON Plugin for Enhanced Tables Addon JS v1.0.0
  * https://github.com/cmrodican/bootstrap-addons/tree/main/addons/enhanced-bootstrap-table
  * Licensed under GNU GPL 2.0 License
  * Compatible with Bootstrap 5.3+ and Bootswatch themes

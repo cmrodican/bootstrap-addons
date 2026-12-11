@@ -1,7 +1,7 @@
-<!-- title: TV Navigation Framework -->
+<!-- title: 10foot UI -->
 <!-- lead: Add directional keyboard, gamepad, and remote-style focus navigation to interfaces built for TVs, kiosks, and large screens. -->
 
-# TV Navigation Framework
+# 10foot UI
 
 <div class="bd-callout bd-callout-warning">
 
@@ -29,7 +29,7 @@ Download [tv-navigation.css](tv-navigation.css) and [tv-navigation.js](tv-naviga
 <!-- Bootstrap 5.3 -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
 
-<!-- TV Navigation -->
+<!-- 10foot UI -->
 <link rel="stylesheet" href="tv-navigation.css" />
 
 <button class="tv-nav-focusable">Play</button>

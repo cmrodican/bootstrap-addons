@@ -22,34 +22,28 @@ index.html     # project website: home page
 
 | Add-on | Description |
 | --- | --- |
-| [app-menu](./addons/app-menu) | Desktop-style application menu bar with dynamic actions and modal support. |
-| [bootstrap-docs](./addons/bootstrap-docs) | Bootstrap-docs-style layout, callouts and code blocks for your own documentation pages. |
-| [bs-colors](./addons/bs-colors) | Named text and background color classes. |
-| [color-switcher](./addons/color-switcher) | Light, dark and auto color-mode toggle. |
-| [css-grid](./addons/css-grid) | CSS Grid utilities and semantic layout helpers for Bootstrap layouts. |
-| [enhanced-bootstrap-table](./addons/enhanced-bootstrap-table) | Table enhancement with filtering, sorting, resizing, and JSON support. |
-| [segmented-buttons](./addons/segmented-buttons) | Button group styling for segmented controls and compact action toolbars. |
-| [tv-navigation](./addons/tv-navigation) | Keyboard-driven navigation for TV, kiosk, and remote-control experiences.  Very much a work in progress and not yet ready for production as-is. |
+| [Appmenu](./addons/app-menu) | Desktop-style application menu bar with dynamic actions and modal support. |
+| [Enhanced Tables](./addons/enhanced-bootstrap-table) | Table enhancement with filtering, sorting, resizing, and JSON support. |
+| [10foot UI](./addons/tv-navigation) | Keyboard-driven navigation for TV, kiosk, and remote-control experiences.  Very much a work in progress and not yet ready for production as-is. |
+| [Color Switcher](./addons/color-switcher) | Light, dark and auto color-mode toggle. |
+| [Documentation Pages](./addons/bootstrap-docs) | Bootstrap-docs-style layout, callouts and code blocks for your own documentation pages. |
 
 ## Featured modules
 
-### App Menu
-The [app-menu](./addons/app-menu) module adds a desktop-style application menu bar with hover navigation, modal-driven actions, and JavaScript-based menu configuration.
+### Appmenu
+The [Appmenu](./addons/app-menu) module adds a desktop-style application menu bar with hover navigation, modal-driven actions, and JavaScript-based menu configuration.
 
-### CSS Grid
-The [css-grid](./addons/css-grid) module introduces utility classes that extend Bootstrap layouts with CSS Grid patterns, including responsive column spans and semantic page layouts.
+### Enhanced Tables
+The [Enhanced Tables](./addons/enhanced-bootstrap-table) module turns a regular Bootstrap table into a richer data grid with sorting, filters, resizing, and JSON population support.
 
-### Enhanced Bootstrap Table
-The [enhanced-bootstrap-table](./addons/enhanced-bootstrap-table) module turns a regular Bootstrap table into a richer data grid with sorting, filters, resizing, and JSON population support.
+### 10foot UI
+The [10foot UI](./addons/tv-navigation) module provides keyboard navigation patterns for TVs, remote controls, and kiosk interfaces. It is designed to make static Bootstrap pages easier to navigate without a mouse.
 
-### TV Navigation Framework
-The [tv-navigation](./addons/tv-navigation) module provides keyboard navigation patterns for TVs, remote controls, and kiosk interfaces. It is designed to make static Bootstrap pages easier to navigate without a mouse.
-
-### Segmented Buttons
-The [segmented-buttons](./addons/segmented-buttons) module adds horizontally or vertically segmented button layouts for compact action groups and menu-like controls.
+### Color Switcher
+The [Color Switcher](./addons/color-switcher) add-on adds a floating light, dark and auto color-mode toggle that remembers each visitor's choice.
 
 ### Documentation Pages
-The [bootstrap-docs](./addons/bootstrap-docs) add-on contains styles and scripts for documentation pages and component examples. It is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>.
+The [Documentation Pages](./addons/bootstrap-docs) add-on contains styles and scripts for documentation pages and component examples. It is heavily inspired by and borrows from Bootstrap 5.3's <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Pages</a>.
 
 ## Getting started
 

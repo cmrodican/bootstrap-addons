@@ -25,7 +25,7 @@
  *   <script>window.appMenuSettings = { findShortcut: false };</script>
  */
 const appMenuSettings = Object.assign({
-    // true: Ctrl+F opens the App Menu Find bar.
+    // true: Ctrl+F opens the Appmenu Find bar.
     // false: Ctrl+F is left to the browser's own Find; Edit > Find still works.
     findShortcut: true,
     // CSS selector for the element Find searches. null searches the whole page.

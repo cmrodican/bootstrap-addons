@@ -1,7 +1,7 @@
-<!-- title: App Menu -->
+<!-- title: Appmenu -->
 <!-- lead: Bring the familiar File / Edit / View / Help pattern to Bootstrap-powered web applications with a menu configured in JavaScript. -->
 
-# App Menu
+# Appmenu
 
 A desktop-style application menu bar built on Bootstrap 5.3, providing a traditional **File / Edit / View / Help** experience that is generated from JavaScript.
 
@@ -16,7 +16,7 @@ A desktop-style application menu bar built on Bootstrap 5.3, providing a traditi
 
 ## Requirements
 
-- Bootstrap 5.3 CSS and JavaScript, loaded before the App Menu files. The menu builds on Bootstrap's dropdowns and modals and won't start without Bootstrap's JavaScript.
+- Bootstrap 5.3 CSS and JavaScript, loaded before the Appmenu files. The menu builds on Bootstrap's dropdowns and modals and won't start without Bootstrap's JavaScript.
 - Bootstrap Icons, for the sample About modal and the Find bar's Previous and Next buttons.
 
 ## Quick start
@@ -28,7 +28,7 @@ Download [app-menu.css](app-menu.css) and [app-menu.js](app-menu.js), then link 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" />
 
-<!-- App Menu -->
+<!-- Appmenu -->
 <link rel="stylesheet" href="app-menu.css" />
 
 <div id="menubar-container"></div>
@@ -89,7 +89,7 @@ To change a setting, define `window.appMenuSettings` before `app-menu.js` loads.
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| `findShortcut` | `true` | `true`: <kbd>Ctrl</kbd>+<kbd>F</kbd> opens the App Menu Find bar. `false`: <kbd>Ctrl</kbd>+<kbd>F</kbd> stays with the browser's own Find, and **Edit > Find** still opens the Find bar. |
+| `findShortcut` | `true` | `true`: <kbd>Ctrl</kbd>+<kbd>F</kbd> opens the Appmenu Find bar. `false`: <kbd>Ctrl</kbd>+<kbd>F</kbd> stays with the browser's own Find, and **Edit > Find** still opens the Find bar. |
 | `searchArea` | `null` | CSS selector for the element the Find bar searches. `null` searches the whole page. The menu bar, the Find bar, modals and form fields are never searched. |
 
 ## Implement actions
@@ -126,7 +126,7 @@ window.closeApplication = function () {
 
 Shortcuts set in `menuData` work from anywhere on the page, with some exceptions:
 
-- **Cut, Copy, Paste and Select All** (<kbd>Ctrl</kbd>+<kbd>X</kbd>, <kbd>C</kbd>, <kbd>V</kbd>, <kbd>A</kbd>) are left to the browser, which handles them without asking for clipboard permission. The menu items still run the App Menu versions.
+- **Cut, Copy, Paste and Select All** (<kbd>Ctrl</kbd>+<kbd>X</kbd>, <kbd>C</kbd>, <kbd>V</kbd>, <kbd>A</kbd>) are left to the browser, which handles them without asking for clipboard permission. The menu items still run the Appmenu versions.
 - **Some browsers keep certain shortcuts for themselves.** Firefox and GNOME Web never pass <kbd>Ctrl</kbd>+<kbd>W</kbd> or <kbd>Ctrl</kbd>+<kbd>N</kbd> to the page: they close the tab or open a new window instead. Chrome passes them to the menu once focus is inside the page. Don't rely on these shortcuts for actions users need; the **Close** and **New** menu items work in every browser.
 - **Focus must be in the page.** Shortcuts reach the menu only after the user has clicked in the page; while focus is in the browser's address bar or toolbar, the browser handles every key.
 

@@ -101,7 +101,7 @@ Fence a block as `html example` in your Markdown and `bootstrap-docs.js` renders
 
 ## The grid
 
-`bootstrap-docs.css` also includes CSS Grid utilities: `.grid` and `.g-col-*`, the same class names as the [CSS Grid](../css-grid/README.md) add-on, which documents them in full.
+`bootstrap-docs.css` also includes CSS Grid utilities: `.grid` and `.g-col-*`, the same class names as Bootstrap's opt-in CSS Grid.
 
 ```html example
 <div class="grid text-center">
@@ -113,7 +113,7 @@ Fence a block as `html example` in your Markdown and `bootstrap-docs.js` renders
 
 <div class="bd-callout bd-callout-warning">
 
-**Check for overlap.** Bootstrap's own CSS Grid build and the CSS Grid add-on use the same class names. If you load either alongside `bootstrap-docs.css`, check that their rules agree.
+**Check for overlap.** Bootstrap's own CSS Grid build uses the same class names. If you load it alongside `bootstrap-docs.css`, check that their rules agree.
 
 </div>
 

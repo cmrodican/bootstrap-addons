@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TV Navigation Framework - Complete Demo</title>
+    <title>10foot UI - Complete Demo</title>
     
     <!-- Bootstrap 5.3 CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
     
-    <!-- TV Navigation Framework CSS -->
+    <!-- 10foot UI CSS -->
     <link href="../tv-navigation.css" rel="stylesheet">
     <link href="../tv-navigation-themes.css" rel="stylesheet">
     
@@ -79,7 +79,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
         <div class="container-fluid">
             <a class="navbar-brand tv-nav-focusable" href="#" data-tv-nav="home">
-                <i class="fas fa-tv me-2"></i>TV Navigation Demo
+                <i class="fas fa-tv me-2"></i>10foot UI Demo
             </a>
             <button class="navbar-toggler tv-nav-focusable" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -141,7 +141,7 @@
         
         <!-- Hero Section -->
         <section class="demo-section text-center">
-            <h1 class="display-4 mb-4">TV Navigation Framework</h1>
+            <h1 class="display-4 mb-4">10foot UI</h1>
             <p class="lead mb-4">Navigate with remote control, gamepad, or keyboard</p>
             <div class="row justify-content-center">
                 <div class="col-md-8">
@@ -544,7 +544,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="demoModalLabel">TV Navigation Modal</h5>
+                    <h5 class="modal-title" id="demoModalLabel">10foot UI Modal</h5>
                     <button type="button" class="btn-close tv-nav-focusable" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -571,16 +571,16 @@
     <!-- Bootstrap JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
     
-    <!-- TV Navigation Framework JS -->
+    <!-- 10foot UI JS -->
     <script src="../tv-navigation.js"></script>
 
     <script>
-        // Global reference to the TV Navigation Framework
+        // Global reference to the 10foot UI
         let tvNav;
 
         // Initialize when DOM is loaded
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('DOM loaded, initializing TV Navigation...');
+            console.log('DOM loaded, initializing 10foot UI...');
             
             // Wait for the framework to load
             setTimeout(() => {
@@ -588,7 +588,7 @@
                 tvNav = window.tvNav;
                 
                 if (!tvNav && window.TVNavigationFramework) {
-                    console.log('Creating new TV Navigation instance...');
+                    console.log('Creating new 10foot UI instance...');
                     tvNav = new window.TVNavigationFramework({
                         enableAudio: true,
                         enableVisualFeedback: true,
@@ -605,21 +605,21 @@
                 }
                 
                 if (tvNav) {
-                    console.log('TV Navigation Framework initialized!', tvNav);
+                    console.log('10foot UI initialized!', tvNav);
                     
                     // Ensure it's initialized
                     if (!tvNav.initialized) {
                         tvNav.init().then(() => {
-                            console.log('TV Navigation manually initialized');
+                            console.log('10foot UI manually initialized');
                             initializeDemo();
                         }).catch(err => {
-                            console.error('Failed to initialize TV Navigation:', err);
+                            console.error('Failed to initialize 10foot UI:', err);
                         });
                     } else {
                         initializeDemo();
                     }
                 } else {
-                    console.error('TV Navigation Framework not available');
+                    console.error('10foot UI not available');
                 }
             }, 500); // Give the framework time to load
         });
@@ -629,8 +629,8 @@
             
             // Listen for framework events
             document.addEventListener('tv-nav-ready', function(e) {
-                console.log('TV Navigation Framework ready!', e.detail);
-                showToast('TV Navigation Framework initialized!', 'success');
+                console.log('10foot UI ready!', e.detail);
+                showToast('10foot UI initialized!', 'success');
             });
             
             document.addEventListener('tv-nav-focus', function(e) {
@@ -681,7 +681,7 @@
 
         // Helper functions for demo interactions
         function showWelcomeMessage() {
-            showToast('Welcome to the TV Navigation Framework Demo!', 'success', 4000);
+            showToast('Welcome to the 10foot UI Demo!', 'success', 4000);
             if (tvNav && tvNav.audioManager) {
                 tvNav.audioManager.play('success');
             }
@@ -737,7 +737,7 @@
             } else if (tvNav && tvNav.toggleHelp) {
                 tvNav.toggleHelp();
             } else {
-                alert(`TV Navigation Help:
+                alert(`10foot UI Help:
 
 Navigation:
 • Arrow Keys - Navigate between elements
@@ -903,7 +903,7 @@ Mouse/Touch:
             document.getElementById('username').value = 'demo_user';
             document.getElementById('email').value = 'user@example.com';
             document.getElementById('country').selectedIndex = 1;
-            document.getElementById('bio').value = 'This is a demo profile for testing the TV Navigation Framework.';
+            document.getElementById('bio').value = 'This is a demo profile for testing the 10foot UI.';
             document.getElementById('notifications').checked = true;
             document.getElementById('premium').checked = true;
             showToast('Demo data filled!', 'success');

@@ -15,42 +15,22 @@
   const ADDONS = [
     {
       name: 'app-menu',
-      label: 'App Menu',
+      label: 'Appmenu',
       description: 'A configurable desktop-style menu bar for Bootstrap web applications.',
       links: [['Open the demo', 'examples/index.html']]
     },
     {
-      name: 'css-grid',
-      label: 'CSS Grid',
-      description: 'Responsive CSS Grid utilities and semantic layout helpers for Bootstrap projects.',
-      css: ['css-grid.css']
-    },
-    {
       name: 'enhanced-bootstrap-table',
-      label: 'Enhanced Table',
+      label: 'Enhanced Tables',
       description: 'Add filtering, sorting, and column resizing to Bootstrap tables.',
       css: ['enhanced-bootstrap-table.css'],
       js: ['enhanced-bootstrap-table.js', 'enhanced-bootstrap-table-json.js']
     },
     {
-      name: 'segmented-buttons',
-      label: 'Segmented Buttons',
-      description: 'Style horizontal and vertical segmented buttons for Bootstrap interfaces.',
-      css: ['segmented-buttons.css'],
-      links: [['Open the example', 'examples/index.html']]
-    },
-    {
       name: 'tv-navigation',
-      label: 'TV Navigation',
+      label: '10foot UI',
       description: 'Keyboard, gamepad, and remote-control navigation for TV and kiosk web interfaces.',
       links: [['Try the test page', 'examples/test-page.html'], ['View the Netflix-style demo', 'examples/netflix-demo.html']]
-    },
-    {
-      name: 'bs-colors',
-      label: 'bsColors',
-      description: 'Named text and background color classes for Bootstrap websites.',
-      css: ['bs-colors.css'],
-      links: [['Open bs-colors.css', 'bs-colors.css']]
     },
     {
       name: 'color-switcher',

@@ -1,5 +1,5 @@
 /*!
- * TV Navigation Framework - Testing & Debug Utilities v1.0.0
+ * 10foot UI - Testing & Debug Utilities v1.0.0
  * https://github.com/cmrodican/bootstrap-addons/tree/main/addons/tv-navigation
  * Licensed under GNU GPL 2.0 License
  * Compatible with Bootstrap 5.3+ and Bootswatch themes
@@ -31,7 +31,7 @@ class TVNavigationTester {
     debugConsole.id = 'tv-nav-debug-console';
     debugConsole.innerHTML = `
       <div class="debug-header">
-        <h3>🔧 TV Navigation Debug Console</h3>
+        <h3>🔧 10foot UI Debug Console</h3>
         <div class="debug-controls">
           <button class="debug-btn" onclick="tvNavTester.toggleElementInspector()">🔍 Inspector</button>
           <button class="debug-btn" onclick="tvNavTester.runAllTests()">🧪 Run Tests</button>
