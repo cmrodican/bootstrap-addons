@@ -30,8 +30,7 @@
       label: 'Enhanced Table',
       description: 'Add filtering, sorting, and column resizing to Bootstrap tables.',
       css: ['enhanced-bootstrap-table.css'],
-      js: ['enhanced-bootstrap-table.js', 'enhanced-bootstrap-table-json.js'],
-      links: [['Open the demo', 'examples/index.html']]
+      js: ['enhanced-bootstrap-table.js', 'enhanced-bootstrap-table-json.js']
     },
     {
       name: 'segmented-buttons',

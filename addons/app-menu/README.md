@@ -3,12 +3,6 @@
 
 # App Menu
 
-<div class="bd-callout bd-callout-warning">
-
-**In progress.** This add-on is still being developed and is not ready for production use. Its features, files and API may change.
-
-</div>
-
 A desktop-style application menu bar built on Bootstrap 5.3, providing a traditional **File / Edit / View / Help** experience that is generated from JavaScript.
 
 - **Desktop look and feel:** a slim bar with underlined first letters on top-level items and a tight layout.

@@ -22,7 +22,7 @@ index.html     # project website: home page
 
 | Add-on | Description |
 | --- | --- |
-| [app-menu](./addons/app-menu) | Desktop-style application menu bar with dynamic actions and modal support.  Very much a work in progress and not yet ready for production as-is. |
+| [app-menu](./addons/app-menu) | Desktop-style application menu bar with dynamic actions and modal support. |
 | [bootstrap-docs](./addons/bootstrap-docs) | Bootstrap-docs-style layout, callouts and code blocks for your own documentation pages. |
 | [bs-colors](./addons/bs-colors) | Named text and background color classes. |
 | [color-switcher](./addons/color-switcher) | Light, dark and auto color-mode toggle. |

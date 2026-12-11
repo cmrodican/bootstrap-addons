@@ -8,7 +8,9 @@
             constructor() {
                 this.tables = new Map();
                 this.dropdowns = new Map();
-                this.pendingChanges = new Map();
+
+                // Close column menus when clicking anywhere else on the page
+                document.addEventListener('click', () => this.closeAllDropdowns());
             }
 
             // Initialize table with enhanced features
@@ -25,79 +27,55 @@
                     tbody: table.querySelector('tbody'),
                     rows: Array.from(table.querySelectorAll('tbody tr')),
                     originalRows: Array.from(table.querySelectorAll('tbody tr')),
-                    filters: {},
+                    filters: {}, // { [column]: { search: string, values: string[] | null } }
                     sortConfig: { column: null, direction: 'asc' }
                 };
 
                 this.tables.set(tableId, config);
-                this.pendingChanges.set(tableId, {});
+                this.dropdowns.set(tableId, {});
                 this.initializeHeaders(tableId);
                 this.initializeResizing(tableId);
                 return this;
             }
 
-            // Initialize headers with proper structure and icons
+            // Build each header: a sort button (title + chevron) and an icon group (type icon + menu button)
             initializeHeaders(tableId) {
                 const config = this.tables.get(tableId);
-                
+
                 config.headers.forEach(header => {
                     const column = header.getAttribute('data-column');
                     const dataType = header.getAttribute('data-type') || 'default';
-                    const originalText = header.textContent.trim();
-                    
-                    // Clear existing content
-                    header.innerHTML = '';
-                    
-                    // Create header structure
-                    const headerContent = document.createElement('div');
-                    headerContent.className = 'table-header-content';
-                    
-                    const headerText = document.createElement('div');
-                    headerText.className = 'table-header-text';
-                    headerText.textContent = originalText;
-                    
-                    const headerIcons = document.createElement('div');
-                    headerIcons.className = 'table-header-icons';
-                    
-                    // Add data type icon
+                    const title = header.textContent.trim();
                     const typeIcon = this.getDataTypeIcon(dataType);
-                    if (typeIcon) {
-                        const typeIconElement = document.createElement('i');
-                        typeIconElement.className = `bi ${typeIcon}`;
-                        typeIconElement.style.marginRight = '4px';
-                        typeIconElement.style.opacity = '0.7';
-                        headerIcons.appendChild(typeIconElement);
-                    }
-                    
-                    // Add sort indicator
-                    const sortIndicator = document.createElement('i');
-                    sortIndicator.className = 'bi bi-chevron-down sort-indicator';
-                    headerIcons.appendChild(sortIndicator);
-                    
-                    // Add menu button
-                    const menuBtn = document.createElement('button');
-                    menuBtn.className = 'table-header-menu-btn';
-                    menuBtn.innerHTML = '<i class="bi bi-arrow-down-short"></i>';
-                    menuBtn.setAttribute('type', 'button');
-                    headerIcons.appendChild(menuBtn);
-                    
-                    headerContent.appendChild(headerText);
-                    headerContent.appendChild(headerIcons);
-                    header.appendChild(headerContent);
-                    
-                    // Create dropdown
-                    this.createDropdown(tableId, header, column);
-                    
-                    // Add click event to menu button
+
+                    header.innerHTML = `
+                        <div class="table-header-content">
+                            <button type="button" class="table-sort-btn">
+                                <span class="table-header-text"></span>
+                                <i class="bi bi-chevron-expand sort-indicator" aria-hidden="true"></i>
+                            </button>
+                            <div class="table-header-icons">
+                                ${typeIcon ? `<i class="bi ${typeIcon} table-type-icon" aria-hidden="true"></i>` : ''}
+                                <button type="button" class="table-header-menu-btn">
+                                    <i class="bi bi-arrow-down-short" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    const sortBtn = header.querySelector('.table-sort-btn');
+                    const menuBtn = header.querySelector('.table-header-menu-btn');
+                    header.querySelector('.table-header-text').textContent = title;
+                    sortBtn.title = `Sort by ${title}`;
+                    menuBtn.setAttribute('aria-label', `${title} options`);
+
+                    sortBtn.addEventListener('click', () => this.cycleSort(tableId, column));
                     menuBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
                         this.toggleDropdown(tableId, column);
                     });
-                });
 
-                // Close dropdowns when clicking outside
-                document.addEventListener('click', () => {
-                    this.closeAllDropdowns();
+                    this.createDropdown(tableId, header, column, dataType, title);
                 });
             }
 
@@ -105,45 +83,45 @@
             initializeResizing(tableId) {
                 const config = this.tables.get(tableId);
                 const table = config.table;
-                
+
                 // Check if resizing is enabled
                 if (!table.classList.contains('resizable-table') && !table.hasAttribute('data-resizable')) {
                     return;
                 }
-                
+
                 config.headers.forEach((header, index) => {
                     // Skip last column
                     if (index === config.headers.length - 1) return;
-                    
+
                     const resizeHandle = document.createElement('div');
                     resizeHandle.className = 'resize-handle';
                     header.appendChild(resizeHandle);
-                    
+
                     let isResizing = false;
                     let startX = 0;
                     let startWidth = 0;
-                    
+
                     resizeHandle.addEventListener('mousedown', (e) => {
                         isResizing = true;
                         startX = e.clientX;
                         startWidth = header.offsetWidth;
                         resizeHandle.classList.add('resizing');
-                        
+
                         document.addEventListener('mousemove', handleMouseMove);
                         document.addEventListener('mouseup', handleMouseUp);
-                        
+
                         e.preventDefault();
                     });
-                    
+
                     const handleMouseMove = (e) => {
                         if (!isResizing) return;
-                        
+
                         const diff = e.clientX - startX;
                         const newWidth = Math.max(50, startWidth + diff); // Minimum width of 50px
                         header.style.width = newWidth + 'px';
                         header.style.minWidth = newWidth + 'px';
                     };
-                    
+
                     const handleMouseUp = () => {
                         isResizing = false;
                         resizeHandle.classList.remove('resizing');
@@ -171,83 +149,61 @@
             }
 
             // Create dropdown menu for column
-            createDropdown(tableId, header, column) {
-                const config = this.tables.get(tableId);
-                const dataType = header.getAttribute('data-type') || 'default';
-                const customFilters = header.getAttribute('data-custom-filters');
-                
-                // Create dropdown container
+            createDropdown(tableId, header, column, dataType, title) {
+                const sortConfig = this.getSortConfig(dataType);
+
                 const dropdownDiv = document.createElement('div');
                 dropdownDiv.className = 'dropdown';
                 dropdownDiv.style.position = 'absolute';
                 dropdownDiv.style.top = '100%';
                 dropdownDiv.style.left = '0';
                 dropdownDiv.style.zIndex = '9999';
-                
-                // Get sort button labels and icons based on data type
-                const sortConfig = this.getSortConfig(dataType);
-                
-                // Create dropdown menu
+
                 const dropdownMenu = document.createElement('div');
                 dropdownMenu.className = 'dropdown-menu shadow';
                 dropdownMenu.innerHTML = `
                     <div class="px-3 py-2">
-                        <h6 class="dropdown-header px-0 mb-3">${this.getColumnTitle(header)}</h6>
-                        
-                        <!-- Sort Section -->
+                        <h6 class="dropdown-header px-0 mb-3"></h6>
+
+                        <!-- Sort Section: applies immediately -->
                         <div class="dropdown-section">
                             <div class="d-grid gap-2">
-                                <button type="button" class="btn btn-outline-primary btn-sm sort-btn" data-action="sort" data-direction="asc">
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-action="sort" data-direction="asc">
                                     <i class="bi ${sortConfig.ascIcon}"></i> ${sortConfig.ascLabel}
                                 </button>
-                                <button type="button" class="btn btn-outline-primary btn-sm sort-btn" data-action="sort" data-direction="desc">
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-action="sort" data-direction="desc">
                                     <i class="bi ${sortConfig.descIcon}"></i> ${sortConfig.descLabel}
                                 </button>
                             </div>
                         </div>
-                        
+
                         <!-- Search Section -->
                         <div class="dropdown-section">
                             <label class="form-label small fw-semibold mb-2">Search</label>
-                            <input type="text" class="form-control form-control-sm filter-input" 
-                                   placeholder="Search ${this.getColumnTitle(header).toLowerCase()}..." 
-                                   data-action="search">
+                            <input type="text" class="form-control form-control-sm" data-action="search">
                         </div>
-                        
+
                         <!-- Filter Section -->
                         <div class="dropdown-section">
                             <label class="form-label small fw-semibold mb-2">Filter</label>
-                            <div class="checkbox-filters">
-                                <!-- Checkbox filters will be populated here -->
-                            </div>
+                            <div class="checkbox-filters"></div>
                         </div>
-                        
-                        <!-- Action Buttons -->
+
+                        <!-- Action Buttons: OK applies search and filter -->
                         <div class="d-flex justify-content-end gap-2">
-                            <button type="button" class="btn btn-outline-secondary btn-sm" data-action="cancel">
-                                Cancel
-                            </button>
-                            <button type="button" class="btn btn-primary btn-sm" data-action="ok">
-                                OK
-                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-action="cancel">Cancel</button>
+                            <button type="button" class="btn btn-primary btn-sm" data-action="ok">OK</button>
                         </div>
                     </div>
                 `;
-                
-                // Position dropdown
+                dropdownMenu.querySelector('.dropdown-header').textContent = title;
+                dropdownMenu.querySelector('[data-action="search"]').placeholder = `Search ${title.toLowerCase()}...`;
+
                 dropdownDiv.appendChild(dropdownMenu);
                 header.appendChild(dropdownDiv);
-                
-                // Store dropdown reference
-                if (!this.dropdowns.has(tableId)) {
-                    this.dropdowns.set(tableId, {});
-                }
                 this.dropdowns.get(tableId)[column] = dropdownMenu;
-                
-                // Populate filter options
-                this.populateFilterOptions(tableId, column, customFilters);
-                
-                // Add event listeners
+
+                this.populateFilterOptions(tableId, column, header.getAttribute('data-custom-filters'));
                 this.addDropdownEventListeners(tableId, column, dropdownMenu);
             }
 
@@ -315,146 +271,92 @@
                         descIcon: 'bi-sort-alpha-up'
                     }
                 };
-                
+
                 return configs[dataType] || configs['default'];
             }
 
-            // Get column title from header
-            getColumnTitle(header) {
-                const textElement = header.querySelector('.table-header-text');
-                return textElement ? textElement.textContent.trim() : header.textContent.trim();
+            // Find a column's header cell
+            getHeader(config, column) {
+                return Array.from(config.headers).find(h => h.getAttribute('data-column') === column);
+            }
+
+            // A cell's text, preferring a badge inside it (e.g. status columns)
+            cellText(row, columnIndex) {
+                const cell = row.cells[columnIndex];
+                if (!cell) return '';
+                return (cell.querySelector('.badge') || cell).textContent.trim();
+            }
+
+            // The value checkboxes in a menu, excluding "Select All"
+            filterCheckboxes(dropdown) {
+                return Array.from(dropdown.querySelectorAll('.checkbox-filters input:not([data-select-all])'));
             }
 
             // Populate filter checkboxes
             populateFilterOptions(tableId, column, customFilters) {
                 const config = this.tables.get(tableId);
                 const dropdown = this.dropdowns.get(tableId)[column];
-                const filterContainer = dropdown.querySelector('.checkbox-filters');
-                
-                const columnIndex = Array.from(config.headers).findIndex(h => h.getAttribute('data-column') === column);
-                let values = new Set();
-                
+                const container = dropdown.querySelector('.checkbox-filters');
+                const columnIndex = this.getHeader(config, column).cellIndex;
+
+                let values;
                 if (customFilters) {
-                    // Use custom filters from data attribute
-                    values = new Set(customFilters.split(',').map(v => v.trim()));
+                    values = customFilters.split(',').map(v => v.trim());
                 } else {
-                    // Extract unique values from table data
-                    config.originalRows.forEach(row => {
-                        const cell = row.cells[columnIndex];
-                        if (cell) {
-                            let text = cell.textContent.trim();
-                            // Remove badge elements for status column
-                            const badge = cell.querySelector('.badge');
-                            if (badge) {
-                                text = badge.textContent.trim();
-                            }
-                            if (text) values.add(text);
-                        }
-                    });
+                    values = new Set(config.originalRows.map(row => this.cellText(row, columnIndex)).filter(Boolean));
+                    values = Array.from(values).sort();
                 }
-                
-                // Clear existing checkboxes
-                filterContainer.innerHTML = '';
-                
-                // Add "Select All" checkbox
-                const selectAllDiv = document.createElement('div');
-                selectAllDiv.className = 'form-check checkbox-filter-item';
-                selectAllDiv.innerHTML = `
-                    <input class="form-check-input" type="checkbox" value="__SELECT_ALL__" id="filter_${column}_select_all" checked>
-                    <label class="form-check-label fw-semibold" for="filter_${column}_select_all">
-                        Select All
-                    </label>
-                `;
-                filterContainer.appendChild(selectAllDiv);
-                
-                // Add individual checkboxes
-                Array.from(values).sort().forEach((value, index) => {
-                    const checkboxDiv = document.createElement('div');
-                    checkboxDiv.className = 'form-check checkbox-filter-item';
-                    checkboxDiv.innerHTML = `
-                        <input class="form-check-input" type="checkbox" value="${value}" id="filter_${column}_${index}" checked>
-                        <label class="form-check-label" for="filter_${column}_${index}">
-                            ${value}
-                        </label>
-                    `;
-                    filterContainer.appendChild(checkboxDiv);
+
+                const addCheckbox = (value, id) => {
+                    const item = document.createElement('div');
+                    item.className = 'form-check checkbox-filter-item';
+                    const input = document.createElement('input');
+                    input.className = 'form-check-input';
+                    input.type = 'checkbox';
+                    input.id = id;
+                    input.checked = true;
+                    input.setAttribute('value', value);
+                    const label = document.createElement('label');
+                    label.className = 'form-check-label';
+                    label.htmlFor = id;
+                    label.textContent = value;
+                    item.append(input, label);
+                    container.appendChild(item);
+                    return { input, label };
+                };
+
+                const idPrefix = `${tableId}-${column}-filter`;
+                const selectAll = addCheckbox('Select All', `${idPrefix}-all`);
+                selectAll.input.setAttribute('data-select-all', '');
+                selectAll.label.classList.add('fw-semibold');
+                values.forEach((value, index) => addCheckbox(value, `${idPrefix}-${index}`));
+
+                selectAll.input.addEventListener('change', () => {
+                    this.filterCheckboxes(dropdown).forEach(cb => { cb.checked = selectAll.input.checked; });
                 });
-                
-                // Add select all functionality
-                const selectAllCheckbox = filterContainer.querySelector('input[value="__SELECT_ALL__"]');
-                const individualCheckboxes = filterContainer.querySelectorAll('input:not([value="__SELECT_ALL__"])');
-                
-                selectAllCheckbox.addEventListener('change', () => {
-                    individualCheckboxes.forEach(checkbox => {
-                        checkbox.checked = selectAllCheckbox.checked;
-                    });
-                });
-                
-                individualCheckboxes.forEach(checkbox => {
-                    checkbox.addEventListener('change', () => {
-                        const allChecked = Array.from(individualCheckboxes).every(cb => cb.checked);
-                        const noneChecked = Array.from(individualCheckboxes).every(cb => !cb.checked);
-                        
-                        if (allChecked) {
-                            selectAllCheckbox.checked = true;
-                            selectAllCheckbox.indeterminate = false;
-                        } else if (noneChecked) {
-                            selectAllCheckbox.checked = false;
-                            selectAllCheckbox.indeterminate = false;
-                        } else {
-                            selectAllCheckbox.indeterminate = true;
-                        }
-                    });
+                this.filterCheckboxes(dropdown).forEach(cb => {
+                    cb.addEventListener('change', () => this.updateSelectAllCheckbox(dropdown));
                 });
             }
 
             // Add event listeners to dropdown elements
             addDropdownEventListeners(tableId, column, dropdownMenu) {
-                const searchInput = dropdownMenu.querySelector('[data-action="search"]');
-                const sortButtons = dropdownMenu.querySelectorAll('[data-action="sort"]');
-                const okButton = dropdownMenu.querySelector('[data-action="ok"]');
-                const cancelButton = dropdownMenu.querySelector('[data-action="cancel"]');
-
-                // Initialize pending changes for this column
-                if (!this.pendingChanges.get(tableId)[column]) {
-                    this.pendingChanges.get(tableId)[column] = {
-                        search: '',
-                        filters: [],
-                        sort: null
-                    };
-                }
-
-                // Search input (update pending changes only)
-                searchInput.addEventListener('input', (e) => {
-                    this.pendingChanges.get(tableId)[column].search = e.target.value;
-                });
-
-                // Sort buttons (update pending changes only)
-                sortButtons.forEach(button => {
-                    button.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        const direction = button.getAttribute('data-direction');
-                        this.pendingChanges.get(tableId)[column].sort = { column, direction };
-                        
-                        // Visual feedback
-                        sortButtons.forEach(btn => btn.classList.remove('btn-primary'));
-                        sortButtons.forEach(btn => btn.classList.add('btn-outline-primary'));
-                        button.classList.remove('btn-outline-primary');
-                        button.classList.add('btn-primary');
+                // Sort buttons apply straight away
+                dropdownMenu.querySelectorAll('[data-action="sort"]').forEach(button => {
+                    button.addEventListener('click', () => {
+                        this.setSort(tableId, column, button.getAttribute('data-direction'));
+                        this.closeAllDropdowns();
                     });
                 });
 
-                // OK button - apply all pending changes
-                okButton.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    this.applyPendingChanges(tableId, column);
+                // OK applies the search box and checkboxes
+                dropdownMenu.querySelector('[data-action="ok"]').addEventListener('click', () => {
+                    this.applyColumnFilter(tableId, column);
                     this.closeAllDropdowns();
                 });
 
-                // Cancel button - revert to current state
-                cancelButton.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    this.resetPendingChanges(tableId, column);
+                // Cancel just closes: the menu is re-synced from the applied state each time it opens
+                dropdownMenu.querySelector('[data-action="cancel"]').addEventListener('click', () => {
                     this.closeAllDropdowns();
                 });
 
@@ -464,118 +366,64 @@
                 });
             }
 
-            // Apply pending changes
-            applyPendingChanges(tableId, column) {
+            // Read a column menu's search box and checkboxes into the table's filters
+            applyColumnFilter(tableId, column) {
                 const config = this.tables.get(tableId);
                 const dropdown = this.dropdowns.get(tableId)[column];
-                const pending = this.pendingChanges.get(tableId)[column];
-                
-                // Apply search filter
-                if (pending.search) {
-                    config.filters[`${column}_search`] = { type: 'search', value: pending.search.toLowerCase() };
+                const search = dropdown.querySelector('[data-action="search"]').value.trim();
+                const checkboxes = this.filterCheckboxes(dropdown);
+                const checked = checkboxes.filter(cb => cb.checked).map(cb => cb.value);
+                const values = checked.length === checkboxes.length ? null : checked;
+
+                if (search || values) {
+                    config.filters[column] = { search, values };
                 } else {
-                    delete config.filters[`${column}_search`];
+                    delete config.filters[column];
                 }
-                
-                // Apply checkbox filters
-                const checkedValues = Array.from(dropdown.querySelectorAll('.checkbox-filters input:not([value="__SELECT_ALL__"]):checked'))
-                    .map(input => input.value);
-                
-                if (checkedValues.length > 0) {
-                    config.filters[`${column}_filter`] = { type: 'checkbox', values: checkedValues };
-                } else {
-                    delete config.filters[`${column}_filter`];
-                }
-                
-                // Apply sort
-                if (pending.sort) {
-                    config.sortConfig = pending.sort;
-                    this.updateSortIndicators(tableId, pending.sort.column, pending.sort.direction);
-                }
-                
-                // Update filter badge
-                const hasFilters = pending.search || checkedValues.length < this.getTotalFilterOptions(dropdown);
-                this.updateFilterBadge(tableId, column, hasFilters);
-                
-                // Apply all filters and sorting
+
+                this.updateFilterBadge(tableId, column, column in config.filters);
                 this.applyFilters(tableId);
             }
 
-            // Reset pending changes to current state
-            resetPendingChanges(tableId, column) {
+            // Make a column menu's controls match the applied filter and sort
+            syncDropdown(tableId, column) {
                 const config = this.tables.get(tableId);
                 const dropdown = this.dropdowns.get(tableId)[column];
-                
-                // Reset search input
-                const searchInput = dropdown.querySelector('[data-action="search"]');
-                searchInput.value = '';
-                
-                // Reset checkboxes to current filter state
-                const currentFilter = config.filters[`${column}_filter`];
-                const checkboxes = dropdown.querySelectorAll('.checkbox-filters input');
-                
-                if (currentFilter) {
-                    checkboxes.forEach(checkbox => {
-                        if (checkbox.value === '__SELECT_ALL__') return;
-                        checkbox.checked = currentFilter.values.includes(checkbox.value);
-                    });
-                } else {
-                    checkboxes.forEach(checkbox => {
-                        checkbox.checked = true;
-                    });
-                }
-                
-                // Update select all checkbox
-                this.updateSelectAllCheckbox(dropdown);
-                
-                // Reset sort buttons
-                const sortButtons = dropdown.querySelectorAll('[data-action="sort"]');
-                sortButtons.forEach(btn => {
-                    btn.classList.remove('btn-primary');
-                    btn.classList.add('btn-outline-primary');
-                });
-                
-                // Reset pending changes
-                this.pendingChanges.get(tableId)[column] = {
-                    search: '',
-                    filters: [],
-                    sort: null
-                };
-            }
+                const filter = config.filters[column] || { search: '', values: null };
 
-            // Get total number of filter options
-            getTotalFilterOptions(dropdown) {
-                return dropdown.querySelectorAll('.checkbox-filters input:not([value="__SELECT_ALL__"])').length;
+                dropdown.querySelector('[data-action="search"]').value = filter.search;
+                this.filterCheckboxes(dropdown).forEach(cb => {
+                    cb.checked = !filter.values || filter.values.includes(cb.value);
+                });
+                this.updateSelectAllCheckbox(dropdown);
+
+                dropdown.querySelectorAll('[data-action="sort"]').forEach(btn => {
+                    const active = config.sortConfig.column === column &&
+                        config.sortConfig.direction === btn.getAttribute('data-direction');
+                    btn.classList.toggle('btn-primary', active);
+                    btn.classList.toggle('btn-outline-primary', !active);
+                });
             }
 
             // Update select all checkbox state
             updateSelectAllCheckbox(dropdown) {
-                const selectAllCheckbox = dropdown.querySelector('input[value="__SELECT_ALL__"]');
-                const individualCheckboxes = dropdown.querySelectorAll('input:not([value="__SELECT_ALL__"])');
-                
-                const allChecked = Array.from(individualCheckboxes).every(cb => cb.checked);
-                const noneChecked = Array.from(individualCheckboxes).every(cb => !cb.checked);
-                
-                if (allChecked) {
-                    selectAllCheckbox.checked = true;
-                    selectAllCheckbox.indeterminate = false;
-                } else if (noneChecked) {
-                    selectAllCheckbox.checked = false;
-                    selectAllCheckbox.indeterminate = false;
-                } else {
-                    selectAllCheckbox.indeterminate = true;
-                }
+                const selectAllCheckbox = dropdown.querySelector('[data-select-all]');
+                const checkboxes = this.filterCheckboxes(dropdown);
+                const checkedCount = checkboxes.filter(cb => cb.checked).length;
+
+                selectAllCheckbox.checked = checkedCount === checkboxes.length;
+                selectAllCheckbox.indeterminate = checkedCount > 0 && checkedCount < checkboxes.length;
             }
 
             // Toggle dropdown visibility
             toggleDropdown(tableId, column) {
-                this.closeAllDropdowns();
                 const dropdown = this.dropdowns.get(tableId)[column];
-                dropdown.classList.toggle('show');
-                
-                // Reset pending changes when opening
-                if (dropdown.classList.contains('show')) {
-                    this.resetPendingChanges(tableId, column);
+                const wasOpen = dropdown.classList.contains('show');
+                this.closeAllDropdowns();
+
+                if (!wasOpen) {
+                    this.syncDropdown(tableId, column);
+                    dropdown.classList.add('show');
                 }
             }
 
@@ -586,6 +434,27 @@
                         dropdown.classList.remove('show');
                     });
                 });
+            }
+
+            // Header click: ascending → descending → unsorted
+            cycleSort(tableId, column) {
+                const { sortConfig } = this.tables.get(tableId);
+
+                if (sortConfig.column !== column) {
+                    this.setSort(tableId, column, 'asc');
+                } else if (sortConfig.direction === 'asc') {
+                    this.setSort(tableId, column, 'desc');
+                } else {
+                    this.setSort(tableId, null);
+                }
+            }
+
+            // Set (or clear, with column null) the sort and redraw
+            setSort(tableId, column, direction = 'asc') {
+                const config = this.tables.get(tableId);
+                config.sortConfig = { column, direction };
+                this.updateSortIndicators(tableId);
+                this.applyFilters(tableId);
             }
 
             // Parse value based on data type
@@ -606,13 +475,13 @@
                             let hours = parseInt(timeMatch[1]);
                             const minutes = parseInt(timeMatch[2]);
                             const period = timeMatch[3];
-                            
+
                             if (period && period.toUpperCase() === 'PM' && hours !== 12) {
                                 hours += 12;
                             } else if (period && period.toUpperCase() === 'AM' && hours === 12) {
                                 hours = 0;
                             }
-                            
+
                             return new Date(today.getFullYear(), today.getMonth(), today.getDate(), hours, minutes);
                         }
                         return new Date();
@@ -628,42 +497,24 @@
                 }
             }
 
-            // Apply all active filters
+            // Filter the original rows, then sort (unsorted keeps the original order) and redraw
             applyFilters(tableId) {
                 const config = this.tables.get(tableId);
-                let visibleRows = [...config.originalRows];
-                
-                // Apply each filter
-                Object.entries(config.filters).forEach(([filterKey, filter]) => {
-                    const [column, filterType] = filterKey.split('_');
-                    const columnIndex = Array.from(config.headers).findIndex(h => h.getAttribute('data-column') === column);
-                    
-                    visibleRows = visibleRows.filter(row => {
-                        const cell = row.cells[columnIndex];
-                        let cellText = cell ? cell.textContent.trim() : '';
-                        
-                        // Handle badge elements for status column
-                        const badge = cell?.querySelector('.badge');
-                        if (badge) {
-                            cellText = badge.textContent.trim();
-                        }
-                        
-                        if (filter.type === 'search') {
-                            return cellText.toLowerCase().includes(filter.value);
-                        } else if (filter.type === 'checkbox') {
-                            return filter.values.includes(cellText);
-                        }
-                        return true;
-                    });
-                });
-                
-                // Update visible rows
-                config.rows = visibleRows;
-                this.updateTableDisplay(tableId);
-                
-                // Reapply sorting if active
+                const active = Object.entries(config.filters).map(([column, filter]) => ({
+                    index: this.getHeader(config, column).cellIndex,
+                    search: (filter.search || '').toLowerCase(),
+                    values: filter.values
+                }));
+
+                config.rows = config.originalRows.filter(row => active.every(({ index, search, values }) => {
+                    const text = this.cellText(row, index);
+                    return text.toLowerCase().includes(search) && (!values || values.includes(text));
+                }));
+
                 if (config.sortConfig.column) {
                     this.applySorting(tableId);
+                } else {
+                    this.updateTableDisplay(tableId);
                 }
             }
 
@@ -671,27 +522,17 @@
             applySorting(tableId) {
                 const config = this.tables.get(tableId);
                 const { column, direction } = config.sortConfig;
-                
+
                 if (!column) return;
-                
-                const columnIndex = Array.from(config.headers).findIndex(h => h.getAttribute('data-column') === column);
-                const header = Array.from(config.headers).find(h => h.getAttribute('data-column') === column);
+
+                const header = this.getHeader(config, column);
+                const columnIndex = header.cellIndex;
                 const dataType = header.getAttribute('data-type') || 'default';
-                
+
                 config.rows.sort((a, b) => {
-                    let aVal = a.cells[columnIndex] ? a.cells[columnIndex].textContent.trim() : '';
-                    let bVal = b.cells[columnIndex] ? b.cells[columnIndex].textContent.trim() : '';
-                    
-                    // Handle badge elements
-                    const aBadge = a.cells[columnIndex]?.querySelector('.badge');
-                    const bBadge = b.cells[columnIndex]?.querySelector('.badge');
-                    if (aBadge) aVal = aBadge.textContent.trim();
-                    if (bBadge) bVal = bBadge.textContent.trim();
-                    
-                    // Parse values based on data type
-                    aVal = this.parseValue(aVal, dataType);
-                    bVal = this.parseValue(bVal, dataType);
-                    
+                    const aVal = this.parseValue(this.cellText(a, columnIndex), dataType);
+                    const bVal = this.parseValue(this.cellText(b, columnIndex), dataType);
+
                     let result;
                     if (typeof aVal === 'number' && typeof bVal === 'number') {
                         result = aVal - bVal;
@@ -702,38 +543,33 @@
                     } else {
                         result = aVal.toString().localeCompare(bVal.toString());
                     }
-                    
+
                     return direction === 'desc' ? -result : result;
                 });
-                
+
                 this.updateTableDisplay(tableId);
             }
 
             // Update table display
             updateTableDisplay(tableId) {
                 const config = this.tables.get(tableId);
-                
-                // Clear tbody
-                config.tbody.innerHTML = '';
-                
-                // Add filtered/sorted rows
-                config.rows.forEach(row => {
-                    config.tbody.appendChild(row);
-                });
+                config.tbody.replaceChildren(...config.rows);
             }
 
-            // Update sort indicators
-            updateSortIndicators(tableId, activeColumn, direction) {
-                const config = this.tables.get(tableId);
-                
-                config.headers.forEach(header => {
+            // Show the sort state on every header's chevron and aria-sort
+            updateSortIndicators(tableId) {
+                const { headers, sortConfig } = this.tables.get(tableId);
+
+                headers.forEach(header => {
                     const indicator = header.querySelector('.sort-indicator');
-                    const column = header.getAttribute('data-column');
-                    
-                    if (column === activeColumn) {
+                    const direction = header.getAttribute('data-column') === sortConfig.column ? sortConfig.direction : null;
+
+                    if (direction) {
                         indicator.className = `bi sort-indicator active ${direction === 'asc' ? 'bi-chevron-up' : 'bi-chevron-down'}`;
+                        header.setAttribute('aria-sort', direction === 'asc' ? 'ascending' : 'descending');
                     } else {
-                        indicator.className = 'bi bi-chevron-down sort-indicator';
+                        indicator.className = 'bi bi-chevron-expand sort-indicator';
+                        header.removeAttribute('aria-sort');
                     }
                 });
             }
@@ -741,14 +577,14 @@
             // Update filter badge
             updateFilterBadge(tableId, column, hasFilters) {
                 const config = this.tables.get(tableId);
-                const header = Array.from(config.headers).find(h => h.getAttribute('data-column') === column);
-                
+                const header = this.getHeader(config, column);
+
                 // Remove existing badge
                 const existingBadge = header.querySelector('.filter-badge');
                 if (existingBadge) {
                     existingBadge.remove();
                 }
-                
+
                 // Add new badge if there are filters
                 if (hasFilters) {
                     const badge = document.createElement('span');
@@ -763,71 +599,31 @@
             // Clear filter for specific column
             clearColumnFilter(tableId, column) {
                 const config = this.tables.get(tableId);
-                const dropdown = this.dropdowns.get(tableId)[column];
-                
-                // Clear filters from config
-                delete config.filters[`${column}_search`];
-                delete config.filters[`${column}_filter`];
-                
-                // Reset form elements
-                const searchInput = dropdown.querySelector('[data-action="search"]');
-                searchInput.value = '';
-                
-                const checkboxes = dropdown.querySelectorAll('.checkbox-filters input');
-                checkboxes.forEach(checkbox => {
-                    checkbox.checked = true;
-                });
-                
-                // Remove filter badge
+                delete config.filters[column];
                 this.updateFilterBadge(tableId, column, false);
-                
-                // Reapply filters
                 this.applyFilters(tableId);
-                
-                // Close dropdown
                 this.closeAllDropdowns();
             }
 
-            // Clear all filters for table
+            // Clear all filters and sorting for table
             clearAllFilters(tableId) {
                 const config = this.tables.get(tableId);
-                
-                // Clear all filters
+
                 config.filters = {};
                 config.sortConfig = { column: null, direction: 'asc' };
-                
-                // Reset all dropdowns
-                Object.entries(this.dropdowns.get(tableId)).forEach(([column, dropdown]) => {
-                    const searchInput = dropdown.querySelector('[data-action="search"]');
-                    searchInput.value = '';
-                    
-                    const checkboxes = dropdown.querySelectorAll('.checkbox-filters input');
-                    checkboxes.forEach(checkbox => {
-                        checkbox.checked = true;
-                    });
-                    
-                    // Remove filter badges
+
+                Object.keys(this.dropdowns.get(tableId)).forEach(column => {
                     this.updateFilterBadge(tableId, column, false);
                 });
-                
-                // Reset sort indicators
-                config.headers.forEach(header => {
-                    const indicator = header.querySelector('.sort-indicator');
-                    indicator.className = 'bi bi-chevron-down sort-indicator';
-                });
-                
-                // Show all original rows
-                config.rows = [...config.originalRows];
-                this.updateTableDisplay(tableId);
-                
-                // Close all dropdowns
+                this.updateSortIndicators(tableId);
+                this.applyFilters(tableId);
                 this.closeAllDropdowns();
             }
         }
 
         // Initialize the table enhancer
         const tableEnhancer = new BootstrapTableEnhancer();
-        
+
         // Enhance the table when DOM is loaded
         document.addEventListener('DOMContentLoaded', function() {
             tableEnhancer.enhance('enhanced-table');

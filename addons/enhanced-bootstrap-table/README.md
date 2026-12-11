@@ -6,7 +6,7 @@
 A powerful, feature-rich enhancement for Bootstrap 5.3 tables that adds advanced searching, filtering, sorting, and column resizing capabilities with a clean, intuitive interface.
 
 - **Advanced filtering:** Dropdown menus with checkbox filters and search functionality
-- **Smart sorting:** Data-type aware sorting (text, numbers, dates, currency, etc.)
+- **Smart sorting:** Click a header to sort; data-type aware (text, numbers, dates, currency, etc.)
 - **Column resizing:** Drag to resize table columns
 - **Data type support:** 10 different data types with automatic formatting
 - **JSON data population:** Easy integration with JSON data sources
@@ -50,22 +50,29 @@ Add a `data-column` to each header, and a `data-type` for type-aware sorting, th
     <tr>
       <th scope="col" data-column="name" data-type="text">Name</th>
       <th scope="col" data-column="email" data-type="email-address">Email</th>
-      <th scope="col" data-column="salary" data-type="currency">Salary</th>
-      <th scope="col" data-column="joinDate" data-type="date">Join Date</th>
+      <th scope="col" data-column="salary" data-type="phone-number">Phone</th>
+      <th scope="col" data-column="joinDate" data-type="date">Birthday</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td><img src="https://i.pravatar.cc/150?img=59" alt="John Smith" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>John Smith</span></td><td>john@example.com</td><td>$75,000</td><td>2022-01-15</td></tr>
-    <tr><td><img src="https://i.pravatar.cc/150?img=41" alt="Jane Doe" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Jane Doe</span></td><td>jane@example.com</td><td>$65,000</td><td>2021-08-22</td></tr>
-    <tr><td><img src="https://i.pravatar.cc/150?img=5" alt="Alice Johnson" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Alice Johnson</span></td><td>alice@example.com</td><td>$85,000</td><td>2021-03-15</td></tr>
-    <tr><td><img src="https://i.pravatar.cc/150?img=52" alt="Bob Smith" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Bob Smith</span></td><td>bob@example.com</td><td>$68,000</td><td>2022-07-22</td></tr>
-    <tr><td><img src="https://i.pravatar.cc/150?img=41" alt="Carol Davis" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Carol Davis</span></td><td>carol@example.com</td><td>$72,000</td><td>2023-01-10</td></tr>
+    <tr><td><img src="https://i.pravatar.cc/150?img=59" alt="John Smith" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>John Smith</span></td><td>john@example.com</td><td>123-456-7890</td><td>07/04/1980</td></tr>
+    <tr><td><img src="https://i.pravatar.cc/150?img=41" alt="Jane Doe" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Jane Doe</span></td><td>jane@example.com</td><td>987-654-3210</td><td>12/25/2000</td></tr>
+    <tr><td><img src="https://i.pravatar.cc/150?img=5" alt="Alice Johnson" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Alice Johnson</span></td><td>alice@example.com</td><td>212-555-55550</td><td>01/01/1995</td></tr>
+    <tr><td><img src="https://i.pravatar.cc/150?img=52" alt="Bob Smith" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Bob Smith</span></td><td>bob@example.com</td><td>215-333-3333</td><td>02/14/1999</td></tr>
+    <tr><td><img src="https://i.pravatar.cc/150?img=41" alt="Carol Davis" class="rounded-circle object-fit-cover me-3" width="32" height="32"><span>Carol Davis</span></td><td>carol@example.com</td><td>203-777-4647</td><td>07/01/2012</td></tr>
   </tbody>
 </table>
 <script>
   new BootstrapTableEnhancer().enhance('example-table');
 </script>
 ```
+
+### Sorting and filtering
+
+- **Sort:** click a column's title to sort ascending, again for descending, and a third time to return to the original order. The chevron shows the current sort, and the header gets `aria-sort` for screen readers. The sort buttons in the column menu apply straight away too.
+- **Filter:** open the column menu with the arrow button, type in **Search** or untick values under **Filter**, then click **OK**. **Cancel** discards your edits. A dot appears in the header while a column is filtered.
+
+### Enhancing from the page head
 
 A script placed after the table, as above, can enhance it straight away. If your script runs earlier, for example in the `<head>`, wait until the page has loaded:
 
@@ -171,8 +178,11 @@ tableEnhancer.enhance('table-id');
 ### Clear filters
 
 ```js
-// Clear all filters for a table
+// Clear all filters and sorting for a table
 tableEnhancer.clearAllFilters('table-id');
+
+// Clear the filter on one column
+tableEnhancer.clearColumnFilter('table-id', 'column-name');
 ```
 
 ## JSON data population
@@ -355,13 +365,8 @@ Override the add-on's classes after loading `enhanced-bootstrap-table.css`. Scop
 }
 ```
 
-## Complete example
-
-[examples/index.html](examples/index.html) is a complete working page: an employee directory filled from JSON, with badges for the status column, custom filters and every data type. Open it in a browser, or copy it as a starting point.
-
 ## Files
 
 - [enhanced-bootstrap-table.css](enhanced-bootstrap-table.css) — table, menu and resize-handle styles
 - [enhanced-bootstrap-table.js](enhanced-bootstrap-table.js) — filtering, sorting and column resizing (`BootstrapTableEnhancer`)
 - [enhanced-bootstrap-table-json.js](enhanced-bootstrap-table-json.js) — optional JSON data populator (`tableDataPopulator`)
-- [examples/index.html](examples/index.html) — complete working example
