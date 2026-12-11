@@ -20,6 +20,11 @@
                     console.error(`Table with ID '${tableId}' not found`);
                     return;
                 }
+                if (table.hasAttribute('data-enhancer-ready')) {
+                    console.warn(`Table '${tableId}' is already enhanced`);
+                    return this;
+                }
+                table.setAttribute('data-enhancer-ready', '');
 
                 const config = {
                     table: table,
@@ -28,14 +33,47 @@
                     rows: Array.from(table.querySelectorAll('tbody tr')),
                     originalRows: Array.from(table.querySelectorAll('tbody tr')),
                     filters: {}, // { [column]: { search: string, values: string[] | null } }
-                    sortConfig: { column: null, direction: 'asc' }
+                    sortConfig: { column: null, direction: 'asc' },
+                    emptyRow: this.createEmptyRow(tableId, table)
                 };
 
                 this.tables.set(tableId, config);
                 this.dropdowns.set(tableId, {});
                 this.initializeHeaders(tableId);
                 this.initializeResizing(tableId);
+                this.updateRowCount(tableId);
                 return this;
+            }
+
+            // Row shown when the filters hide every row
+            createEmptyRow(tableId, table) {
+                const headerRow = table.tHead && table.tHead.rows[0];
+                const columns = headerRow ? Array.from(headerRow.cells).reduce((n, cell) => n + cell.colSpan, 0) : 1;
+
+                const row = document.createElement('tr');
+                row.className = 'table-empty-row';
+                row.innerHTML = `
+                    <td colspan="${columns}" class="text-center text-body-secondary py-4">
+                        No matching rows.
+                        <button type="button" class="btn btn-link btn-sm p-0 align-baseline">Clear filters</button>
+                    </td>
+                `;
+                row.querySelector('button').addEventListener('click', () => this.clearFilters(tableId));
+                return row;
+            }
+
+            // Write "Showing X of Y rows" into the element named by the table's data-row-count selector
+            updateRowCount(tableId) {
+                const config = this.tables.get(tableId);
+                const selector = config.table.getAttribute('data-row-count');
+                const target = selector && document.querySelector(selector);
+                if (!target) return;
+
+                const shown = config.rows.length;
+                const total = config.originalRows.length;
+                target.textContent = shown === total
+                    ? `${total} ${total === 1 ? 'row' : 'rows'}`
+                    : `Showing ${shown} of ${total} rows`;
             }
 
             // Build each header: a sort button (title + chevron) and an icon group (type icon + menu button)
@@ -97,37 +135,29 @@
                     resizeHandle.className = 'resize-handle';
                     header.appendChild(resizeHandle);
 
-                    let isResizing = false;
                     let startX = 0;
                     let startWidth = 0;
 
-                    resizeHandle.addEventListener('mousedown', (e) => {
-                        isResizing = true;
+                    // Pointer events cover mouse, touch and pen; capture keeps the drag on the handle
+                    resizeHandle.addEventListener('pointerdown', (e) => {
                         startX = e.clientX;
                         startWidth = header.offsetWidth;
+                        resizeHandle.setPointerCapture(e.pointerId);
                         resizeHandle.classList.add('resizing');
-
-                        document.addEventListener('mousemove', handleMouseMove);
-                        document.addEventListener('mouseup', handleMouseUp);
-
                         e.preventDefault();
                     });
 
-                    const handleMouseMove = (e) => {
-                        if (!isResizing) return;
+                    resizeHandle.addEventListener('pointermove', (e) => {
+                        if (!resizeHandle.hasPointerCapture(e.pointerId)) return;
 
-                        const diff = e.clientX - startX;
-                        const newWidth = Math.max(50, startWidth + diff); // Minimum width of 50px
+                        const newWidth = Math.max(50, startWidth + e.clientX - startX); // Minimum width of 50px
                         header.style.width = newWidth + 'px';
                         header.style.minWidth = newWidth + 'px';
-                    };
+                    });
 
-                    const handleMouseUp = () => {
-                        isResizing = false;
+                    resizeHandle.addEventListener('lostpointercapture', () => {
                         resizeHandle.classList.remove('resizing');
-                        document.removeEventListener('mousemove', handleMouseMove);
-                        document.removeEventListener('mouseup', handleMouseUp);
-                    };
+                    });
                 });
             }
 
@@ -153,11 +183,7 @@
                 const sortConfig = this.getSortConfig(dataType);
 
                 const dropdownDiv = document.createElement('div');
-                dropdownDiv.className = 'dropdown';
-                dropdownDiv.style.position = 'absolute';
-                dropdownDiv.style.top = '100%';
-                dropdownDiv.style.left = '0';
-                dropdownDiv.style.zIndex = '9999';
+                dropdownDiv.className = 'dropdown table-column-menu';
 
                 const dropdownMenu = document.createElement('div');
                 dropdownMenu.className = 'dropdown-menu shadow';
@@ -537,7 +563,10 @@
                     if (typeof aVal === 'number' && typeof bVal === 'number') {
                         result = aVal - bVal;
                     } else if (aVal instanceof Date && bVal instanceof Date) {
-                        result = aVal.getTime() - bVal.getTime();
+                        // Empty or unreadable dates go last in either direction
+                        const aInvalid = isNaN(aVal), bInvalid = isNaN(bVal);
+                        if (aInvalid || bInvalid) return aInvalid - bInvalid;
+                        result = aVal - bVal;
                     } else if (typeof aVal === 'boolean' && typeof bVal === 'boolean') {
                         result = aVal === bVal ? 0 : aVal ? 1 : -1;
                     } else {
@@ -553,7 +582,9 @@
             // Update table display
             updateTableDisplay(tableId) {
                 const config = this.tables.get(tableId);
-                config.tbody.replaceChildren(...config.rows);
+                const showEmpty = config.rows.length === 0 && config.originalRows.length > 0;
+                config.tbody.replaceChildren(...config.rows, ...(showEmpty ? [config.emptyRow] : []));
+                this.updateRowCount(tableId);
             }
 
             // Show the sort state on every header's chevron and aria-sort
@@ -605,26 +636,43 @@
                 this.closeAllDropdowns();
             }
 
-            // Clear all filters and sorting for table
-            clearAllFilters(tableId) {
+            // Clear every column's filter, keeping the sort
+            clearFilters(tableId) {
                 const config = this.tables.get(tableId);
-
                 config.filters = {};
-                config.sortConfig = { column: null, direction: 'asc' };
-
                 Object.keys(this.dropdowns.get(tableId)).forEach(column => {
                     this.updateFilterBadge(tableId, column, false);
                 });
-                this.updateSortIndicators(tableId);
                 this.applyFilters(tableId);
                 this.closeAllDropdowns();
             }
+
+            // Clear all filters and sorting for table
+            clearAllFilters(tableId) {
+                const config = this.tables.get(tableId);
+                config.sortConfig = { column: null, direction: 'asc' };
+                this.updateSortIndicators(tableId);
+                this.clearFilters(tableId);
+            }
         }
 
-        // Initialize the table enhancer
+        // Shared instance for tables marked with data-enhanced
         const tableEnhancer = new BootstrapTableEnhancer();
 
-        // Enhance the table when DOM is loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            tableEnhancer.enhance('enhanced-table');
-        });
+        // Enhance every <table data-enhanced> on the page (tables without an id get one)
+        const enhanceMarkedTables = () => {
+            let n = 1;
+            document.querySelectorAll('table[data-enhanced]:not([data-enhancer-ready])').forEach(table => {
+                while (!table.id) {
+                    if (!document.getElementById(`enhanced-table-${n}`)) table.id = `enhanced-table-${n}`;
+                    n++;
+                }
+                tableEnhancer.enhance(table.id);
+            });
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', enhanceMarkedTables);
+        } else {
+            enhanceMarkedTables();
+        }

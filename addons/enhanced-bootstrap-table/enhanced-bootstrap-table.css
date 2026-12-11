@@ -94,6 +94,13 @@
         }
 
         /* Column menus */
+        .table-column-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 9999;
+        }
+
         .table th .dropdown-menu {
             min-width: 280px;
             z-index: 9999 !important;
@@ -143,6 +150,7 @@
             bottom: 0;
             width: 5px;
             cursor: col-resize;
+            touch-action: none; /* let touch drags resize instead of scrolling */
             background: transparent;
             border-right: 2px solid transparent;
             transition: border-color 0.2s ease;

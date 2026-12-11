@@ -7,7 +7,7 @@ A powerful, feature-rich enhancement for Bootstrap 5.3 tables that adds advanced
 
 - **Advanced filtering:** Dropdown menus with checkbox filters and search functionality
 - **Smart sorting:** Click a header to sort; data-type aware (text, numbers, dates, currency, etc.)
-- **Column resizing:** Drag to resize table columns
+- **Column resizing:** Drag to resize table columns, with mouse, touch or pen
 - **Data type support:** 10 different data types with automatic formatting
 - **JSON data population:** Easy integration with JSON data sources
 - **Responsive design:** Mobile-friendly with Bootstrap 5.3
@@ -70,7 +70,21 @@ Add a `data-column` to each header, and a `data-type` for type-aware sorting, th
 ### Sorting and filtering
 
 - **Sort:** click a column's title to sort ascending, again for descending, and a third time to return to the original order. The chevron shows the current sort, and the header gets `aria-sort` for screen readers. The sort buttons in the column menu apply straight away too.
-- **Filter:** open the column menu with the arrow button, type in **Search** or untick values under **Filter**, then click **OK**. **Cancel** discards your edits. A dot appears in the header while a column is filtered.
+- **Filter:** open the column menu with the arrow button, type in **Search** or untick values under **Filter**, then click **OK**. **Cancel** discards your edits. A dot appears in the header while a column is filtered. If the filters hide every row, the table shows "No matching rows" with a **Clear filters** link, which clears the filters but keeps the sort.
+- **Row count (optional):** add `data-row-count` to the table, set to a CSS selector, and the matching element shows "40 rows", or "Showing 12 of 40 rows" while filtered:
+
+```html
+<p id="employee-count" class="small text-body-secondary"></p>
+<table class="table" id="employees" data-row-count="#employee-count">…</table>
+```
+
+### Enhancing without JavaScript
+
+Add `data-enhanced` to a table and the add-on enhances it when the page loads, with no script of your own. A table without an `id` is given one. This applies to tables already on the page when it loads; for tables you add later, call `enhance()`.
+
+```html
+<table class="table" id="employees" data-enhanced>…</table>
+```
 
 ### Enhancing from the page head
 
@@ -162,6 +176,8 @@ The enhanced table supports 10 different data types with automatic sorting and f
 | Attribute | Description |
 |-----------|-------------|
 | `data-resizable` | Alternative way to enable column resizing |
+| `data-enhanced` | Enhance the table automatically when the page loads |
+| `data-row-count` | CSS selector of an element that shows the visible row count |
 
 ## JavaScript API
 
