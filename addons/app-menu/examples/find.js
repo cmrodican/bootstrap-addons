@@ -101,7 +101,7 @@
           try {
             if (navigator.clipboard?.writeText) {
               await navigator.clipboard.writeText(selected);
-              logAction(`Cut fallback → Copy: "${selected}"`);
+              logAction(`Cut fallback â†’ Copy: "${selected}"`);
             } else {
               logAction('Cut fallback failed');
             }
@@ -116,13 +116,13 @@
       try {
         if (navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(selected);
-          logAction(`Cut not possible on non-editable → Copied: "${selected}"`);
+          logAction(`Cut not possible on non-editable â†’ Copied: "${selected}"`);
         } else {
           const ok = document.execCommand('copy');
-          logAction(ok ? `Cut not possible → Copy (fallback): "${selected}"` : 'Cut not possible → Copy (fallback) failed');
+          logAction(ok ? `Cut not possible â†’ Copy (fallback): "${selected}"` : 'Cut not possible â†’ Copy (fallback) failed');
         }
       } catch {
-        logAction('Cut not possible → Copy failed (permissions)');
+        logAction('Cut not possible â†’ Copy failed (permissions)');
       }
     }
 
